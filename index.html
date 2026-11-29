@@ -107,6 +107,7 @@ main{max-width:1540px;padding:0 clamp(12px,3.5vw,54px)}
 <label style="display:block;margin:10px 0 5px">Mobile Number *</label><input id="checkoutPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" style="width:100%;padding:11px;border:1px solid #ddd">
 <label style="display:block;margin:10px 0 5px">Email (optional)</label><input id="checkoutEmail" type="email" style="width:100%;padding:11px;border:1px solid #ddd">
 <label style="display:block;margin:10px 0 5px">Full Delivery Address *</label><textarea id="checkoutAddress" required rows="3" style="width:100%;padding:11px;border:1px solid #ddd"></textarea>
+<label style="display:block;margin:10px 0 5px">PIN Code *</label><input id="checkoutPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Enter 6-digit PIN Code" style="width:100%;padding:11px;border:1px solid #ddd">
 <div id="checkoutMessage" class="notice hidden"></div><div class="cart-pay-wrap"><button id="checkoutPay" type="submit" class="add" style="margin-top:12px">CONTINUE TO SECURE PAYMENT</button><p style="font-size:12px;color:#777">Final prices and stock are checked securely before payment.</p></div>
 </form></div></div></section>
 <section id="designModal" class="design-modal hidden" aria-modal="true" role="dialog" aria-label="Choose a color"><div class="design-modal-inner"><div class="design-modal-head"><div><h2 id="designModalTitle">Choose your color</h2><p id="designModalSub" class="design-modal-sub"></p></div><button type="button" id="designModalClose" class="design-modal-close">CLOSE ✕</button></div><div id="designVariants" class="design-variants-grid"></div></div></section>
@@ -252,7 +253,7 @@ document.addEventListener('click',e=>{
 $('checkoutForm').onsubmit=async e=>{
  e.preventDefault();if(!cart.length)return;const btn=$('checkoutPay'),msg=$('checkoutMessage');btn.disabled=true;msg.classList.remove('hidden');msg.textContent='Creating secure order…';
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({items:cart,customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:$('checkoutEmail').value.trim(),address:$('checkoutAddress').value.trim()}})});
+  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({items:cart,customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:$('checkoutEmail').value.trim(),address:$('checkoutAddress').value.trim(),pincode:$('checkoutPincode').value.trim()}})});
   const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not create payment order.');
   if(!result.payment_session_id)throw new Error('Payment session missing.');
   const cashfree=Cashfree({mode:result.mode||'production'});
