@@ -75,7 +75,7 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 <div><label>Compatible Phone Models (comma separated)</label><input id="pModels" placeholder="iPhone 16, iPhone 16 Pro"></div>
 <div><label>Selling Price ₹ *</label><input id="pPrice" type="number" min="0" step=".01" required></div>
 <div><label>MRP ₹</label><input id="pMrp" type="number" min="0" step=".01"></div>
-<div><label>Available Quantity (units in stock) *</label><input id="pStock" type="number" min="0" step="1" value="0" required placeholder="e.g. 25"><div class="muted">Enter the total available quantity here. Stock is tracked separately for each color variant.</div></div>
+<div><label>Available Quantity (units in stock)</label><input id="pStock" type="number" min="0" step="1" value="0" required placeholder="e.g. 25"><div class="checks"><label><input id="pUnlimitedStock" type="checkbox"> Unlimited stock (Crystal Clear only)</label></div><div class="muted">For Crystal Clear, enable Unlimited stock so orders do not reduce inventory. Other products continue using quantity tracking.</div></div>
 <div><label>Display Order</label><input id="pSort" type="number" value="0"></div>
 </div>
 <label>Description</label><textarea id="pDescription"></textarea>
@@ -181,7 +181,7 @@ async function showApp(user){
  await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers()]);
 }
 function clearProduct(){
- $("productForm").reset();$("productId").value="";$("pStock").value=0;$("pSort").value=0;$("pActive").checked=true;$("pPrimaryVariant").checked=true;$("pDesignGroup").value="";
+ $("productForm").reset();$("productId").value="";$("pStock").value=0;$("pUnlimitedStock").checked=false;$("pStock").disabled=false;$("pSort").value=0;$("pActive").checked=true;$("pPrimaryVariant").checked=true;$("pDesignGroup").value="";
  $("productHeading").textContent="Add Product";$("pDesignPreset").value="";
 }
 async function loadProducts(){
@@ -190,7 +190,7 @@ async function loadProducts(){
  products=data||[];
  const groups=new Map();for(const p of products){if(p.design_group_id&&!groups.has(p.design_group_id))groups.set(p.design_group_id,p);}
  $("pDesignPreset").innerHTML='<option value="">New design / None</option>'+[...groups.entries()].map(([id,p])=>`<option value="${esc(id)}">${esc(p.name||p.variant_color||"Design")} · ${esc(p.brand||"")} · ${esc(id.slice(0,8))}</option>`).join("");
- $("productsList").innerHTML=products.map(p=>`<tr><td>${p.image_urls?.[0]?`<img class="thumb" src="${esc(p.image_urls[0])}">`:"—"}</td><td><b>${esc(p.name)}</b><div class="muted">${esc(p.brand||"")}</div></td><td>${esc(p.section||"")}</td><td>${esc(p.variant_color||"—")}<div class="muted">${esc(p.design_group_id||"")}</div></td><td>${money(p.price)}</td><td>${p.stock_quantity??p.stock??0} pcs</td><td>${p.is_active??p.active?"Published":"Hidden"}</td><td><button class="secondary" data-pedit="${p.id}">Edit</button> <button class="danger" data-pdel="${p.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="8">No products yet.</td></tr>';
+ $("productsList").innerHTML=products.map(p=>`<tr><td>${p.image_urls?.[0]?`<img class="thumb" src="${esc(p.image_urls[0])}">`:"—"}</td><td><b>${esc(p.name)}</b><div class="muted">${esc(p.brand||"")}</div></td><td>${esc(p.section||"")}</td><td>${esc(p.variant_color||"—")}<div class="muted">${esc(p.design_group_id||"")}</div></td><td>${money(p.price)}</td><td>${p.track_inventory===false?"Unlimited":(p.stock_quantity??p.stock??0)+" pcs"}</td><td>${p.is_active??p.active?"Published":"Hidden"}</td><td><button class="secondary" data-pedit="${p.id}">Edit</button> <button class="danger" data-pdel="${p.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="8">No products yet.</td></tr>';
  $("productsList").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>editProduct(products.find(p=>String(p.id)===b.dataset.pedit)));
  $("productsList").querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.pdel));
 }
@@ -199,7 +199,7 @@ function editProduct(p){
  $("productId").value=p.id;$("pDesignPreset").value=p.design_group_id||"";$("pName").value=p.name||"";$("pSku").value=p.sku||"";
  $("pBrand").value=p.brand||"";$("pCategory").value=p.category||"";$("pSection").value=p.section||"Crystal Clear";$("pDesignGroup").value=p.design_group_id||"";$("pVariantColor").value=p.variant_color||"";$("pPrimaryVariant").checked=p.is_primary_variant!==false;
  $("pModels").value=(p.compatible_models||p.mobile_models||[]).join(", ");$("pPrice").value=p.price??"";
- $("pMrp").value=p.mrp??"";$("pStock").value=p.stock_quantity??p.stock??0;$("pSort").value=p.sort_order??0;
+ $("pMrp").value=p.mrp??"";$("pStock").value=p.stock_quantity??p.stock??0;$("pUnlimitedStock").checked=p.track_inventory===false;$("pStock").disabled=$("pUnlimitedStock").checked;$("pSort").value=p.sort_order??0;
  $("pDescription").value=p.description||"";$("pImageUrls").value=(p.image_urls||[]).join("\n");
  $("pVideo").value=p.video_url||"";$("pActive").checked=p.is_active??p.active??true;
  $("pFeatured").checked=!!p.is_featured;$("pNew").checked=!!p.is_new_arrival;
@@ -211,13 +211,14 @@ async function deleteProduct(id){
  if(error){note("Delete error: "+error.message,"error");return;}
  note("Product deleted.","success");await loadProducts();
 }
+$("pUnlimitedStock").onchange=()=>{$("pStock").disabled=$("pUnlimitedStock").checked;if($("pUnlimitedStock").checked)$("pStock").value=0;};$("pSection").onchange=()=>{if(!$("pSection").value.toLowerCase().includes("crystal")){$("pUnlimitedStock").checked=false;$("pStock").disabled=false;}};
 $("productForm").onsubmit=async e=>{
  e.preventDefault();const btn=$("saveProductBtn");btn.disabled=true;
  try{
   const images=$("pImageUrls").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
   for(const file of $("pFiles").files){const url=await uploadImage(file,"products");if(url)images.push(url);}
   const models=$("pModels").value.split(",").map(x=>x.trim()).filter(Boolean);
-  const stock=Math.max(0,Number($("pStock").value||0));
+  const unlimited=$("pUnlimitedStock").checked&&String($("pSection").value).toLowerCase().includes("crystal");const stock=Math.max(0,Number($("pStock").value||0));
   const active=$("pActive").checked;
   let designGroup=$("pDesignGroup").value.trim();if(!designGroup && ["Designer","New Arrivals","DIY"].includes($("pSection").value)){designGroup=crypto.randomUUID();$("pDesignGroup").value=designGroup;}
   const payload={
@@ -225,7 +226,7 @@ $("productForm").onsubmit=async e=>{
    category:$("pCategory").value.trim()||null,section:$("pSection").value,
    model:models[0]||"Universal",compatible_models:models,mobile_models:models,price:Number($("pPrice").value),
    mrp:$("pMrp").value===""?null:Number($("pMrp").value),
-   stock_quantity:stock,stock:stock,sort_order:Number($("pSort").value||0),
+   stock_quantity:stock,stock:stock,track_inventory:!unlimited,sort_order:Number($("pSort").value||0),
    description:$("pDescription").value.trim()||null,image_urls:images,
    image_url:images[0]||null,video_url:$("pVideo").value.trim()||null,
    is_active:active,active:active,is_featured:$("pFeatured").checked,
