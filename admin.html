@@ -35,8 +35,20 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 <form id="loginForm">
 <label>Email</label><input id="email" type="email" autocomplete="username" required>
 <label>Password</label><input id="password" type="password" autocomplete="current-password" required>
-<div class="actions"><button id="loginBtn">Login</button></div>
-</form><div id="loginMsg" class="notice hidden"></div>
+<div class="actions"><button id="loginBtn">Login</button><button type="button" class="secondary" id="forgotPasswordBtn">Forgot Password?</button></div>
+</form>
+<form id="recoveryRequestForm" class="hidden">
+<p class="muted">Enter your admin email address. We will send a secure password reset link.</p>
+<label>Email</label><input id="recoveryEmail" type="email" autocomplete="email" required>
+<div class="actions"><button id="sendRecoveryBtn">Send Reset Link</button><button type="button" class="secondary" id="backToLoginBtn">Back to Login</button></div>
+</form>
+<form id="setNewPasswordForm" class="hidden">
+<p class="muted">Choose a new password for your Admin account.</p>
+<label>New Password</label><input id="newAdminPassword" type="password" autocomplete="new-password" minlength="8" required>
+<label>Confirm New Password</label><input id="confirmAdminPassword" type="password" autocomplete="new-password" minlength="8" required>
+<div class="actions"><button id="saveNewPasswordBtn">Save New Password</button></div>
+</form>
+<div id="loginMsg" class="notice hidden"></div>
 </section>
 
 <section id="app" class="hidden">
@@ -154,6 +166,17 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iPQiqgg3q-bFS6DbfCD9Zw_EJtt388B";
 const BUCKET="keycase-media";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
+db.auth.onAuthStateChange((event)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  $("loginForm").classList.add("hidden");
+  $("recoveryRequestForm").classList.add("hidden");
+  $("setNewPasswordForm").classList.remove("hidden");
+  $("loginMsg").className="notice";
+  $("loginMsg").textContent="Password reset link verified. Set your new password below.";
+  $("loginCard").classList.remove("hidden");
+  $("app").classList.add("hidden");
+ }
+});
 let currentUser=null,products=[],categories=[],banners=[],collections=[],orders=[],offers=[];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>"₹"+Number(v||0).toLocaleString("en-IN");
@@ -346,6 +369,45 @@ $("offerForm").onsubmit=async e=>{e.preventDefault();const percent=Number($("oPe
 $("clearOffer").onclick=clearOffer;
 function renderCustomers(){const map=new Map();for(const o of orders){const key=(o.phone||o.customer_email||String(o.id)).toLowerCase();let c=map.get(key);if(!c){c={name:o.customer_name||"Customer",phone:o.phone||"",email:o.customer_email||"",count:0,total:0,last:o.created_at};map.set(key,c);}c.count++;c.total+=Number(o.total||0);if(o.created_at&&(!c.last||o.created_at>c.last))c.last=o.created_at;}$("customersList").innerHTML=[...map.values()].sort((a,b)=>String(b.last).localeCompare(String(a.last))).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${c.count}</td><td>${money(c.total)}</td><td>${c.last?new Date(c.last).toLocaleDateString("en-IN"):"—"}</td></tr>`).join("")||'<tr><td colspan="6">No customer orders yet.</td></tr>';}
 
+$("forgotPasswordBtn").onclick=()=>{
+ $("loginMsg").classList.add("hidden");
+ $("loginForm").classList.add("hidden");
+ $("recoveryRequestForm").classList.remove("hidden");
+ $("recoveryEmail").value=$("email").value.trim();
+};
+$("backToLoginBtn").onclick=()=>{
+ $("recoveryRequestForm").classList.add("hidden");
+ $("loginForm").classList.remove("hidden");
+ $("loginMsg").classList.add("hidden");
+};
+$("recoveryRequestForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("sendRecoveryBtn");btn.disabled=true;
+ try{
+  const email=$("recoveryEmail").value.trim();
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://keycase.store/admin.html"});
+  if(error)throw error;
+  $("loginMsg").className="notice success";
+  $("loginMsg").textContent="If this email belongs to an account, a password reset link has been sent. Open the newest email to continue.";
+ }catch(err){loginNote(err.message||String(err));}
+ finally{btn.disabled=false;}
+};
+$("setNewPasswordForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("saveNewPasswordBtn");btn.disabled=true;
+ try{
+  const password=$("newAdminPassword").value;
+  if(password.length<8)throw new Error("Use a password with at least 8 characters.");
+  if(password!==$("confirmAdminPassword").value)throw new Error("The passwords do not match.");
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
+  await db.auth.signOut();
+  $("setNewPasswordForm").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+  $("password").value="";
+  $("loginMsg").className="notice success";
+  $("loginMsg").textContent="Password updated successfully. Please log in with your new password.";
+ }catch(err){loginNote(err.message||String(err));}
+ finally{btn.disabled=false;}
+};
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();const btn=$("loginBtn");btn.disabled=true;
  try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;await showApp(data.user);}
