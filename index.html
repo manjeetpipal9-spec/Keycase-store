@@ -207,6 +207,33 @@ select option{background:#0b1b2d;color:#eaf3ff}
 <script>
 (()=>{
 'use strict';
+// Render safe homepage visuals immediately, before Supabase or other remote scripts load.
+const staticBanners=[
+ {title:'Designer Collection',image_url:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=85',target_url:'#designer'},
+ {title:'New Arrivals',image_url:'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=1200&q=85',target_url:'#new-arrivals'},
+ {title:'Premium Covers',image_url:'https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?auto=format&fit=crop&w=1200&q=85',target_url:'#premium'}
+];
+const staticSlides=document.getElementById('slides'),staticDots=document.getElementById('dots');
+if(staticSlides&&staticDots){
+ staticSlides.innerHTML=staticBanners.map((b,i)=>'<div class="slide '+(i===0?'active':'')+'"><a href="'+b.target_url+'"><img src="'+b.image_url+'" alt="'+b.title+'" '+(i?'loading="lazy"':'')+'></a></div>').join('');
+ staticDots.innerHTML=staticBanners.map((b,i)=>'<button type="button" class="'+(i===0?'active':'')+'" aria-label="Banner '+(i+1)+'" data-static-dot="'+i+'"></button>').join('');
+ let si=0;const showStatic=n=>{si=(n+staticBanners.length)%staticBanners.length;staticSlides.querySelectorAll('.slide').forEach((el,i)=>el.classList.toggle('active',i===si));staticDots.querySelectorAll('button').forEach((el,i)=>el.classList.toggle('active',i===si));};
+ document.getElementById('prev')?.addEventListener('click',()=>showStatic(si-1));
+ document.getElementById('next')?.addEventListener('click',()=>showStatic(si+1));
+ staticDots.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>showStatic(Number(b.dataset.staticDot))));
+ document.getElementById('bannerSlider')?.classList.remove('hidden');
+ setInterval(()=>showStatic(si+1),5000);
+}
+const staticRail=document.getElementById('homeCategoryRail');
+if(staticRail&&!staticRail.children.length){
+ const folders=[
+  ['Crystal Clear Cases','https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=900&q=85','#crystal-case'],
+  ['New Arrivals','https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=900&q=85','#new-arrivals'],
+  ['Designer Collection','https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=85','#designer'],
+  ['Premium Covers','https://images.unsplash.com/photo-1603891128711-11b4b03bb138?auto=format&fit=crop&w=900&q=85','#premium']
+ ];
+ staticRail.innerHTML=folders.map(f=>'<a class="home-folder" href="'+f[2]+'"><div class="home-folder-photo"><img src="'+f[1]+'" alt="'+f[0]+'" loading="lazy"></div><div class="home-folder-label">'+f[0]+'</div></a>').join('');
+}
 const SUPABASE_URL='https://nmfngctyvkhpaqngbuyw.supabase.co';
 const SUPABASE_KEY='sb_publishable_iPQiqgg3q-bFS6DbfCD9Zw_EJtt388B';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
