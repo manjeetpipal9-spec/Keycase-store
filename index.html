@@ -348,6 +348,7 @@ function isCrystalProduct(p){return [p.section,p.category,p.name].join(' ').toLo
 "HMD":["HMD Skyline","HMD Fusion","HMD Crest Max","HMD Crest"],
 "Jio":["JioPhone Next","JioBharat V3","JioBharat K1 Karbonn"]
 };
+let activeCrystalMag='without';
 function setupCrystalPicker(){
  const category=$('crystalCategory'),brand=$('crystalBrand'),model=$('crystalModel');
  const crystal=crystalProducts();
@@ -362,12 +363,13 @@ function setupCrystalPicker(){
   model.innerHTML='<option value="">Choose phone model</option>'+all.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
   model.disabled=!chosen;
  }
- category.onchange=()=>{$('crystalClearProducts').innerHTML='<small>Now select your phone brand and model.</small>'};
- brand.onchange=()=>{fillModels();$('crystalClearProducts').innerHTML='<small>Now select your exact phone model.</small>'};
- $('crystalFind').onclick=()=>{if(!brand.value){brand.focus();return}if(!model.value){model.focus();return}renderCrystalClear(document.querySelector('[data-crystal-filter].active')?.dataset.crystalFilter||'without');$('crystalClearProducts').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ category.onchange=()=>{$('crystalClearProducts').innerHTML='<small>Selected: '+(activeCrystalMag==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'. Now choose your phone brand and model.</small>'};
+ brand.onchange=()=>{fillModels();$('crystalClearProducts').innerHTML='<small>Selected: '+(activeCrystalMag==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'. Now select your exact phone model.</small>'};
+ $('crystalFind').onclick=()=>{if(!brand.value){brand.focus();return}if(!model.value){model.focus();return}renderCrystalClear(activeCrystalMag);$('crystalClearProducts').scrollIntoView({behavior:'smooth',block:'nearest'})};
  model.innerHTML='<option value="">Choose phone model</option>';model.disabled=true;
 }
-function renderCrystalClear(mode){
+function renderCrystalClear(mode=activeCrystalMag){
+ activeCrystalMag=mode==='with'?'with':'without';
  const selectedCategory=$('crystalCategory')?.value||'',selectedBrand=$('crystalBrand')?.value||'',selectedModel=$('crystalModel')?.value||'';
  if(/(?:\\bfold\\b|foldable)/i.test(selectedModel)){ $('crystalClearProducts').innerHTML='<small>Fold and foldable phone models are excluded from the ₹199 Crystal Clear Sale.</small>';return;}
  if(!selectedBrand||!selectedModel){$('crystalClearProducts').innerHTML='<small>First select a category, phone brand, and model.</small>';return}
@@ -415,7 +417,7 @@ function renderDeviceFinder(){
  model.onchange=()=>{if(model.value){$('search').value=model.value;activeSectionFilter='';activeCategoryFilter=category.value;renderProducts();}};
 }
 $('search').addEventListener('input',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.querySelectorAll('[data-collection-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.collectionNav;if(k==='crystal'){openCollectionTarget('#crystal-case');return}activeSectionFilter=k;activeCategoryFilter='';$('search').value='';$('brand').value='';$('catalogueToolbar').classList.remove('hidden');$('catalogueHeading').classList.remove('hidden');$('products').classList.remove('hidden');renderProducts();$('catalogueHeading').scrollIntoView({behavior:'smooth',block:'start'})}));
-document.querySelectorAll('[data-crystal-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-crystal-filter]').forEach(x=>x.classList.toggle('active',x===b));renderCrystalClear(b.dataset.crystalFilter)}));$('brand').addEventListener('change',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.addEventListener('click',e=>{const shop=e.target.closest('[data-shop-section],[data-shop-category]');if(!shop)return;if(String(shop.dataset.shopCategory||shop.textContent||'').toLowerCase().includes('crystal clear')){$('crystalClearSection').scrollIntoView({behavior:'smooth',block:'start'});return}activeSectionFilter=shop.dataset.shopSection||'';activeCategoryFilter=shop.dataset.shopCategory||'';$('brand').value='';$('search').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth',block:'start'});});$('clearProductFilter').onclick=()=>{activeSectionFilter='';activeCategoryFilter='';$('brand').value='';$('search').value='';renderProducts()};$('year').textContent=new Date().getFullYear();let cart=JSON.parse(sessionStorage.getItem('keycase_cart')||'[]');
+document.querySelectorAll('[data-crystal-filter]').forEach(b=>b.addEventListener('click',()=>{activeCrystalMag=b.dataset.crystalFilter==='with'?'with':'without';document.querySelectorAll('[data-crystal-filter]').forEach(x=>{const selected=x.dataset.crystalFilter===activeCrystalMag;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',selected?'true':'false')});renderCrystalClear(activeCrystalMag)}));$('brand').addEventListener('change',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.addEventListener('click',e=>{const shop=e.target.closest('[data-shop-section],[data-shop-category]');if(!shop)return;if(String(shop.dataset.shopCategory||shop.textContent||'').toLowerCase().includes('crystal clear')){$('crystalClearSection').scrollIntoView({behavior:'smooth',block:'start'});return}activeSectionFilter=shop.dataset.shopSection||'';activeCategoryFilter=shop.dataset.shopCategory||'';$('brand').value='';$('search').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth',block:'start'});});$('clearProductFilter').onclick=()=>{activeSectionFilter='';activeCategoryFilter='';$('brand').value='';$('search').value='';renderProducts()};$('year').textContent=new Date().getFullYear();let cart=JSON.parse(sessionStorage.getItem('keycase_cart')||'[]');
 function saveCart(){sessionStorage.setItem('keycase_cart',JSON.stringify(cart));$('cartCount').textContent=cart.reduce((n,x)=>n+x.quantity,0);renderCart()}
 function cartKey(x){return String(x.product_id)+"|"+String(x.selected_brand||"")+"|"+String(x.selected_model||"")+"|"+String(x.magsafe_option||"")+"|"+String(x.selected_image_url||"");}
 function renderCart(){
