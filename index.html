@@ -460,6 +460,8 @@ async function checkPaymentReturn(){
  }catch(err){$('checkoutMessage').textContent=err.message||String(err);}
 }
 saveCart();checkPaymentReturn();
+// Populate the ₹199 Crystal Clear brand/model selectors immediately; do not wait for product API loading.
+setupCrystalPicker();
 Promise.all([loadBanners(),loadProducts(),loadCategories()]);
 })();
 </script></body></html>
