@@ -512,4 +512,36 @@ Promise.all([loadBanners(),loadProducts(),loadCategories()]);
   brand.style.pointerEvents='auto'; model.style.pointerEvents='auto';
 })();
 </script>
+
+<script>
+/* Crystal Clear MagSafe toggle safety handler */
+(function(){
+  'use strict';
+  document.querySelectorAll('#crystalClearSection [data-crystal-filter]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var mode=button.getAttribute('data-crystal-filter')==='with'?'with':'without';
+      document.querySelectorAll('#crystalClearSection [data-crystal-filter]').forEach(function(item){
+        var selected=item.getAttribute('data-crystal-filter')===mode;
+        item.classList.toggle('active',selected);
+        item.setAttribute('aria-pressed',selected?'true':'false');
+      });
+      var label=mode==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE';
+      var result=document.getElementById('crystalClearProducts');
+      if(result){
+        result.querySelectorAll('[data-crystal-add]').forEach(function(add){
+          add.setAttribute('data-crystal-mag',mode==='with'?'With MagSafe':'Without MagSafe');
+        });
+        result.querySelectorAll('.kc-crystal-match small').forEach(function(small){
+          if(/WITH MAGSAFE|WITHOUT MAGSAFE/i.test(small.textContent)){
+            small.textContent=small.textContent.replace(/WITH MAGSAFE|WITHOUT MAGSAFE/i,label);
+          }
+        });
+        if(!result.querySelector('[data-crystal-add]') && !result.querySelector('.kc-crystal-match')){
+          result.innerHTML='<small>'+label+'. Now choose your phone brand and model.</small>';
+        }
+      }
+    },false);
+  });
+})();
+</script>
 </body></html>
