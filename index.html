@@ -210,7 +210,7 @@ function setupCrystalPicker(){
  function fillModels(){
   const chosen=brand.value,known=CRYSTAL_PHONE_MODELS[chosen]||[];
   const extra=crystal.filter(p=>String(p.brand||'').toLowerCase()===chosen.toLowerCase()).flatMap(p=>[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||'']).map(x=>String(x).trim()).filter(Boolean);
-  const all=[...new Set([...known,...extra])].sort((a,b)=>a.localeCompare(b));
+  const all=[...new Set([...known,...extra])].filter(m=>!/(?:\\bfold\\b|foldable)/i.test(m)).sort((a,b)=>a.localeCompare(b));
   model.innerHTML='<option value="">Choose phone model</option>'+all.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
   model.disabled=!chosen;
  }
