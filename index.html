@@ -221,6 +221,7 @@ function setupCrystalPicker(){
 }
 function renderCrystalClear(mode){
  const selectedCategory=$('crystalCategory')?.value||'',selectedBrand=$('crystalBrand')?.value||'',selectedModel=$('crystalModel')?.value||'';
+ if(/(?:\\bfold\\b|foldable)/i.test(selectedModel)){ $('crystalClearProducts').innerHTML='<small>Fold and foldable phone models are excluded from the ₹199 Crystal Clear Sale.</small>';return;}
  if(!selectedBrand||!selectedModel){$('crystalClearProducts').innerHTML='<small>First select a category, phone brand, and model.</small>';return}
  const list=crystalProducts().filter(p=>{
   const category=String(p.category||p.section||'').trim().toLowerCase(),categoryMatch=!selectedCategory||category===selectedCategory.toLowerCase();
