@@ -166,7 +166,7 @@ select option{background:#0b1b2d;color:#eaf3ff}
 <section id="bannerSlider" class="slider" aria-label="Top photo banner slider"><div id="slides"></div><button class="slide-control prev" id="prev" aria-label="Previous banner">‹</button><button class="slide-control next" id="next" aria-label="Next banner">›</button><div class="dots" id="dots"></div></section>
 <section id="homeCategorySection" class="home-category-section" aria-label="Shop collections"><div class="home-category-head"><h2>Shop by Collection</h2></div><div id="homeCategoryRail" class="home-category-rail"></div></section>
 <section id="bottomBannerSlider" class="slider" aria-label="Second store slider"><div id="bottomSlides"></div><button class="slide-control prev" id="bottomPrev" aria-label="Previous banner">‹</button><button class="slide-control next" id="bottomNext" aria-label="Next banner">›</button><div class="dots" id="bottomDots"></div></section>
-<section id="antiYellowSection" class="kc-variant-section"><div class="kc-section-head"><div><h2>Premium Crystal Clear Cover – Anti-Yellow &amp; Scratch Proof</h2><p>Advanced anti-yellowing and scratch-resistant protection for a crystal-clear finish.</p><div class="kc-sale-line"><strong>SALE PRICE ₹399</strong> <del>MRP ₹999</del></div><span class="kc-mini-label">ALL PHONE MODELS AVAILABLE · INCLUDING FOLDABLE PHONES</span></div></div><div id="antiYellowProducts" class="grid"><div class="empty">Loading premium covers…</div></div></section>
+<section id="antiYellowSection" class="kc-variant-section"><div class="kc-section-head"><div><h2>Premium Crystal Clear Cover – Anti-Yellow &amp; Scratch Proof</h2><p>Advanced anti-yellowing and scratch-resistant protection for a crystal-clear finish.</p><div class="kc-sale-line"><strong>SALE PRICE ₹399</strong> <del>MRP ₹999</del></div><span class="kc-mini-label">ALL PHONE MODELS AVAILABLE · INCLUDING FOLDABLE PHONES</span></div></div><div class="kc-variant-tabs" role="group" aria-label="Anti-Yellow MagSafe option"><button type="button" class="kc-variant-tab active" data-anti-yellow-filter="without" aria-pressed="true">WITHOUT MAG</button><button type="button" class="kc-variant-tab" data-anti-yellow-filter="with" aria-pressed="false">WITH MAG</button></div><div class="kc-crystal-picker"><select id="antiYellowBrand"><option value="">Choose phone brand</option></select><select id="antiYellowModel" disabled><option value="">Choose phone model</option></select><button type="button" id="antiYellowFind">CONTINUE</button></div><div id="antiYellowProducts" class="kc-crystal-result" aria-live="polite"><small>Choose MagSafe option, brand, and exact phone model.</small></div><div class="empty">Loading premium covers…</div></div></section>
 <section id="crystalClearSection" class="kc-variant-section hidden"><div class="kc-section-head"><div><h2>Crystal Case</h2><p>Choose WITH MAG or WITHOUT MAG, then your phone brand and exact model.</p></div></div><div class="demo-section-head"><div><h2>Crystal Clear Covers</h2><p>Choose your phone model and MagSafe option</p><div class="kc-sale-line"><strong>SALE PRICE ₹199</strong> <del>MRP ₹999</del> <span>LIMITED OFFER</span></div></div></div><div class="demo-crystal-rail" id="crystalPhotoRail" aria-label="Crystal Clear cover photo slideshow">
 <article class="demo-crystal-card"><img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=1400&q=90" alt="Crystal clear phone case" loading="lazy"><div><b>Crystal Clear · Transparent</b><small>CRYSTAL CLEAR COLLECTION</small></div></article>
 <article class="demo-crystal-card"><img src="https://casetino.in/cdn/shop/files/16-Pro-Max_Clear_Tech_Case.jpg?v=1764203778&width=1080" alt="Transparent clear case with magnetic ring" loading="lazy"><div><b>Clear · Magnetic Style</b><small>CRYSTAL CLEAR COLLECTION</small></div></article>
@@ -380,7 +380,42 @@ function renderCrystalClear(mode=activeCrystalMag){
   const phoneMatch=universal||(String(p.brand||'').trim().toLowerCase()===selectedBrand.toLowerCase()&&models.includes(selectedModel.toLowerCase()));
   return categoryMatch&&phoneMatch;
  });
- $('crystalClearProducts').innerHTML=list.length?list.map(p=>'<div class="kc-crystal-match"><div><b>'+esc(selectedBrand)+' · '+esc(selectedModel)+'</b><small>'+esc(selectedCategory||'Crystal Clear')+' · '+(mode==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'</small><strong><span style="color:#b3261e">SALE '+money(p.price)+'</span> <del style="color:#777;font-size:12px">MRP '+money(p.mrp||999)+'</del></strong></div><button type="button" class="add" data-crystal-add="'+esc(p.id)+'" data-crystal-brand="'+esc(selectedBrand)+'" data-crystal-model="'+esc(selectedModel)+'" data-crystal-mag="'+(mode==='with'?'With MagSafe':'Without MagSafe')+'">ADD TO CART</button></div>').join(''):'<div class="kc-crystal-match"><div><b>A cover is not available for this selection yet.</b><small>Try another phone model or check the selected category.</small></div></div>';
+ $('crystalClearProducts').innerHTML=list.length?list.map(p=>'<div class="kc-crystal-match"><div><b>'+esc(selectedBrand)+' · '+esc(selectedModel)+'</b><smallet activeAntiYellowMag='without';
+function setupAntiYellowPicker(){
+ const brand=$('antiYellowBrand'),model=$('antiYellowModel');
+ if(!brand||!model)return;
+ const brands=sortBrandsByPopularity(Object.keys(CRYSTAL_PHONE_MODELS));
+ brand.innerHTML='<option value="">Choose phone brand</option>'+brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
+ function fillModels(){
+  const chosen=brand.value,known=CRYSTAL_PHONE_MODELS[chosen]||[];
+  const extra=products.filter(p=>/anti[\s-]*yellow/i.test([p.name,p.section,p.category].join(' '))&&String(p.brand||'').toLowerCase()===chosen.toLowerCase()).flatMap(p=>[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||'']).map(x=>String(x).trim()).filter(Boolean);
+  const all=[...new Set([...known,...extra])].sort((a,b)=>a.localeCompare(b));
+  model.innerHTML='<option value="">Choose phone model</option>'+all.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
+  model.disabled=!chosen;
+ }
+ brand.onchange=()=>{fillModels();$('antiYellowProducts').innerHTML='<small>Now select your exact phone model.</small>'};
+ $('antiYellowFind').onclick=()=>{if(!brand.value){brand.focus();return}if(!model.value){model.focus();return}renderAntiYellowSelection();};
+ document.querySelectorAll('[data-anti-yellow-filter]').forEach(button=>button.addEventListener('click',()=>{
+  activeAntiYellowMag=button.dataset.antiYellowFilter==='with'?'with':'without';
+  document.querySelectorAll('[data-anti-yellow-filter]').forEach(x=>{const on=x.dataset.antiYellowFilter===activeAntiYellowMag;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});
+  if(brand.value&&model.value)renderAntiYellowSelection();
+ }));
+}
+function renderAntiYellowSelection(){
+ const brand=$('antiYellowBrand').value,model=$('antiYellowModel').value;
+ if(!brand||!model)return;
+ const rows=products.filter(p=>/anti[\s-]*yellow/i.test([p.name,p.section,p.category].join(' '))&&isCatalogVisible(p));
+ const matches=rows.filter(p=>{
+  const universal=String(p.model||'').trim().toLowerCase()==='universal'||(!String(p.brand||'').trim()&&!(Array.isArray(p.compatible_models)&&p.compatible_models.length)&&!(Array.isArray(p.mobile_models)&&p.mobile_models.length));
+  const supported=[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||''].map(x=>String(x).trim().toLowerCase());
+  return universal||(String(p.brand||'').trim().toLowerCase()===brand.toLowerCase()&&supported.includes(model.toLowerCase()));
+ });
+ $('antiYellowProducts').innerHTML=matches.length?matches.map(p=>'<div class="kc-crystal-match"><div><b>'+esc(brand)+' · '+esc(model)+'</b><small>ANTI-YELLOW & SCRATCH PROOF · '+(activeAntiYellowMag==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'</small><strong><span style="color:#b3261e">SALE '+money(p.price)+'</span> <del style="color:#777;font-size:12px">MRP '+money(p.mrp||999)+'</del></strong></div><button type="button" class="add" data-crystal-add="'+esc(p.id)+'" data-crystal-brand="'+esc(brand)+'" data-crystal-model="'+esc(model)+'" data-crystal-mag="'+(activeAntiYellowMag==='with'?'With MagSafe':'Without MagSafe')+'">ADD TO CART</button></div>').join(''):'<div class="kc-crystal-match"><div><b>Cover not available for this selection.</b><small>Please check the selected phone model.</small></div></div>';
+}
+function renderAntiYellowSection(){
+ const target=$('antiYellowProducts');
+ if(target&&!target.querySelector('.kc-crystal-match'))target.innerHTML='<small>Choose MagSafe option, brand, and exact phone model.</small>';
+}esc(selectedModel)+'" data-crystal-mag="'+(mode==='with'?'With MagSafe':'Without MagSafe')+'">ADD TO CART</button></div>').join(''):'<div class="kc-crystal-match"><div><b>A cover is not available for this selection yet.</b><small>Try another phone model or check the selected category.</small></div></div>';
 }
 function renderAntiYellowSection(){const rows=products.filter(p=>/anti[\s-]*yellow/i.test([p.name,p.section,p.category].join(' '))&&isCatalogVisible(p));$('antiYellowProducts').innerHTML=rows.length?rows.map(p=>productCard(p)).join(''):'<div class="kc-placeholder"><b>Premium Anti-Yellow Covers</b><small>Publish the Anti-Yellow product in the Admin Panel to display it here.</small></div>';}
 function demoProductRail(title,subtitle,images){return '<div class="demo-section-head"><div><h2>'+title+'</h2><p>'+subtitle+'</p></div></div><div class="horizontal-rail">'+images.map((u,i)=>'<article class="demo-product-card"><img src="'+u+'" alt="KEYCASE demo product '+(i+1)+'" loading="lazy"><div class="info"><small>KEYCASE · DEMO PREVIEW</small><h3>'+['Minimal Designer Case','Premium Printed Case','Everyday Protection','Everyday Protection'][i%4]+'</h3><p>Actual photos and prices will come from the Admin Panel.</p><span class="demo-tag">SAMPLE DESIGN</span></div></article>').join('')+'</div>'}function renderBestSellers(){const available=products.filter(p=>!isCrystalProduct(p)&&isCatalogVisible(p));const featured=available.filter(p=>p.is_featured===true);const list=(featured.length?featured:available).slice(0,8);$('bestSellersSection').classList.remove('hidden');$('bestSellers').innerHTML=list.length?'<div class="demo-section-head"><div><h2>Best Sellers</h2><p>Customer favourites from KEYCASE</p></div></div><div class="horizontal-rail">'+list.map(productCard).join('')+'</div>':'<div class="kc-coming-soon"><span>COMING SOON</span><strong>Best Sellers</strong><small>Products will appear here after they are uploaded and published.</small></div>'}
@@ -464,6 +499,7 @@ async function checkPaymentReturn(){
 saveCart();checkPaymentReturn();
 // Populate the ₹199 Crystal Clear brand/model selectors immediately; do not wait for product API loading.
 setupCrystalPicker();
+setupAntiYellowPicker();
 Promise.all([loadBanners(),loadProducts(),loadCategories()]);
 })();
 </script>
