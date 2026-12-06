@@ -350,23 +350,30 @@ function isCrystalProduct(p){return [p.section,p.category,p.name].join(' ').toLo
 };
 let activeCrystalMag='without';
 function setupCrystalPicker(){
- const category=$('crystalCategory'),brand=$('crystalBrand'),model=$('crystalModel');
+ const category=$('crystalCategory'),brand=$('crystalBrand'),model=$('crystalModel'),find=$('crystalFind');
+ if(!category||!brand||!model||!find)return;
  const crystal=crystalProducts();
  const categories=[...new Set(crystal.map(p=>String(p.category||p.section||'').trim()).filter(Boolean))].sort();
+ const oldCategory=category.value,oldBrand=brand.value,oldModel=model.value;
  category.innerHTML='<option value="">All Crystal Clear Categories</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
- const brands=sortBrandsByPopularity(Object.keys(CRYSTAL_PHONE_MODELS));
- brand.innerHTML='<option value="">Choose phone brand</option>'+brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
+ if(categories.includes(oldCategory))category.value=oldCategory;
+ const brands=sortBrandsByPopularity(Object.keys(CRYSTAL_PHONE_MODELS||{}));
+ brand.innerHTML='<option value="">Choose phone brand</option>'+brands.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+ if(brands.includes(oldBrand))brand.value=oldBrand;
  function fillModels(){
-  const chosen=brand.value,known=CRYSTAL_PHONE_MODELS[chosen]||[];
-  const extra=crystal.filter(p=>String(p.brand||'').toLowerCase()===chosen.toLowerCase()).flatMap(p=>[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||'']).map(x=>String(x).trim()).filter(Boolean);
-  const all=[...new Set([...known,...extra])].filter(m=>!/\bfold\b|foldable/i.test(m)).sort((a,b)=>a.localeCompare(b));
-  model.innerHTML='<option value="">Choose phone model</option>'+all.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
-  model.disabled=!chosen;
+  const chosen=brand.value,known=(CRYSTAL_PHONE_MODELS||{})[chosen]||[];
+  const extra=crystal.filter(p=>String(p.brand||'').trim().toLowerCase()===chosen.toLowerCase()).flatMap(p=>[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||'']).map(v=>String(v).trim()).filter(Boolean);
+  const all=[...new Set([...known,...extra])].filter(v=>! /\\bfold\\b|foldable/i.test(v)).sort((x,y)=>x.localeCompare(y));
+  model.innerHTML='<option value="">Choose phone model</option>'+all.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+  model.disabled=!chosen||!all.length;
+  if(oldModel&&all.includes(oldModel))model.value=oldModel;
  }
- category.onchange=()=>{$('crystalClearProducts').innerHTML='<small>Selected: '+(activeCrystalMag==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'. Now choose your phone brand and model.</small>'};
- brand.onchange=()=>{fillModels();$('crystalClearProducts').innerHTML='<small>Selected: '+(activeCrystalMag==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'. Now select your exact phone model.</small>'};
- $('crystalFind').onclick=()=>{if(!brand.value){brand.focus();return}if(!model.value){model.focus();return}renderCrystalClear(activeCrystalMag);$('crystalClearProducts').scrollIntoView({behavior:'smooth',block:'nearest'})};
- model.innerHTML='<option value="">Choose phone model</option>';model.disabled=true;
+ brand.onchange=()=>{fillModels();$('crystalClearProducts').innerHTML='<small>Now select your exact phone model, then tap CONTINUE.</small>'};
+ category.onchange=()=>{$('crystalClearProducts').innerHTML='<small>Category updated. Select your phone brand and model.</small>'};
+ model.onchange=()=>{$('crystalClearProducts').innerHTML='<small>Tap CONTINUE to see matching covers.</small>'};
+ find.onclick=()=>{if(!brand.value){brand.focus();return}if(!model.value){model.focus();return}renderCrystalClear(activeCrystalMag);$('crystalClearProducts').classList.remove('hidden');$('crystalClearProducts').scrollIntoView({behavior:'smooth',block:'center'})};
+ fillModels();
+ document.querySelectorAll('#crystalClearSection [data-crystal-filter]').forEach(button=>{button.onclick=()=>{activeCrystalMag=button.dataset.crystalFilter==='with'?'with':'without';document.querySelectorAll('#crystalClearSection [data-crystal-filter]').forEach(x=>{const on=x.dataset.crystalFilter===activeCrystalMag;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});$('crystalClearProducts').innerHTML='<small>MagSafe option updated. Select brand and model, then tap CONTINUE.</small>'}});
 }
 function renderCrystalClear(mode=activeCrystalMag){
  activeCrystalMag=mode==='with'?'with':'without';
@@ -384,30 +391,22 @@ function renderCrystalClear(mode=activeCrystalMag){
 function setupAntiYellowPicker(){
  const brand=$('antiYellowBrand'),model=$('antiYellowModel'),find=$('antiYellowFind');
  if(!brand||!model||!find)return;
- const modelMap=CRYSTAL_PHONE_MODELS||{};
+ const modelMap=CRYSTAL_PHONE_MODELS||{},oldBrand=brand.value,oldModel=model.value;
  const brands=sortBrandsByPopularity(Object.keys(modelMap));
- const previousBrand=brand.value;
- brand.innerHTML='<option value="">Choose phone brand</option>'+brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
- if(previousBrand&&brands.includes(previousBrand))brand.value=previousBrand;
+ brand.innerHTML='<option value="">Choose phone brand</option>'+brands.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+ if(brands.includes(oldBrand))brand.value=oldBrand;
  function fillModels(){
-  const chosen=brand.value,previousModel=model.value;
-  const known=modelMap[chosen]||[];
-  const extra=products.filter(p=>/anti[\\s-]*yellow/i.test([p.name,p.section,p.category].join(' '))&&String(p.brand||'').trim().toLowerCase()===chosen.toLowerCase()).flatMap(p=>[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||'']).map(x=>String(x).trim()).filter(Boolean);
-  const all=[...new Set([...known,...extra])].sort((a,b)=>a.localeCompare(b));
-  model.innerHTML='<option value="">Choose phone model</option>'+all.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
+  const chosen=brand.value,known=modelMap[chosen]||[];
+  const extra=products.filter(p=>/anti[\\s-]*yellow/i.test([p.name,p.section,p.category].join(' '))&&String(p.brand||'').trim().toLowerCase()===chosen.toLowerCase()).flatMap(p=>[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||'']).map(v=>String(v).trim()).filter(Boolean);
+  const all=[...new Set([...known,...extra])].sort((x,y)=>x.localeCompare(y));
+  model.innerHTML='<option value="">Choose phone model</option>'+all.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
   model.disabled=!chosen||!all.length;
-  if(previousModel&&all.includes(previousModel))model.value=previousModel;
+  if(oldModel&&all.includes(oldModel))model.value=oldModel;
  }
- brand.onchange=()=>{fillModels();const out=$('antiYellowProducts');if(out)out.innerHTML='<small>Now select your exact phone model.</small>'};
- model.onchange=()=>{const out=$('antiYellowProducts');if(out)out.innerHTML='<small>Tap CONTINUE to see matching covers.</small>'};
- find.onclick=()=>{if(!brand.value){brand.focus();return}if(!model.value){model.focus();return}renderAntiYellowSelection()};
- document.querySelectorAll('#antiYellowSection [data-anti-yellow-filter]').forEach(button=>{
-  button.onclick=()=>{
-   activeAntiYellowMag=button.dataset.antiYellowFilter==='with'?'with':'without';
-   document.querySelectorAll('#antiYellowSection [data-anti-yellow-filter]').forEach(x=>{const on=x.dataset.antiYellowFilter===activeAntiYellowMag;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});
-   const out=$('antiYellowProducts');if(out)out.innerHTML='<small>'+(brand.value&&model.value?'Selection updated. Tap CONTINUE to refresh results.':'Choose your brand and model, then tap CONTINUE.')+'</small>';
-  };
- });
+ brand.onchange=()=>{fillModels();$('antiYellowProducts').innerHTML='<small>Now select your exact phone model, then tap CONTINUE.</small>'};
+ model.onchange=()=>{$('antiYellowProducts').innerHTML='<small>Tap CONTINUE to see matching covers.</small>'};
+ find.onclick=()=>{if(!brand.value){brand.focus();return}if(!model.value){model.focus();return}renderAntiYellowSelection();$('antiYellowProducts').classList.remove('hidden');$('antiYellowProducts').scrollIntoView({behavior:'smooth',block:'center'})};
+ document.querySelectorAll('#antiYellowSection [data-anti-yellow-filter]').forEach(button=>{button.onclick=()=>{activeAntiYellowMag=button.dataset.antiYellowFilter==='with'?'with':'without';document.querySelectorAll('#antiYellowSection [data-anti-yellow-filter]').forEach(x=>{const on=x.dataset.antiYellowFilter===activeAntiYellowMag;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});$('antiYellowProducts').innerHTML='<small>MagSafe option updated. Select brand and model, then tap CONTINUE.</small>'}});
  fillModels();
 }
 function renderAntiYellowSelection(){
