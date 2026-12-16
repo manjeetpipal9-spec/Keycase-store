@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-old.html
+
+Sitemap: https://keycase.store/sitemap.xml
