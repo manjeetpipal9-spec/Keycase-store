@@ -282,6 +282,7 @@ async function checkPaymentReturn(){
  }catch(err){$('checkoutMessage').textContent=err.message||String(err);}
 }
 saveCart();checkPaymentReturn();
+setupCrystalPickers();
 Promise.all([loadBanners(),loadProducts(),loadCategories()]);
 })();
 </script></body></html>
