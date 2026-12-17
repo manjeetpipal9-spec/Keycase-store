@@ -358,6 +358,9 @@ body.kc-crystal399-page #crystal399Find{width:auto!important;height:auto!importa
 .kc-menu-head h2{margin:0;font:700 17px Arial,sans-serif;letter-spacing:2px}
 .kc-menu-head button{width:34px;height:34px;border:1px solid #ddd;background:#fff;color:#171717;font-size:25px;line-height:1;cursor:pointer}
 .kc-menu-content{padding-top:8px}
+.kc-menu-category-link{display:flex;align-items:center;justify-content:space-between;padding:16px 2px;border-bottom:1px solid #e9e6e1;color:#171717;font-size:13px;font-weight:800;letter-spacing:.35px}
+.kc-menu-category-link:after{content:"›";font-size:20px;font-weight:400;color:#a17d4d}
+.kc-menu-category-link:focus-visible{outline:2px solid #a17d4d;outline-offset:3px}
 .kc-menu-content>details{border-bottom:1px solid #e9e6e1;padding:17px 2px}
 .kc-menu-content>details>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:800;letter-spacing:.35px;position:relative;padding-right:24px}
 .kc-menu-content>details>summary::-webkit-details-marker,.kc-menu-faq summary::-webkit-details-marker{display:none}
@@ -388,6 +391,9 @@ body.kc-crystal399-page #crystal399Find{width:auto!important;height:auto!importa
  <aside class="kc-menu-panel" role="dialog" aria-modal="true" aria-labelledby="kcMenuTitle">
   <div class="kc-menu-head"><h2 id="kcMenuTitle">MENU</h2><button type="button" id="kcMenuClose" aria-label="Close menu">×</button></div>
   <div class="kc-menu-content">
+   <a class="kc-menu-category-link" href="#crystalClearSection">Crystal Clear Covers</a>
+   <a class="kc-menu-category-link" href="#crystalClearSection">₹199 Collection</a>
+   <a class="kc-menu-category-link" href="/?view=crystal399">₹399 Collection</a>
    <details><summary>Choose Your Model</summary><p>Use the phone brand and model selector to see the covers available for your device.</p></details>
    <details><summary>Explore Your Options</summary><p>Check the product listing for available colours and MagSafe or non-MagSafe choices.</p></details>
    <details><summary>Cashfree Checkout</summary><p>Complete your order through the secure payment checkout after entering your delivery details.</p></details>
@@ -462,6 +468,7 @@ const menuOverlay=$('kcMenuOverlay'),menuToggle=$('kcMenuToggle'),menuClose=$('k
 function setMenuOpen(open){if(!menuOverlay||!menuToggle)return;menuOverlay.classList.toggle('hidden',!open);menuOverlay.setAttribute('aria-hidden',String(!open));menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.style.overflow=open?'hidden':'';}
 if(menuToggle)menuToggle.addEventListener('click',()=>setMenuOpen(true));
 if(menuClose)menuClose.addEventListener('click',()=>setMenuOpen(false));
+if(menuOverlay)menuOverlay.querySelectorAll('.kc-menu-category-link').forEach(link=>link.addEventListener('click',()=>setMenuOpen(false)));
 if(menuOverlay)menuOverlay.addEventListener('click',e=>{if(e.target===menuOverlay)setMenuOpen(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOverlay&&!menuOverlay.classList.contains('hidden'))setMenuOpen(false);});
 if(isCrystal399Page){const crystalTitle=document.querySelector('#crystalPremiumSection .kc-section-head h2');if(crystalTitle)crystalTitle.textContent='Premium Crystal Clear Cover';const addButton=document.getElementById('crystal399Find');if(addButton){addButton.textContent='ADD TO CART';addButton.setAttribute('aria-label','Show available covers to add to cart');addButton.title='Show available covers';}}
