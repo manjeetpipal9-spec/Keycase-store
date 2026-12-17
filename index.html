@@ -345,17 +345,64 @@ body:not(.kc-crystal399-page) #crystalPremiumSection{display:none!important}
 <style>
 body.kc-crystal399-page #crystal399Find{width:auto!important;height:auto!important;min-width:0!important;padding:13px 18px!important;margin:0!important;border:0!important;border-radius:0!important;background:#FF9900!important;color:#fff!important;font-size:10px!important;font-weight:800!important;letter-spacing:.5px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}
 </style>
+<style>
+
+.kc-header-main{grid-template-columns:24px 24px minmax(0,1fr) 30px;gap:14px}
+.kc-menu-button{width:24px;height:28px;padding:4px 1px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer}
+.kc-menu-button span{display:block;width:21px;height:2px;background:#fff;border-radius:2px}
+.kc-header-search{justify-content:flex-start}
+.logo{justify-self:center}
+.kc-menu-overlay{position:fixed;inset:0;z-index:1200;background:#0009}
+.kc-menu-panel{position:absolute;top:0;left:0;width:min(390px,88vw);height:100%;overflow-y:auto;background:#fff;color:#171717;box-shadow:12px 0 40px #0003;padding:0 20px 28px}
+.kc-menu-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:19px 0 16px;background:#fff;border-bottom:1px solid #e9e6e1}
+.kc-menu-head h2{margin:0;font:700 17px Arial,sans-serif;letter-spacing:2px}
+.kc-menu-head button{width:34px;height:34px;border:1px solid #ddd;background:#fff;color:#171717;font-size:25px;line-height:1;cursor:pointer}
+.kc-menu-content{padding-top:8px}
+.kc-menu-content>details{border-bottom:1px solid #e9e6e1;padding:17px 2px}
+.kc-menu-content>details>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:800;letter-spacing:.35px;position:relative;padding-right:24px}
+.kc-menu-content>details>summary::-webkit-details-marker,.kc-menu-faq summary::-webkit-details-marker{display:none}
+.kc-menu-content>details>summary:after{content:"+";position:absolute;right:3px;top:-4px;font-size:20px;font-weight:400;color:#a17d4d}
+.kc-menu-content>details[open]>summary:after{content:"−"}
+.kc-menu-content>details>p,.kc-menu-faq p{margin:11px 20px 0 0;color:#777;font-size:12px;line-height:1.75}
+.kc-menu-faq{padding-top:8px}
+.kc-menu-faq details{padding:12px 0;border-top:1px solid #f0eeeb}
+.kc-menu-faq summary{list-style:none;cursor:pointer;font-size:12px;font-weight:700;padding-right:20px}
+.kc-menu-faq p{margin-top:8px}
+@media(max-width:650px){.kc-header-main{grid-template-columns:23px 23px minmax(0,1fr) 30px;gap:10px;padding:0 14px}.logo{font-size:19px;letter-spacing:1.1px}.kc-menu-panel{width:min(360px,88vw)}}
+@media(max-width:370px){.kc-header-main{gap:7px;padding:0 10px}.logo{font-size:17px;letter-spacing:.7px}}
+
+</style>
 </head>
 <body>
 <div class="promo-ribbon">PREMIUM PHONE COVERS &nbsp; · &nbsp; DESIGNED FOR YOUR DEVICE &nbsp; · &nbsp; SECURE CHECKOUT</div>
 <header class="kc-header">
  <div class="kc-header-main">
+  <button type="button" id="kcMenuToggle" class="kc-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="kcMenuOverlay"><span></span><span></span><span></span></button>
   <div class="kc-header-search"><a class="kc-icon-link" href="#search" aria-label="Search">⌕</a></div>
   <a class="logo" href="/">KEYCASE<span>.</span>STORE</a>
   <div class="kc-header-tools"><button id="cartOpen" class="kc-bag" aria-label="Open shopping cart"><span class="kc-cartcase-wrap"><svg class="kc-cartcase-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7V5.8A2.8 2.8 0 0 1 10.8 3h2.4A2.8 2.8 0 0 1 16 5.8V7"/><rect x="4.5" y="7" width="15" height="14" rx="2"/></svg><span id="cartCount">0</span></span></button></div>
  </div>
  <nav class="kc-nav"><a href="#crystalClearSection">CRYSTAL CLEAR ₹199</a><a href="#crystalPremiumSection">ANTI-YELLOW ₹399</a></nav>
 </header>
+<div id="kcMenuOverlay" class="kc-menu-overlay hidden" aria-hidden="true">
+ <aside class="kc-menu-panel" role="dialog" aria-modal="true" aria-labelledby="kcMenuTitle">
+  <div class="kc-menu-head"><h2 id="kcMenuTitle">MENU</h2><button type="button" id="kcMenuClose" aria-label="Close menu">×</button></div>
+  <div class="kc-menu-content">
+   <details><summary>Choose Your Model</summary><p>Use the phone brand and model selector to see the covers available for your device.</p></details>
+   <details><summary>Explore Your Options</summary><p>Check the product listing for available colours and MagSafe or non-MagSafe choices.</p></details>
+   <details><summary>Cashfree Checkout</summary><p>Complete your order through the secure payment checkout after entering your delivery details.</p></details>
+   <details><summary>Mobile Cover Shopping FAQs</summary>
+    <div class="kc-menu-faq">
+     <details><summary>How do I find a cover for my phone model?</summary><p>Choose your phone brand and model in the relevant product finder on KEYCASE.STORE. Available options are shown for the selected model.</p></details>
+     <details><summary>Are MagSafe and non-MagSafe covers available?</summary><p>Where both options are offered, choose the MagSafe or non-MagSafe option in the Crystal Clear section. Availability can vary by product and phone model.</p></details>
+     <details><summary>How do I choose a product colour?</summary><p>For designs that show a VIEW COLORS option, open the colour selector, choose the available colour and add that variant to your cart.</p></details>
+     <details><summary>How do I place an order?</summary><p>Choose your product and available variant, add it to your cart, enter your delivery details and continue to the secure Cashfree payment checkout.</p></details>
+     <details><summary>Does every clear cover have an anti-yellowing finish?</summary><p>Not every clear cover is the same. Check the individual product name and description for the anti-yellowing option and its stated features.</p></details>
+    </div>
+   </details>
+  </div>
+ </aside>
+</div>
 <main>
 
 <section id="topCrystalShopShowcase" class="kc-top-showcase" aria-label="Featured Crystal Clear covers"><div id="topCrystalShopSlides" class="kc-top-showcase-track"></div><div id="topCrystalShopDots" class="kc-top-showcase-dots"></div></section>
@@ -384,23 +431,7 @@ body.kc-crystal399-page #crystal399Find{width:auto!important;height:auto!importa
 <div id="products" class="grid hidden"><div class="empty">Loading products…</div></div>
 <div id="loadNotice" class="notice hidden"></div>
 
-<section class="kc-extra-info" aria-label="Shopping information">
-  <div class="kc-extra-trust">
-    <article><strong>Choose Your Model</strong><p>Use the phone brand and model selector to see the covers available for your device.</p></article>
-    <article><strong>Explore Your Options</strong><p>Check the product listing for available colours and MagSafe or non-MagSafe choices.</p></article>
-    <article><strong>Cashfree Checkout</strong><p>Complete your order through the secure payment checkout after entering your delivery details.</p></article>
-  </div>
-</section>
-<section class="kc-faq" id="shopping-faq" aria-labelledby="shoppingFaqTitle">
-  <div class="kc-faq-head"><small>HELP BEFORE YOU ORDER</small><h2 id="shoppingFaqTitle">Mobile Cover Shopping FAQs</h2><p>Quick answers to help you choose the right phone cover at KEYCASE.STORE.</p></div>
-  <div class="kc-faq-list">
-    <details><summary>How do I find a cover for my phone model?</summary><p>Choose your phone brand and model in the relevant product finder on KEYCASE.STORE. Available options are shown for the selected model.</p></details>
-    <details><summary>Are MagSafe and non-MagSafe covers available?</summary><p>Where both options are offered, choose the MagSafe or non-MagSafe option in the Crystal Clear section. Availability can vary by product and phone model.</p></details>
-    <details><summary>How do I choose a product colour?</summary><p>For designs that show a VIEW COLORS option, open the colour selector, choose the available colour and add that variant to your cart.</p></details>
-    <details><summary>How do I place an order?</summary><p>Choose your product and available variant, add it to your cart, enter your delivery details and continue to the secure Cashfree payment checkout.</p></details>
-    <details><summary>Does every clear cover have an anti-yellowing finish?</summary><p>Not every clear cover is the same. Check the individual product name and description for the anti-yellowing option and its stated features.</p></details>
-  </div>
-</section>
+
 
 </main>
 <div id="cartAddedToast" class="kc-cart-added-toast" role="status" aria-live="polite"><span class="kc-toast-bag" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg></span><span><b>Added to cart</b><small>Your cover is in your bag.</small></span></div>
@@ -427,6 +458,12 @@ if(isCrystal399Page)document.body.classList.add('kc-crystal399-page');
 function openCrystal399Page(){location.href='/?view=crystal399'}
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);let products=[],crystal399BannerPhotos=[];
+const menuOverlay=$('kcMenuOverlay'),menuToggle=$('kcMenuToggle'),menuClose=$('kcMenuClose');
+function setMenuOpen(open){if(!menuOverlay||!menuToggle)return;menuOverlay.classList.toggle('hidden',!open);menuOverlay.setAttribute('aria-hidden',String(!open));menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.style.overflow=open?'hidden':'';}
+if(menuToggle)menuToggle.addEventListener('click',()=>setMenuOpen(true));
+if(menuClose)menuClose.addEventListener('click',()=>setMenuOpen(false));
+if(menuOverlay)menuOverlay.addEventListener('click',e=>{if(e.target===menuOverlay)setMenuOpen(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOverlay&&!menuOverlay.classList.contains('hidden'))setMenuOpen(false);});
 if(isCrystal399Page){const crystalTitle=document.querySelector('#crystalPremiumSection .kc-section-head h2');if(crystalTitle)crystalTitle.textContent='Premium Crystal Clear Cover';const addButton=document.getElementById('crystal399Find');if(addButton){addButton.textContent='ADD TO CART';addButton.setAttribute('aria-label','Show available covers to add to cart');addButton.title='Show available covers';}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'₹'+Number(v||0).toLocaleString('en-IN');
