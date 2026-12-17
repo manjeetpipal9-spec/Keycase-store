@@ -470,22 +470,29 @@ function setupCrystalPickers(){
  });
 }
 function renderTopCrystalSlider(){
- const host=$('topCrystalSlides'),dotsHost=$('topCrystalDots');if(!host||!dotsHost)return;
- const urls=(crystal399BannerPhotos||[]).filter((url,i,a)=>url&&a.indexOf(url)===i);
- const picks=urls.length?urls:crystalProducts().filter(p=>Number(p.price)===399).flatMap(p=>[...(Array.isArray(p.image_urls)?p.image_urls:[]),p.image_url||'']).filter((url,i,a)=>url&&a.indexOf(url)===i);
- if(!picks.length){host.innerHTML='';dotsHost.innerHTML='';return}
- host.innerHTML=picks.map((url,i)=>'<article class="kc-top-slide" data-crystal399-page="1" role="link" tabindex="0" aria-label="Open Premium Crystal Clear Cover photos"><img src="'+esc(url)+'" alt="Premium Crystal Clear Cover photo '+(i+1)+'" loading="'+(i<2?'eager':'lazy')+'"></article>').join('');
- dotsHost.innerHTML='';
- let index=0,paused=false;
- const step=()=>{if(paused||picks.length<3)return;index=(index+1)%picks.length;const card=host.querySelector('.kc-top-slide');host.scrollTo({left:index*((card?.getBoundingClientRect().width||0)+10),behavior:'smooth'});};
- setInterval(step,3800);
- host.addEventListener('pointerdown',()=>{paused=true},{passive:true});
- host.addEventListener('pointerup',()=>{paused=false},{passive:true});
- host.addEventListener('touchstart',()=>{paused=true},{passive:true});
- host.addEventListener('touchend',()=>{paused=false},{passive:true});
- host.addEventListener('click',e=>{if(e.target.closest('[data-crystal399-page]'))openCrystal399Page()});
- host.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-crystal399-page]')){e.preventDefault();openCrystal399Page()}});
-}
+  const host=$('topCrystalSlides'),dotsHost=$('topCrystalDots');if(!host||!dotsHost)return;
+  const picks=[];
+  crystalProducts().forEach(p=>{
+   const urls=[...(Array.isArray(p.image_urls)?p.image_urls:[]),p.image_url||''].filter((u,i,a)=>u&&a.indexOf(u)===i);
+   const price=Number(p.price);
+   const target=price===199?'crystalClearSection':'crystalPremiumSection';
+   const name=p.name||'Crystal Clear Cover';
+   urls.forEach(url=>{
+    if(!picks.some(item=>item.url===url))picks.push({url,name,price,target,antiYellow:/anti[\\s-]?yellow/i.test(name),uvShield:/uv[\\s-]?shield/i.test(name+' '+(p.description||''))});
+   });
+  });
+  if(!picks.length){host.innerHTML='';dotsHost.innerHTML='';return}
+  host.innerHTML=picks.map((item,i)=>{
+   const sub=item.uvShield?'UV SHIELD TECHNOLOGY':item.antiYellow?'ANTI-YELLOW PROTECTION':'PREMIUM TRANSPARENT PHONE CASE';
+   return '<article class="kc-top-slide" data-top-slide="'+i+'" '+(item.price===399?'data-crystal399-page="1"':'')+'><img src="'+esc(item.url)+'" alt="'+esc(item.name+' Crystal Clear Cover')+'" loading="'+(i===0?'eager':'lazy')+'"><div class="kc-top-slide-copy"><strong>CRYSTAL CLEAR BEAUTY</strong><small>'+sub+'</small></div><button type="button" class="kc-top-shop" data-top-shop="'+esc(item.target)+'">SHOP NOW</button></article>';
+  }).join('');
+  const topDotCount=Math.min(5,picks.length);dotsHost.innerHTML=Array.from({length:topDotCount},(_,i)=>'<button type="button" data-top-dot="'+i+'" class="'+(i===0?'active':'')+'" aria-label="Show Crystal Clear photo group '+(i+1)+'"></button>').join('');
+  const slides=[...host.querySelectorAll('.kc-top-slide')],dots=[...dotsHost.querySelectorAll('[data-top-dot]')];
+  const go=i=>{const n=(i+slides.length)%slides.length;host.scrollTo({left:n*host.clientWidth,behavior:'smooth'});const slot=Math.round(n*Math.max(0,dots.length-1)/Math.max(1,slides.length-1));dots.forEach((x,k)=>x.classList.toggle('active',k===slot));};
+  host.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(slides.length-1,Math.round(host.scrollLeft/host.clientWidth))),slot=Math.round(i*Math.max(0,dots.length-1)/Math.max(1,slides.length-1));dots.forEach((x,k)=>x.classList.toggle('active',k===slot));},{passive:true});
+  dots.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.topDot))));
+  host.addEventListener('click',e=>{const b=e.target.closest('[data-top-shop]');if(b){e.preventDefault();e.stopPropagation();if(b.dataset.topShop==='crystalPremiumSection'){openCrystal399Page();return}const target=$(b.dataset.topShop);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}const slide=e.target.closest('[data-crystal399-page]');if(slide){e.preventDefault();openCrystal399Page()}});
+ }
 function renderCrystalGallery(id,price){
  const box=$(id);if(!box)return;
  const seenUrls=new Set();
