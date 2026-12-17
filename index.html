@@ -110,18 +110,21 @@ main{max-width:1540px;padding:0 clamp(12px,3.5vw,54px)}
 .kc-photo-gallery-controls button.active{width:22px;border-radius:8px;background:#292722}
 @media(max-width:650px){.kc-photo-gallery{margin:14px -3px 20px}.kc-photo-gallery-track{gap:9px;padding-right:15%}.kc-photo-gallery-card{flex-basis:84%;border-radius:10px}.kc-photo-gallery-card img{height:clamp(245px,76vw,350px)}}
 
-/* Single featured slider at the top of the storefront */
-.kc-top-showcase{width:min(100%,520px);margin:18px auto 28px;position:relative;overflow:hidden}
+/* Premium black-and-gold Crystal Clear featured slider */
+.kc-top-showcase{width:min(100%,760px);margin:18px auto 28px;padding:12px;background:#101010;border:1px solid #b9955b;border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.12)}
 .kc-top-showcase-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .kc-top-showcase-track::-webkit-scrollbar{display:none}
-.kc-top-slide{position:relative;flex:0 0 100%;scroll-snap-align:center;overflow:hidden;background:transparent;display:flex;flex-direction:column;align-items:center}
-.kc-top-slide img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f2f0ec}
-.kc-top-shop{display:block;position:static;margin:9px auto 3px;padding:9px 16px;background:#171717;color:#fff;border:1px solid #d5b989;font-size:9px;font-weight:800;letter-spacing:1px;white-space:nowrap;cursor:pointer}
-.kc-top-feature-label{position:absolute;left:10px;right:10px;top:10px;padding:9px 10px;background:rgba(20,20,20,.82);color:#f3d7a4;text-align:center;font-size:10px;font-weight:800;letter-spacing:1.2px;border:1px solid #d5b989}
-.kc-top-showcase-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
-.kc-top-showcase-dots button{width:7px;height:7px;padding:0;border:0;border-radius:9px;background:#c9c2b6}
-.kc-top-showcase-dots button.active{width:22px;background:#292722}
-@media(max-width:650px){.kc-top-showcase{width:100%;margin:13px auto 22px}.kc-top-slide img{aspect-ratio:1/1}.kc-top-shop{margin-top:8px;padding:8px 15px}}
+.kc-top-slide{position:relative;flex:0 0 100%;scroll-snap-align:center;overflow:hidden;background:#101010;display:flex;flex-direction:column;align-items:center;padding-bottom:8px}
+.kc-top-slide img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#101010}
+.kc-top-slide-copy{width:100%;padding:12px 8px 4px;text-align:center;color:#f6f1e7}
+.kc-top-slide-copy strong{display:block;color:#e5c477;font:600 clamp(17px,3vw,24px) Georgia,serif;letter-spacing:1.2px;text-transform:uppercase}
+.kc-top-slide-copy small{display:block;margin-top:6px;color:#d5cbb9;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.kc-top-shop{display:block;position:static;margin:12px auto 3px;padding:10px 24px;background:#c5a45e;color:#171717;border:1px solid #e4c77e;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:1.4px;white-space:nowrap;cursor:pointer}
+.kc-top-feature-label{position:absolute;left:12px;right:12px;top:12px;padding:9px 10px;background:rgba(12,12,12,.82);color:#f3d7a4;text-align:center;font-size:10px;font-weight:800;letter-spacing:1.2px;border:1px solid #d5b989}
+.kc-top-showcase-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.kc-top-showcase-dots button{width:7px;height:7px;padding:0;border:0;border-radius:9px;background:#746b59}
+.kc-top-showcase-dots button.active{width:22px;background:#e5c477}
+@media(max-width:650px){.kc-top-showcase{width:calc(100% - 18px);margin:13px auto 22px;padding:8px;border-radius:12px}.kc-top-slide img{aspect-ratio:4/3}.kc-top-shop{margin-top:10px;padding:9px 20px}}
 
 /* Premium trust and buying-help sections */
 .kc-extra-info{margin:42px 0 18px}
@@ -359,27 +362,30 @@ function setupCrystalPickers(){
 }
 function renderTopCrystalSlider(){
  const host=$('topCrystalSlides'),dotsHost=$('topCrystalDots');if(!host||!dotsHost)return;
- const collect=price=>crystalProducts().filter(p=>Number(p.price)===price).flatMap(p=>{
-  const urls=[...(Array.isArray(p.image_urls)?p.image_urls:[]),p.image_url||''].filter((u,i,a)=>u&&a.indexOf(u)===i);
-  return urls.map(url=>({url,name:p.name||'Crystal Clear Cover'}));
- });
- const low=collect(199),premium=collect(399);
- const antiYellow=premium.find(item=>/anti[\s-]?yellow/i.test(item.name));
  const picks=[];
- if(low[0])picks.push({...low[0],target:'crystalClearSection',label:'SHOP NOW'});
- if(antiYellow)picks.push({...antiYellow,target:'crystalPremiumSection',label:'SHOP NOW',antiYellow:true});
- for(const item of premium){if(picks.length>=3)break;if(!picks.some(p=>p.url===item.url))picks.push({...item,target:'crystalPremiumSection',label:'SHOP NOW'});}
+ crystalProducts().forEach(p=>{
+  const urls=[...(Array.isArray(p.image_urls)?p.image_urls:[]),p.image_url||''].filter((u,i,a)=>u&&a.indexOf(u)===i);
+  const price=Number(p.price);
+  const target=price===199?'crystalClearSection':'crystalPremiumSection';
+  const name=p.name||'Crystal Clear Cover';
+  urls.forEach(url=>{
+   if(!picks.some(item=>item.url===url))picks.push({url,name,price,target,antiYellow:/anti[\\s-]?yellow/i.test(name),uvShield:/uv[\\s-]?shield/i.test(name+' '+(p.description||''))});
+  });
+ });
  if(!picks.length){host.innerHTML='';dotsHost.innerHTML='';return}
- host.innerHTML=picks.map((item,i)=>'<article class="kc-top-slide" data-top-slide="'+i+'"><img src="'+esc(item.url)+'" alt="'+esc(item.antiYellow?'Anti-Yellow Scratch-Proof Premium Crystal Clear Case':item.name)+'" loading="'+(i===0?'eager':'lazy')+'">'+(item.antiYellow?'<div class="kc-top-feature-label">ANTI-YELLOW · SCRATCH-PROOF · PREMIUM</div>':'')+'<button type="button" class="kc-top-shop" data-top-shop="'+esc(item.target)+'">SHOP NOW</button></article>').join('');
- dotsHost.innerHTML=picks.map((_,i)=>'<button type="button" data-top-dot="'+i+'" class="'+(i===0?'active':'')+'" aria-label="Show featured photo '+(i+1)+'"></button>').join('');
+ host.innerHTML=picks.map((item,i)=>{
+  const sub=item.uvShield?'UV SHIELD TECHNOLOGY':item.antiYellow?'ANTI-YELLOW PROTECTION':'PREMIUM TRANSPARENT PHONE CASE';
+  return '<article class="kc-top-slide" data-top-slide="'+i+'"><img src="'+esc(item.url)+'" alt="'+esc(item.name+' Crystal Clear Cover')+'" loading="'+(i===0?'eager':'lazy')+'"><div class="kc-top-slide-copy"><strong>CRYSTAL CLEAR BEAUTY</strong><small>'+sub+'</small></div><button type="button" class="kc-top-shop" data-top-shop="'+esc(item.target)+'">SHOP NOW</button></article>';
+ }).join('');
+ dotsHost.innerHTML=picks.map((_,i)=>'<button type="button" data-top-dot="'+i+'" class="'+(i===0?'active':'')+'" aria-label="Show Crystal Clear photo '+(i+1)+'"></button>').join('');
  const slides=[...host.querySelectorAll('.kc-top-slide')],dots=[...dotsHost.querySelectorAll('[data-top-dot]')];
  let timer=null,paused=false;
- const go=i=>{const n=Math.max(0,Math.min(slides.length-1,i));host.scrollTo({left:n*host.clientWidth,behavior:'smooth'});slides.forEach((x,k)=>x.classList.remove('is-open'));dots.forEach((x,k)=>x.classList.toggle('active',k===n));};
+ const go=i=>{const n=(i+slides.length)%slides.length;host.scrollTo({left:n*host.clientWidth,behavior:'smooth'});dots.forEach((x,k)=>x.classList.toggle('active',k===n));};
  host.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(slides.length-1,Math.round(host.scrollLeft/host.clientWidth)));dots.forEach((x,k)=>x.classList.toggle('active',k===i));},{passive:true});
  dots.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.topDot))));
  host.addEventListener('pointerdown',()=>{paused=true},{passive:true});host.addEventListener('pointerup',()=>{paused=false},{passive:true});host.addEventListener('touchstart',()=>{paused=true},{passive:true});host.addEventListener('touchend',()=>{paused=false},{passive:true});
  host.addEventListener('click',e=>{const b=e.target.closest('[data-top-shop]');if(!b)return;e.preventDefault();e.stopPropagation();const target=$(b.dataset.topShop);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
- if(slides.length>1)timer=setInterval(()=>{if(paused)return;const current=Math.round(host.scrollLeft/host.clientWidth);go((current+1)%slides.length)},3800);
+ if(slides.length>1)timer=setInterval(()=>{if(paused)return;const current=Math.round(host.scrollLeft/host.clientWidth);go(current+1)},3800);
 }
 function renderCrystalGallery(id,price){
  const box=$(id);if(!box)return;
