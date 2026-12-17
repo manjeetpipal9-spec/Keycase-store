@@ -556,7 +556,7 @@ function setupCrystalPickers(){
   };
  });
 }
-function renderCrystal399HomeCard(){const card=$('crystal399HomeCard'),img=$('crystal399HomeCardImage');if(!card||!img||isCrystal399Page)return;const p=crystalProducts().find(x=>Number(x.price)===399&&imageOf(x));const url=(p&&imageOf(p))||crystal399BannerPhotos[0]||'';if(!url){card.style.display='none';return}img.src=url;card.style.display='block'}
+function renderCrystal399HomeCard(){const card=$('crystal399HomeCard'),img=$('crystal399HomeCardImage');if(!card||!img||isCrystal399Page)return;const p=products.find(x=>Number(x.price)===399&&imageOf(x));const url=(p&&imageOf(p))||crystal399BannerPhotos[0]||'';if(!url){card.style.display='none';return}img.src=url;card.style.display='block'}
 function renderTopCrystalShopSlider(){
  const host=$('topCrystalShopSlides'),dotsHost=$('topCrystalShopDots');if(!host||!dotsHost)return;
  const picks=[];
