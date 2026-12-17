@@ -538,7 +538,7 @@ function renderTopCrystalSlider(){
  dotsHost.innerHTML='';
  let index=0,paused=false;
  const step=()=>{if(paused||picks.length<=2)return;index=(index+1)%Math.max(1,picks.length-1);const card=host.querySelector('.kc-top-slide');host.scrollTo({left:index*((card?.getBoundingClientRect().width||0)+10),behavior:'smooth'});};
- setInterval(step,3800);
+ // Automatic sliding disabled; customers can swipe manually.
  host.addEventListener('pointerdown',()=>{paused=true},{passive:true});
  host.addEventListener('pointerup',()=>{paused=false},{passive:true});
  host.addEventListener('touchstart',()=>{paused=true},{passive:true});
