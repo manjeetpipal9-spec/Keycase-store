@@ -413,7 +413,7 @@ if(isCrystal399Page)document.body.classList.add('kc-crystal399-page');
 function openCrystal399Page(){location.href='/?view=crystal399'}
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);let products=[],crystal399BannerPhotos=[];
-if(isCrystal399Page){const crystalTitle=document.querySelector('#crystalPremiumSection .kc-section-head h2');if(crystalTitle)crystalTitle.textContent='Premium Crystal Clear Cover';const closeButton=document.getElementById('crystal399Find');if(closeButton){closeButton.textContent='🛍';closeButton.setAttribute('aria-label','Shopping bag');closeButton.title='Shopping bag';}}
+if(isCrystal399Page){const crystalTitle=document.querySelector('#crystalPremiumSection .kc-section-head h2');if(crystalTitle)crystalTitle.textContent='Premium Crystal Clear Cover';const closeButton=document.getElementById('crystal399Find');if(closeButton){closeButton.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/><path d="M9 13.2c.7 1.1 1.6 1.6 3 1.6s2.3-.5 3-1.6"/></svg>';closeButton.setAttribute('aria-label','Shopping bag');closeButton.title='Shopping bag';}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'₹'+Number(v||0).toLocaleString('en-IN');
 function imageOf(p){return Array.isArray(p.image_urls)?p.image_urls.find(Boolean)||'':p.image_url||''}
