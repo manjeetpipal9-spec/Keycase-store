@@ -122,7 +122,79 @@ main{max-width:1540px;padding:0 clamp(12px,3.5vw,54px)}
 .kc-top-showcase-dots button{width:7px;height:7px;padding:0;border:0;border-radius:9px;background:#c9c2b6}
 .kc-top-showcase-dots button.active{width:22px;background:#292722}
 @media(max-width:650px){.kc-top-showcase{width:100%;margin:13px auto 22px}.kc-top-slide img{aspect-ratio:1/1}.kc-top-shop{margin-top:8px;padding:8px 15px}}
-</style></head>
+
+/* Premium trust and buying-help sections */
+.kc-extra-info{margin:42px 0 18px}
+.kc-extra-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e9e6e1;background:#fbfaf8}
+.kc-extra-trust article{padding:20px 16px;text-align:center}
+.kc-extra-trust article+article{border-left:1px solid #e9e6e1}
+.kc-extra-trust strong{display:block;font:normal 19px Georgia,serif;color:#171717}
+.kc-extra-trust p{margin:8px auto 0;max-width:260px;color:#777;font-size:12px;line-height:1.65}
+.kc-faq{margin:48px 0 30px}
+.kc-faq-head{text-align:center;margin-bottom:20px}
+.kc-faq-head small{color:#a17d4d;font-size:9px;font-weight:800;letter-spacing:2px}
+.kc-faq-head h2{margin:8px 0;font:normal clamp(25px,3vw,36px) Georgia,serif}
+.kc-faq-head p{color:#777;font-size:12px;line-height:1.7}
+.kc-faq-list{max-width:900px;margin:0 auto;border-top:1px solid #e9e6e1}
+.kc-faq-list details{border-bottom:1px solid #e9e6e1;padding:16px 4px}
+.kc-faq-list summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#222;position:relative;padding-right:28px}
+.kc-faq-list summary::-webkit-details-marker{display:none}
+.kc-faq-list summary:after{content:"+";position:absolute;right:4px;top:-3px;color:#a17d4d;font-size:20px;font-weight:400}
+.kc-faq-list details[open] summary:after{content:"−"}
+.kc-faq-list details p{margin:10px 28px 0 0;color:#777;font-size:12px;line-height:1.8}
+.kc-footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+.kc-footer-links a{font-size:10px;font-weight:800;letter-spacing:1px}
+@media(max-width:650px){.kc-extra-trust{grid-template-columns:1fr}.kc-extra-trust article{padding:15px 12px}.kc-extra-trust article+article{border-left:0;border-top:1px solid #e9e6e1}.kc-footer-links{gap:14px}}
+
+</style><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I find a cover for my phone model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose your phone brand and model in the relevant product finder on KEYCASE.STORE. Available options are shown for the selected model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are MagSafe and non-MagSafe covers available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Where both options are offered, choose the MagSafe or non-MagSafe option in the Crystal Clear section. Availability can vary by product and phone model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I choose a product colour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For designs that show a VIEW COLORS option, open the colour selector, choose the available colour and add that variant to your cart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I place an order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose your product and available variant, add it to your cart, enter your delivery details and continue to the secure Cashfree payment checkout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does every clear cover have an anti-yellowing finish?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not every clear cover is the same. Check the individual product name and description for the anti-yellowing option and its stated features."
+      }
+    }
+  ]
+}
+</script>
+</head>
 <body>
 <div class="promo-ribbon">PREMIUM PHONE COVERS &nbsp; · &nbsp; DESIGNED FOR YOUR DEVICE &nbsp; · &nbsp; SECURE CHECKOUT</div>
 <header class="kc-header">
@@ -157,6 +229,25 @@ main{max-width:1540px;padding:0 clamp(12px,3.5vw,54px)}
 <div id="catalogueHeading" class="section-head hidden"><div><h2 id="productsHeading">Shop Covers</h2><small id="resultCount">Loading products…</small></div><button type="button" id="clearProductFilter" class="cart-clear hidden">SHOW ALL PRODUCTS</button></div>
 <div id="products" class="grid hidden"><div class="empty">Loading products…</div></div>
 <div id="loadNotice" class="notice hidden"></div>
+
+<section class="kc-extra-info" aria-label="Shopping information">
+  <div class="kc-extra-trust">
+    <article><strong>Choose Your Model</strong><p>Use the phone brand and model selector to see the covers available for your device.</p></article>
+    <article><strong>Explore Your Options</strong><p>Check the product listing for available colours and MagSafe or non-MagSafe choices.</p></article>
+    <article><strong>Cashfree Checkout</strong><p>Complete your order through the secure payment checkout after entering your delivery details.</p></article>
+  </div>
+</section>
+<section class="kc-faq" id="shopping-faq" aria-labelledby="shoppingFaqTitle">
+  <div class="kc-faq-head"><small>HELP BEFORE YOU ORDER</small><h2 id="shoppingFaqTitle">Mobile Cover Shopping FAQs</h2><p>Quick answers to help you choose the right phone cover at KEYCASE.STORE.</p></div>
+  <div class="kc-faq-list">
+    <details><summary>How do I find a cover for my phone model?</summary><p>Choose your phone brand and model in the relevant product finder on KEYCASE.STORE. Available options are shown for the selected model.</p></details>
+    <details><summary>Are MagSafe and non-MagSafe covers available?</summary><p>Where both options are offered, choose the MagSafe or non-MagSafe option in the Crystal Clear section. Availability can vary by product and phone model.</p></details>
+    <details><summary>How do I choose a product colour?</summary><p>For designs that show a VIEW COLORS option, open the colour selector, choose the available colour and add that variant to your cart.</p></details>
+    <details><summary>How do I place an order?</summary><p>Choose your product and available variant, add it to your cart, enter your delivery details and continue to the secure Cashfree payment checkout.</p></details>
+    <details><summary>Does every clear cover have an anti-yellowing finish?</summary><p>Not every clear cover is the same. Check the individual product name and description for the anti-yellowing option and its stated features.</p></details>
+  </div>
+</section>
+
 </main>
 <section id="cartPanel" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:20;overflow:auto;padding:18px">
 <div><div class="cart-head"><h2>Your Cart & Checkout</h2><div class="cart-actions"><button id="cartClear" type="button" class="cart-clear">REMOVE ALL</button><button id="cartClose" type="button" class="cart-close">CLOSE ✕</button></div></div><div class="cart-body">
@@ -170,7 +261,7 @@ main{max-width:1540px;padding:0 clamp(12px,3.5vw,54px)}
 <div id="checkoutMessage" class="notice hidden"></div><div class="cart-pay-wrap"><button id="checkoutPay" type="submit" class="add" style="margin-top:12px">CONTINUE TO SECURE PAYMENT</button><p style="font-size:12px;color:#777">Final prices and stock are checked securely before payment.</p></div>
 </form></div></div></section>
 <section id="designModal" class="design-modal hidden" aria-modal="true" role="dialog" aria-label="Choose a color"><div class="design-modal-inner"><div class="design-modal-head"><div><h2 id="designModalTitle">Choose your color</h2><p id="designModalSub" class="design-modal-sub"></p></div><button type="button" id="designModalClose" class="design-modal-close">CLOSE ✕</button></div><div id="designVariants" class="design-variants-grid"></div></div></section>
-<footer class="footer">© <span id="year"></span> KEYCASE.STORE · <a href="https://wa.me/" target="_blank" rel="noopener">Customer support</a></footer>
+<footer class="footer"><nav class="kc-footer-links" aria-label="Helpful links"><a href="/crystal-clear">CRYSTAL CLEAR GUIDE</a><a href="#crystalClearSection">SHOP CRYSTAL CLEAR</a><a href="#crystalPremiumSection">ANTI-YELLOW COLLECTION</a><a href="#shopping-faq">SHOPPING FAQ</a></nav>© <span id="year"></span> KEYCASE.STORE · <a href="https://wa.me/" target="_blank" rel="noopener">Customer support</a></footer>
 <script>
 (()=>{
 'use strict';
