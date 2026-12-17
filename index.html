@@ -110,6 +110,8 @@ main{max-width:1540px;padding:0 clamp(12px,3.5vw,54px)}
 .kc-photo-gallery-controls button.active{width:22px;border-radius:8px;background:#292722}
 @media(max-width:650px){.kc-photo-gallery{margin:14px -3px 20px}.kc-photo-gallery-track{gap:9px;padding-right:15%}.kc-photo-gallery-card{flex-basis:84%;border-radius:10px}.kc-photo-gallery-card img{height:clamp(245px,76vw,350px)}}
 
+/* Front-page photo treatment: fill each existing image frame and use a clean white backdrop */
+main img{object-fit:cover;background:#fff}
 /* Unified charcoal carousel indicators: maximum five visible */
 #dots,#bottomDots,.kc-top-showcase-dots{display:flex;justify-content:center;align-items:center;gap:8px}
 #dots button,#bottomDots button,.kc-top-showcase-dots button{flex:0 0 7px;width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:50%;background:#D1D5DB;opacity:1;transition:width .2s ease,background .2s ease}
