@@ -2283,3 +2283,75 @@ a.banner-cta,
  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta{animation:none!important}
 }
 </style>
+
+
+<style id="kc-animated-snow-everywhere">
+/* Keep the settled caps, while snowflakes gently fall inside every button. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  animation:kcButtonSnowFallsDown 3.2s linear infinite,kcSnowCapGlimmer 2.8s ease-in-out infinite alternate!important;
+}
+@keyframes kcSnowCapGlimmer{
+  from{filter:drop-shadow(0 -1px 1px rgba(255,255,255,.12))}
+  to{filter:drop-shadow(0 -2px 3px rgba(255,255,255,.48))}
+}
+/* Animated fine snow over the black KEYCASE header strip, separate from its snow cap. */
+.kc-header-main{
+  position:relative!important;
+  isolation:isolate!important;
+}
+.kc-header-main::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:44;
+  pointer-events:none;
+  opacity:.72;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.88) 0 1.7px,transparent 2.6px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.4px,transparent 3.4px);
+  background-size:39px 47px,67px 61px,103px 89px;
+  background-position:4px -47px,23px -61px,52px -89px;
+  animation:kcHeaderSnowDrift 6s linear infinite;
+}
+@keyframes kcHeaderSnowDrift{
+  to{background-position:21px 47px,2px 61px,79px 89px}
+}
+/* The second/top offer strip gets its own falling snow overlay. */
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating{
+  position:relative!important;
+  isolation:isolate!important;
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  opacity:.82;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.98) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1.8px,transparent 2.7px),
+    radial-gradient(circle,rgba(255,255,255,.82) 0 2.5px,transparent 3.5px);
+  background-size:35px 41px,59px 53px,97px 79px;
+  background-position:2px -41px,19px -53px,43px -79px;
+  animation:kcOfferRibbonSnow 5.5s linear infinite;
+}
+@keyframes kcOfferRibbonSnow{
+  to{background-position:16px 41px,4px 53px,68px 79px}
+}
+@media(prefers-reduced-motion:reduce){
+  button,[role="button"],a.banner-cta,.collection-shop,.kc-top-shop,
+  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta,
+  .kc-header-main::after,.kc-bundle-ribbon.kc-bundle-ribbon-rotating::after{
+    animation:none!important;
+  }
+}
+</style>
