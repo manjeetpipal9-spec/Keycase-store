@@ -1522,6 +1522,20 @@ a.banner-cta,
   .kc-sleigh-art .kc-hoof-puffs .kc-hoof-step{animation:none!important;opacity:.65}
 }
 </style>
+
+<style id="kc-free-tempered-gift-style">
+.kc-free-tempered-gift{margin:16px 0;padding:14px;border:1px solid #d8c18b;border-radius:13px;background:linear-gradient(135deg,#fffdf7,#f7f1e3);color:#171717}
+.kc-free-tempered-gift[hidden]{display:none!important}
+.kc-free-tempered-title{font-weight:800;font-size:16px;margin-bottom:4px}
+.kc-free-tempered-sub{font-size:12px;color:#666;margin:0 0 12px}
+.kc-free-tempered-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kc-free-tempered-option{display:block;border:2px solid #ddd;border-radius:10px;padding:8px;background:#fff;cursor:pointer;min-width:0}
+.kc-free-tempered-option:has(input:checked){border-color:#b38b35;box-shadow:0 0 0 2px #b38b3522}
+.kc-free-tempered-option input{accent-color:#9a762b;margin:0 5px 0 0}
+.kc-free-tempered-option img{display:block;width:100%;height:112px;object-fit:contain;margin:5px auto;background:#fff}
+.kc-free-tempered-option strong{font-size:13px}
+@media(max-width:420px){.kc-free-tempered-options{gap:7px}.kc-free-tempered-option{padding:6px}.kc-free-tempered-option img{height:88px}}
+</style>
 </head>
 <body>
 <header class="kc-header">
@@ -1703,6 +1717,14 @@ a.banner-cta,
 <label style="display:block;margin:10px 0 5px">Email (optional)</label><input id="checkoutEmail" type="email" style="width:100%;padding:11px;border:1px solid #ddd">
 <label style="display:block;margin:10px 0 5px">Full Delivery Address *</label><textarea id="checkoutAddress" required rows="3" style="width:100%;padding:11px;border:1px solid #ddd"></textarea>
 <label style="display:block;margin:10px 0 5px">PIN Code *</label><input id="checkoutPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Enter 6-digit PIN Code" style="width:100%;padding:11px;border:1px solid #ddd">
+
+<div id="freeTemperedGiftBox" class="kc-free-tempered-gift" hidden>
+ <div class="kc-free-tempered-title">🎁 Choose Your FREE Tempered Glass</div>
+ <p class="kc-free-tempered-sub">Select one complimentary tempered glass with your order.</p>
+ <div id="freeTemperedGiftOptions" class="kc-free-tempered-options"></div>
+ <input type="hidden" id="freeTemperedChoice" value="">
+</div>
+
 <div id="checkoutMessage" class="notice hidden"></div><div class="cart-pay-wrap"><button id="checkoutPay" type="submit" class="add" style="margin-top:12px">CONTINUE TO SECURE PAYMENT</button><p style="font-size:12px;color:#777">Final prices and stock are checked securely before payment.</p></div>
 </form></div></div></section>
 <section id="designModal" class="design-modal hidden" aria-modal="true" role="dialog" aria-label="Choose a color"><div class="design-modal-inner"><div class="design-modal-head"><div><h2 id="designModalTitle">Choose your color</h2><p id="designModalSub" class="design-modal-sub"></p></div><button type="button" id="designModalClose" class="design-modal-close">CLOSE ✕</button></div><div id="designVariants" class="design-variants-grid"></div></div></section>
@@ -1932,6 +1954,30 @@ function updateOrderNow(){const button=$('kcOrderNow');if(!button)return;const c
 function saveCart(){const saved=JSON.stringify(cart);try{localStorage.setItem('keycase_cart',saved)}catch(error){}sessionStorage.setItem('keycase_cart',saved);$('cartCount').textContent=cart.reduce((n,x)=>n+x.quantity,0);renderCart();updateOrderNow()}
 let cartToastTimer;function showCartAdded(){const toast=$('cartAddedToast');if(!toast)return;toast.classList.add('show');clearTimeout(cartToastTimer);cartToastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
 function cartKey(x){return String(x.product_id)+"|"+String(x.selected_brand||"")+"|"+String(x.selected_model||"")+"|"+String(x.magsafe_option||"");}
+
+let freeTemperedImages={membrane:"",clear:""};
+let freeTemperedImagesLoaded=false;
+async function loadFreeTemperedGiftOptions(){
+ const box=$("freeTemperedGiftBox"),options=$("freeTemperedGiftOptions"),choice=$("freeTemperedChoice");
+ if(!box||!options||!choice)return;
+ try{
+  const {data,error}=await db.from("site_settings").select("settings").eq("id",1).maybeSingle();
+  if(error)throw error;
+  const cfg=data?.settings?.free_tempered_images||{};
+  freeTemperedImages={membrane:cfg.membrane||"",clear:cfg.clear||""};
+  freeTemperedImagesLoaded=true;
+  const entries=[
+   {key:"membrane",label:"Membrane Tempered",url:freeTemperedImages.membrane},
+   {key:"clear",label:"Clear Tempered",url:freeTemperedImages.clear}
+  ].filter(x=>x.url);
+  if(!entries.length){box.hidden=true;choice.value="";return;}
+  options.innerHTML=entries.map((x,i)=>'<label class="kc-free-tempered-option"><div><input type="radio" name="freeTemperedChoice" value="'+x.key+'" '+(i===0?'checked':'')+' required><strong>'+x.label+'</strong></div><img src="'+esc(x.url)+'" alt="'+x.label+'"></label>').join("");
+  choice.value=entries[0].key;
+  options.querySelectorAll('input[name="freeTemperedChoice"]').forEach(r=>r.addEventListener("change",()=>{choice.value=r.value;}));
+  box.hidden=false;
+ }catch(error){console.warn("Free tempered gift options could not be loaded:",error.message);box.hidden=true;}
+}
+
 function renderCart(){
  const rows=cart.map(x=>{const p=products.find(y=>String(y.id)===String(x.product_id));const thumb=p?imageOf(p):"";const details=[x.selected_brand,x.selected_model,x.magsafe_option].filter(Boolean).join(" · ");return `<div class="cart-line">${thumb?`<img class="cart-line-thumb" src="${esc(thumb)}" alt="${esc(p?.variant_color||p?.name||"Cover")}">`:""}<div class="cart-line-main"><b>${esc(p?.name||("Product #"+x.product_id))}</b><div style="color:#777">${details?esc(details)+" · ":""}${p?.variant_color?esc(p.variant_color)+" · ":""}${p?(Number(p.price)===399&&isCrystalProduct(p)?"₹399 bundle offer applied":money(p.price)+" each"):"No longer available"}</div><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><button type="button" data-minus-key="${esc(cartKey(x))}" style="padding:7px 12px;background:#eee;color:#222;border:1px solid #ddd">−</button><b>${x.quantity}</b><button type="button" data-plus-key="${esc(cartKey(x))}" style="padding:7px 12px;background:#eee;color:#222;border:1px solid #ddd">+</button></div></div><button type="button" data-remove-key="${esc(cartKey(x))}" class="cart-remove">REMOVE ✕</button></div>`}).join('');
  $('cartItems').innerHTML=rows||'<p>Your cart is empty.</p>';const isOffer399=x=>{const p=products.find(y=>String(y.id)===String(x.product_id));return !!p&&Number(p.price)===399&&isCrystalProduct(p)};const offerQty=cart.filter(isOffer399).reduce((n,x)=>n+Number(x.quantity||0),0);const offerTotal=q=>q<=0?0:q===1?399:q===2?699:q===3?899:Math.round((999+(q-4)*249.75)*100)/100;const total=cart.reduce((sum,x)=>{const p=products.find(y=>String(y.id)===String(x.product_id));if(!p||isOffer399(x))return sum;return sum+Number(p.price||0)*x.quantity},0)+offerTotal(offerQty);
@@ -1955,7 +2001,7 @@ document.addEventListener('click',e=>{
 $('checkoutForm').onsubmit=async e=>{
  e.preventDefault();if(!cart.length)return;const btn=$('checkoutPay'),msg=$('checkoutMessage');btn.disabled=true;msg.classList.remove('hidden');msg.textContent='Creating secure order…';
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({items:cart,customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:$('checkoutEmail').value.trim(),address:$('checkoutAddress').value.trim(),pincode:$('checkoutPincode').value.trim()}})});
+  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({items:cart,free_tempered_choice:$('freeTemperedChoice')?.value||'',customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:$('checkoutEmail').value.trim(),address:$('checkoutAddress').value.trim(),pincode:$('checkoutPincode').value.trim()}})});
   const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not create payment order.');
   if(!result.payment_session_id)throw new Error('Payment session missing.');
   const cashfree=Cashfree({mode:result.mode||'production'});
@@ -1974,6 +2020,7 @@ async function checkPaymentReturn(){
 saveCart();checkPaymentReturn();
 setupCrystalPickers();
 loadMagSafeButtonImages();
+loadFreeTemperedGiftOptions();
 Promise.all([loadBanners(),loadProducts(),loadCategories()]);
 })();
 </script>
