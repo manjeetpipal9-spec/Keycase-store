@@ -566,6 +566,751 @@ body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-thumb{flex:0 0 4
   .kc-deer-leg{animation:none!important}
 }
 </style>
+
+
+<style id="kc-delivery-truck-green-text">
+body.kc-crystal399-page .kc-delivery-truck{
+ color:#16803b!important;-webkit-text-fill-color:#16803b!important;
+ font-family:Arial, sans-serif!important;font-variant-emoji:text!important;
+ filter:grayscale(1)!important;opacity:1!important;
+}
+</style>
+
+<style id="kc-delivery-truck-speed-style">
+body.kc-crystal399-page .kc-delivery-truck{display:inline-flex!important;align-items:center!important;vertical-align:middle!important;transform:none!important;filter:none!important;}
+body.kc-crystal399-page .kc-delivery-truck svg{display:block!important;width:25px!important;height:16px!important;}
+</style>
+
+<style id="kc-mrp-red-strikethrough">
+body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-mrp,
+body.kc-crystal399-page .kc-crystal-match .kc-mrp{
+ text-decoration-color:#e02020!important;
+ text-decoration-thickness:2px!important;
+}
+</style>
+
+<style id="kc-bundle-ribbon-one-by-one">
+.kc-bundle-ribbon-rotating{position:relative;display:flex!important;align-items:center;justify-content:center!important;flex-wrap:nowrap!important;min-height:28px!important;height:28px!important;overflow:hidden!important;white-space:nowrap!important;padding:3px 10px!important;}
+.kc-bundle-ribbon-rotating .kc-offer-slide{position:absolute;left:0;right:0;top:50%;display:block;text-align:center;color:#fff!important;font-size:11px;font-weight:900;opacity:0;transform:translateY(14px);animation:kcOfferSlideCycle 21s infinite;}
+.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(1){animation-delay:0s}
+.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(2){animation-delay:3s}
+.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(3){animation-delay:6s}
+.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(4){animation-delay:9s}
+.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(5){animation-delay:12s}
+.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(6){animation-delay:15s}
+.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(7){animation-delay:18s}
+@keyframes kcOfferSlideCycle{0%,3%{opacity:0;transform:translateY(14px)}6%,12%{opacity:1;transform:translateY(-50%)}15%,100%{opacity:0;transform:translateY(-32px)}}
+@media(prefers-reduced-motion:reduce){.kc-bundle-ribbon-rotating .kc-offer-slide{animation:none!important;position:static!important;opacity:1!important;transform:none!important}.kc-bundle-ribbon-rotating{height:auto!important;flex-wrap:wrap!important}}
+</style>
+
+<style id="kc-crystal399-picker-side-gap">
+/* Slightly inset the brand, model and Add to Cart bar from both screen edges. */
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
+  width:calc(100% - 16px)!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker>*{
+  min-width:0;
+  box-sizing:border-box;
+}
+</style>
+
+<style id="kc-crystal399-picker-charcoal">
+/* Charcoal strip directly below the MagSafe choices; keep controls readable. */
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
+  background:#333333!important;
+  padding:8px!important;
+  gap:8px!important;
+  border-radius:2px!important;
+  box-sizing:border-box!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select{
+  background:#fff!important;
+  color:#171717!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
+  background:#F97316!important;
+  color:#fff!important;
+}
+</style>
+
+<style id="kc-magsafe-selection-message-compact">
+/* Small status line directly under the two MagSafe circles. */
+body.kc-crystal399-page #crystalPremiumSection #crystal399Products{
+ display:inline-block!important;width:auto!important;max-width:calc(100% - 16px)!important;
+ margin:5px 8px 0!important;padding:5px 9px!important;
+ background:#333!important;color:#fff!important;border:0!important;border-radius:2px!important;
+ font-size:10px!important;line-height:1.25!important;box-sizing:border-box!important;
+}
+body.kc-crystal399-page #crystalPremiumSection #crystal399Products small{
+ display:block!important;margin:0!important;padding:0!important;
+ color:#fff!important;font-size:10px!important;line-height:1.25!important;
+}
+</style>
+
+<style id="kc-crystal399-restore-three-bars">
+/* Restore the three separate full-width phone selection bars. */
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ width:calc(100% - 16px)!important;max-width:100%!important;
+ margin:4px auto 10px!important;padding:4px 8px!important;row-gap:6px!important;column-gap:6px!important;
+ background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select,
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
+ display:block!important;width:100%!important;min-width:0!important;
+ min-height:42px!important;height:42px!important;box-sizing:border-box!important;
+ margin:0!important;padding:8px 12px!important;border-radius:0!important;
+ font-size:12px!important;line-height:1.2!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select,
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select:disabled{
+ background:#fff!important;color:#171717!important;border:1px solid #eee!important;
+ box-shadow:none!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
+ background:#F97316!important;color:#fff!important;border:0!important;
+ margin-top:6px!important;
+}
+</style>
+
+<style id="kc-crystal-199-add-cart-orange-final">
+/* Force the ₹199 product-result Add to Cart button to match the ₹399 orange CTA. */
+#crystalClearSection #crystal199Products button[data-crystal-add],
+#crystalClearSection #crystal199Products .kc-crystal-match > button.add,
+#crystal199Products button[data-crystal-add]{
+  background-color:#F97316!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#crystalClearSection #crystal199Products button[data-crystal-add]:hover,
+#crystalClearSection #crystal199Products button[data-crystal-add]:focus,
+#crystal199Products button[data-crystal-add]:hover,
+#crystal199Products button[data-crystal-add]:focus{
+  background-color:#F97316!important;
+  color:#fff!important;
+}
+</style>
+
+<style id="kc-crystal-199-find-orange">
+/* ₹199 section's main Add to Cart button */
+#crystalClearSection #crystal199Find{
+  background:#F97316!important;
+  background-color:#F97316!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#crystalClearSection #crystal199Find:hover,
+#crystalClearSection #crystal199Find:focus{
+  background:#F97316!important;
+  color:#fff!important;
+}
+</style>
+
+<style id="kc-shop-now-match-cart-orange">
+/* Keep every Shop Now CTA in the same orange as Add to Cart. */
+.slide-caption .banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-crystal399-home-card-copy em{
+  background:#F97316!important;
+  background-color:#F97316!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-color:#F97316!important;
+}
+.slide-caption .banner-cta:hover,
+.collection-shop:hover,
+.kc-top-shop:hover,
+.kc-crystal399-home-card-copy em:hover{
+  background:#F97316!important;
+  color:#fff!important;
+}
+</style>
+
+<style id="kc-crystal-picker-compact-stack">
+/* Compact, vertically stacked Brand and Model selectors; keep the existing picker button only. */
+#crystalClearSection .kc-crystal-picker,
+#crystalPremiumSection .kc-crystal-picker{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  margin:12px 0 16px!important;
+}
+#crystalClearSection .kc-crystal-picker select,
+#crystalPremiumSection .kc-crystal-picker select{
+  display:block!important;
+  width:100%!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 12px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  font-size:13px!important;
+  line-height:36px!important;
+  border:1px solid #d1d5db!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  color:#171717!important;
+}
+#crystalClearSection .kc-crystal-picker button,
+#crystalPremiumSection .kc-crystal-picker button{
+  display:flex!important;
+  width:100%!important;
+  min-height:40px!important;
+  height:40px!important;
+  margin:0!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+</style>
+
+<style id="kc-crystal-picker-final-approved">
+/* Final approved compact selector layout: Brand and Model touch; existing Add to Cart sits lower. */
+#crystalClearSection .kc-crystal-picker,
+#crystalPremiumSection .kc-crystal-picker,
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+}
+#crystalClearSection .kc-crystal-picker select,
+#crystalPremiumSection .kc-crystal-picker select,
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select{
+  display:block!important;
+  width:100%!important;
+  height:26px!important;
+  min-height:26px!important;
+  padding:0 10px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  font-size:11px!important;
+  line-height:24px!important;
+}
+#crystalClearSection .kc-crystal-picker button,
+#crystalPremiumSection .kc-crystal-picker button,
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
+  display:flex!important;
+  width:100%!important;
+  min-height:40px!important;
+  height:40px!important;
+  margin:26px 0 0!important;
+  padding:0 12px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+</style>
+
+<style id="kc-christmas-ribbon-on-399-main-cart">
+/* Thin Christmas offer ribbon attached directly above the main ₹399 Add to Cart button. */
+body.kc-crystal399-page #crystal399Find{
+  position:relative!important;
+  overflow:visible!important;
+}
+body.kc-crystal399-page #crystal399Find::before{
+  content:"🎅 CHRISTMAS OFFER 🎄";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:100%;
+  height:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  margin:0;
+  padding:0 4px;
+  background:linear-gradient(90deg,#8f1717 0%,#17452d 50%,#8f1717 100%);
+  border:1px solid #c9a45c;
+  border-bottom:0;
+  border-radius:2px 2px 0 0;
+  color:#fff2d2;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.55px;
+  line-height:1;
+  white-space:nowrap;
+  pointer-events:none;
+}
+</style>
+
+<style id="kc-subtle-christmas-snow">
+/* Soft round snowfall: mixed tiny and larger flakes across the logo bar and offer ribbon. */
+.kc-header{
+  position:sticky!important;
+  isolation:isolate!important;
+}
+.kc-header::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:112px;
+  z-index:40;
+  pointer-events:none;
+  opacity:.72;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.88) 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
+    radial-gradient(circle,rgba(255,255,255,.92) 0 1.2px,transparent 2px),
+    radial-gradient(circle,rgba(255,255,255,.68) 0 3.1px,transparent 4px);
+  background-size:37px 43px,61px 57px,89px 83px,113px 71px,151px 127px;
+  background-position:3px -43px,21px -57px,47px -83px,76px -71px,108px -127px;
+  animation:kcRoundSnowFall 7s linear infinite;
+}
+@keyframes kcRoundSnowFall{
+  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px,108px -127px}
+  to{background-position:19px 112px,4px 114px,72px 166px,51px 142px,139px 254px}
+}
+/* Preserve the existing tiny snowfall on the main ₹399 cart button. */
+body.kc-crystal399-page #crystal399Find{
+  isolation:isolate!important;
+}
+body.kc-crystal399-page #crystal399Find::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:.72;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='35' height='35' viewBox='0 0 35 35'%3E%3Cpath d='M17.5 12v11m-4.8-8 9.6 5.5m-9.6 0 9.6-5.5m-4.8-3-1.5 1.8m1.5-1.8 1.5 1.8m-1.5 7.4-1.5-1.8m1.5 1.8 1.5-1.8' fill='none' stroke='%23fff' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='51' height='51' viewBox='0 0 51 51'%3E%3Cpath d='M25.5 21v9m-4-7 8 5m-8 0 8-5m-4-2-1.2 1.5m1.2-1.5 1.2 1.5m-1.2 7-1.2-1.5m1.2 1.5 1.2-1.5' fill='none' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:35px 35px,51px 51px;
+  background-position:4px -8px,18px -19px;
+  animation:kcCartSnowFall 5s linear infinite;
+}
+@keyframes kcCartSnowFall{
+  from{background-position:4px -35px,18px -51px}
+  to{background-position:15px 35px,8px 51px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header::before,
+  body.kc-crystal399-page #crystal399Find::after{
+    animation:none!important;
+  }
+}
+</style>
+
+<style id="kc-christmas-hat-and-offer-theme">
+/* Small Santa hat tucked into the top-right corner of the black header. */
+
+/* Festive styling for the offer strip above each product Add to Cart. */
+body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart{
+  position:relative!important;
+  overflow:hidden!important;
+  background:linear-gradient(100deg,#78151d 0%,#b51f2b 22%,#155b39 50%,#b51f2b 78%,#78151d 100%)!important;
+  border:1px solid #d9b66d!important;
+  color:#fff8e8!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.45);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important;
+  padding-left:28px!important;
+  padding-right:28px!important;
+}
+body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart::before{
+  content:"🎅";
+  position:absolute;
+  left:6px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:14px;
+}
+body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart::after{
+  content:"❄";
+  position:absolute;
+  right:7px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#fff;
+  font-size:13px;
+}
+body.kc-crystal399-page #crystal399Find::before{
+  padding-left:22px!important;
+  padding-right:22px!important;
+}
+body.kc-crystal399-page #crystal399Find::after{
+  /* Keep the existing small falling snowflakes; add no extra large decoration. */
+}
+</style>
+
+<style id="kc-santa-sack-cart-button">
+/* Turn the front header cart icon into Santa's red gift sack. */
+.kc-bag .kc-santa-sack-icon{
+  width:28px!important;
+  height:30px!important;
+  fill:none!important;
+  stroke:none!important;
+  overflow:visible;
+}
+.kc-bag #cartCount{
+  /* Live piece count printed directly on the gold patch of Santa's sack. */
+  left:50%!important;
+  right:auto!important;
+  top:69%!important;
+  transform:translate(-50%,-50%)!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#65151b!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+</style>
+
+<style id="kc-shared-add-to-cart-snow-theme">
+/* One shared falling-snow theme for every current and future Add to Cart button. */
+.add,
+button.add,
+button[data-crystal-add],
+#crystal199Find,
+#crystal399Find,
+button[data-add],
+button[data-buy],
+.design-main-cta{
+  position:relative!important;
+  overflow:hidden!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
+    radial-gradient(circle,rgba(255,255,255,.86) 0 1.2px,transparent 2px)!important;
+  background-size:37px 43px,61px 57px,89px 83px,113px 71px!important;
+  background-position:3px -43px,21px -57px,47px -83px,76px -71px!important;
+  animation:kcSharedAddCartSnow 5s linear infinite!important;
+}
+@keyframes kcSharedAddCartSnow{
+  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px}
+  to{background-position:19px 43px,4px 57px,72px 83px,51px 71px}
+}
+/* Use the same round snowfall on the ₹399 button instead of its older snowflake overlay. */
+body.kc-crystal399-page #crystal399Find::after{content:none!important;display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .add,button.add,button[data-crystal-add],#crystal199Find,#crystal399Find,
+  button[data-add],button[data-buy],.design-main-cta{animation:none!important}
+}
+</style>
+
+<style id="kc-universal-button-snowfall">
+/* Shared snowfall overlay for every site button and button-style CTA, including future products. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
+    radial-gradient(circle,rgba(255,255,255,.86) 0 1.2px,transparent 2px)!important;
+  background-size:37px 43px,61px 57px,89px 83px,113px 71px!important;
+  background-position:3px -43px,21px -57px,47px -71px,76px -71px!important;
+  animation:kcUniversalButtonSnow 5s linear infinite!important;
+}
+@keyframes kcUniversalButtonSnow{
+  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px}
+  to{background-position:19px 43px,4px 57px,72px 83px,51px 71px}
+}
+@media(prefers-reduced-motion:reduce){
+  button,[role="button"],a.banner-cta,.collection-shop,.kc-top-shop,
+  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta{
+    animation:none!important;
+  }
+}
+</style>
+
+<style id="kc-snow-resting-on-button-tops">
+/* A soft settled-snow cap along the top edge of every button and CTA. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  border-top:3px solid rgba(255,255,255,.96)!important;
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.42),inset 0 6px 8px -7px rgba(255,255,255,.95)!important;
+}
+</style>
+
+<style id="kc-more-visible-settled-snow">
+/* Make the settled snow visibly thicker and brighter along the top of every button. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  border-top:6px solid #fff!important;
+  box-shadow:
+    inset 0 5px 7px rgba(255,255,255,.78),
+    inset 0 9px 12px -8px rgba(255,255,255,.95),
+    0 -2px 4px rgba(255,255,255,.28)!important;
+  background-blend-mode:screen,normal,normal,normal!important;
+}
+</style>
+
+<style id="kc-roof-like-snow-caps">
+/* Uneven roof-like settled snow drifts across the top edge of buttons and CTAs. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  border-top:0!important;
+  background-image:
+    radial-gradient(ellipse 17px 9px at 7% 0%,#fff 0 66%,transparent 73%),
+    radial-gradient(ellipse 23px 11px at 24% 0%,#fff 0 65%,transparent 73%),
+    radial-gradient(ellipse 14px 8px at 43% 0%,#fff 0 65%,transparent 74%),
+    radial-gradient(ellipse 25px 11px at 65% 0%,#fff 0 66%,transparent 74%),
+    radial-gradient(ellipse 18px 9px at 87% 0%,#fff 0 66%,transparent 74%),
+    linear-gradient(to bottom,rgba(255,255,255,.96) 0 3px,rgba(255,255,255,.35) 5px,transparent 10px),
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1.5px,transparent 2.4px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 2.5px,transparent 3.6px),
+    radial-gradient(circle,rgba(255,255,255,.82) 0 3.5px,transparent 4.7px)!important;
+  background-size:100% 16px,100% 17px,100% 14px,100% 18px,100% 15px,100% 12px,37px 43px,61px 57px,89px 83px!important;
+  background-position:top left,top left,top left,top left,top left,top left,3px -43px,21px -57px,47px -83px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat!important;
+  box-shadow:inset 0 4px 7px rgba(255,255,255,.42),0 -2px 5px rgba(255,255,255,.25)!important;
+}
+</style>
+
+<style id="kc-button-snowfall-downward-fix">
+/* Keep the roof-like snow cap still while visible round snow falls downward inside every button. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  animation:kcButtonSnowFallsDown 3.2s linear infinite!important;
+}
+@keyframes kcButtonSnowFallsDown{
+  0%{
+    background-position:
+      top left,top left,top left,top left,top left,top left,
+      3px -45px,21px -65px,47px -90px!important;
+  }
+  100%{
+    background-position:
+      top left,top left,top left,top left,top left,top left,
+      18px 55px,5px 75px,72px 105px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  button,[role="button"],a.banner-cta,.collection-shop,.kc-top-shop,
+  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta{
+    animation:none!important;
+  }
+}
+</style>
+
+<style id="kc-santa-runs-across-logo">
+/* Move Santa's existing sleigh animation off the offer ribbon and across the KEYCASE.STORE logo. */
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-santa-sleigh-run{display:none!important}
+.kc-header-main .logo{
+  position:relative!important;
+  display:inline-block!important;
+  overflow:visible!important;
+}
+.kc-header-main .kc-santa-logo-run{
+  position:absolute!important;
+  left:0!important;
+  top:-22px!important;
+  width:100%!important;
+  height:39px!important;
+  display:block!important;
+  overflow:hidden!important;
+  z-index:5!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));
+}
+.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+  position:absolute!important;
+  top:0!important;
+  left:-155px!important;
+  width:150px!important;
+  height:39px!important;
+  overflow:visible!important;
+  animation:kcSantaAcrossLogo 7s linear infinite!important;
+}
+@keyframes kcSantaAcrossLogo{
+  from{left:-155px}
+  to{left:100%}
+}
+.kc-header-main .kc-santa-logo-run .kc-deer-leg{transform-box:fill-box;transform-origin:top center;animation:kcReindeerGallop .34s ease-in-out infinite alternate}
+.kc-header-main .kc-santa-logo-run .kc-deer-two .kc-deer-leg{animation-delay:-.17s}
+@media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run .kc-sleigh-art,
+  .kc-header-main .kc-santa-logo-run .kc-deer-leg{animation:none!important;display:none!important}
+}
+</style>
+
+<style id="kc-santa-logo-visibility-fix">
+/* Keep Santa above the header snowfall layer and visible even when reduced motion is enabled. */
+.kc-header-main .logo{
+  position:relative!important;
+  z-index:41!important;
+}
+.kc-header-main .kc-santa-logo-run{
+  z-index:45!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+    animation:none!important;
+    left:0!important;
+  }
+  .kc-header-main .kc-santa-logo-run .kc-deer-leg{
+    animation:none!important;
+  }
+}
+</style>
+
+<style id="kc-santa-logo-smaller-four-reindeer">
+/* Smaller sleigh, with a four-reindeer team, crossing above the logo. */
+.kc-header-main .kc-santa-logo-run{top:-16px!important;height:30px!important}
+.kc-header-main .kc-santa-logo-run .kc-sleigh-art{width:150px!important;height:30px!important;left:-155px!important}
+@keyframes kcSantaAcrossLogo{from{left:-155px}to{left:100%}}
+.kc-header-main .kc-santa-logo-run .kc-deer-leg{transform-box:fill-box;transform-origin:top center;animation:kcReindeerGallop .34s ease-in-out infinite alternate}
+.kc-header-main .kc-santa-logo-run .kc-deer-two .kc-deer-leg,
+.kc-header-main .kc-santa-logo-run .kc-deer-four .kc-deer-leg{animation-delay:-.17s}
+</style>
+
+<style id="kc-santa-nine-reindeer-team">
+/* Nine compact reindeer in Santa's smaller sleigh animation. */
+.kc-header-main .kc-santa-logo-run .kc-deer-leg{
+  transform-box:fill-box;
+  transform-origin:top center;
+  animation:kcReindeerGallop .34s ease-in-out infinite alternate;
+}
+.kc-header-main .kc-santa-logo-run .kc-deer-two .kc-deer-leg,
+.kc-header-main .kc-santa-logo-run .kc-deer-four .kc-deer-leg,
+.kc-header-main .kc-santa-logo-run .kc-deer-six .kc-deer-leg,
+.kc-header-main .kc-santa-logo-run .kc-deer-eight .kc-deer-leg{
+  animation-delay:-.17s;
+}
+</style>
+
+<style id="kc-santa-fixed-viewport-visibility">
+/* Dedicated overlay sibling of the logo: safely above header snowfall, without fixed-position clipping. */
+.kc-header{position:sticky!important;isolation:isolate!important}
+.kc-header-main{
+  position:relative!important;
+  z-index:41!important;
+  isolation:isolate!important;
+}
+.kc-header-main .kc-santa-logo-run{
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  width:100%!important;
+  height:44px!important;
+  display:block!important;
+  overflow:hidden!important;
+  visibility:visible!important;
+  opacity:1!important;
+  z-index:100!important;
+  pointer-events:none!important;
+}
+.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+  position:absolute!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  top:0!important;
+  left:-220px!important;
+  width:210px!important;
+  height:42px!important;
+  overflow:visible!important;
+  animation:kcSantaAcrossFullHeader 7s linear infinite!important;
+}
+@keyframes kcSantaAcrossFullHeader{
+  from{left:-220px}
+  to{left:100%}
+}
+@media(max-width:600px){
+  .kc-header-main .kc-santa-logo-run{height:44px!important}
+  .kc-header-main .kc-santa-logo-run .kc-sleigh-art{width:190px!important;height:38px!important}
+  @keyframes kcSantaAcrossFullHeader{
+    from{left:-200px}
+    to{left:100%}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run,
+  .kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    animation:none!important;
+    left:0!important;
+  }
+  .kc-header-main .kc-santa-logo-run .kc-deer-leg{animation:none!important}
+}
+</style>
+
+<style id="kc-santa-swirling-snow-trail">
+/* Swirling round snow and speed wisps follow behind Santa's sleigh. */
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail{
+  transform-box:view-box;
+  transform-origin:150px 30px;
+  animation:kcSantaSnowSwirl .48s ease-in-out infinite alternate;
+}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle{
+  animation:kcSantaSnowSparkle .9s ease-in-out infinite alternate;
+}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(2){animation-delay:-.3s}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(3){animation-delay:-.55s}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(4){animation-delay:-.2s}
+@keyframes kcSantaSnowSwirl{
+  from{transform:translateX(0) rotate(-2deg);opacity:.72}
+  to{transform:translateX(-5px) rotate(3deg);opacity:1}
+}
+@keyframes kcSantaSnowSparkle{
+  from{opacity:.35;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.25)}
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail,
+  .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle{animation:none!important}
+}
+</style>
 </head>
 <body>
 <header class="kc-header">
@@ -1130,762 +1875,4 @@ body.kc-crystal399-page .kc-delivery-truck{display:inline-block!important;transf
 @media(max-width:650px){.kc-order-now{bottom:20px;min-width:184px;padding:12px 19px}}
 </style>
 </body>
-<style id="kc-delivery-truck-green-text">
-body.kc-crystal399-page .kc-delivery-truck{
- color:#16803b!important;-webkit-text-fill-color:#16803b!important;
- font-family:Arial, sans-serif!important;font-variant-emoji:text!important;
- filter:grayscale(1)!important;opacity:1!important;
-}
-</style>
-
-<style id="kc-delivery-truck-speed-style">
-body.kc-crystal399-page .kc-delivery-truck{display:inline-flex!important;align-items:center!important;vertical-align:middle!important;transform:none!important;filter:none!important;}
-body.kc-crystal399-page .kc-delivery-truck svg{display:block!important;width:25px!important;height:16px!important;}
-</style>
-
-<style id="kc-mrp-red-strikethrough">
-body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-mrp,
-body.kc-crystal399-page .kc-crystal-match .kc-mrp{
- text-decoration-color:#e02020!important;
- text-decoration-thickness:2px!important;
-}
-</style>
-
-<style id="kc-bundle-ribbon-one-by-one">
-.kc-bundle-ribbon-rotating{position:relative;display:flex!important;align-items:center;justify-content:center!important;flex-wrap:nowrap!important;min-height:28px!important;height:28px!important;overflow:hidden!important;white-space:nowrap!important;padding:3px 10px!important;}
-.kc-bundle-ribbon-rotating .kc-offer-slide{position:absolute;left:0;right:0;top:50%;display:block;text-align:center;color:#fff!important;font-size:11px;font-weight:900;opacity:0;transform:translateY(14px);animation:kcOfferSlideCycle 21s infinite;}
-.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(1){animation-delay:0s}
-.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(2){animation-delay:3s}
-.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(3){animation-delay:6s}
-.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(4){animation-delay:9s}
-.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(5){animation-delay:12s}
-.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(6){animation-delay:15s}
-.kc-bundle-ribbon-rotating .kc-offer-slide:nth-child(7){animation-delay:18s}
-@keyframes kcOfferSlideCycle{0%,3%{opacity:0;transform:translateY(14px)}6%,12%{opacity:1;transform:translateY(-50%)}15%,100%{opacity:0;transform:translateY(-32px)}}
-@media(prefers-reduced-motion:reduce){.kc-bundle-ribbon-rotating .kc-offer-slide{animation:none!important;position:static!important;opacity:1!important;transform:none!important}.kc-bundle-ribbon-rotating{height:auto!important;flex-wrap:wrap!important}}
-</style>
 </html>
-
-
-<style id="kc-crystal399-picker-side-gap">
-/* Slightly inset the brand, model and Add to Cart bar from both screen edges. */
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
-  width:calc(100% - 16px)!important;
-  max-width:100%!important;
-  box-sizing:border-box!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker>*{
-  min-width:0;
-  box-sizing:border-box;
-}
-</style>
-
-
-<style id="kc-crystal399-picker-charcoal">
-/* Charcoal strip directly below the MagSafe choices; keep controls readable. */
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
-  background:#333333!important;
-  padding:8px!important;
-  gap:8px!important;
-  border-radius:2px!important;
-  box-sizing:border-box!important;
-}
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select{
-  background:#fff!important;
-  color:#171717!important;
-}
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
-  background:#F97316!important;
-  color:#fff!important;
-}
-</style>
-
-
-
-<style id="kc-magsafe-selection-message-compact">
-/* Small status line directly under the two MagSafe circles. */
-body.kc-crystal399-page #crystalPremiumSection #crystal399Products{
- display:inline-block!important;width:auto!important;max-width:calc(100% - 16px)!important;
- margin:5px 8px 0!important;padding:5px 9px!important;
- background:#333!important;color:#fff!important;border:0!important;border-radius:2px!important;
- font-size:10px!important;line-height:1.25!important;box-sizing:border-box!important;
-}
-body.kc-crystal399-page #crystalPremiumSection #crystal399Products small{
- display:block!important;margin:0!important;padding:0!important;
- color:#fff!important;font-size:10px!important;line-height:1.25!important;
-}
-</style>
-
-<style id="kc-crystal399-restore-three-bars">
-/* Restore the three separate full-width phone selection bars. */
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;
- width:calc(100% - 16px)!important;max-width:100%!important;
- margin:4px auto 10px!important;padding:4px 8px!important;row-gap:6px!important;column-gap:6px!important;
- background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;
-}
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select,
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
- display:block!important;width:100%!important;min-width:0!important;
- min-height:42px!important;height:42px!important;box-sizing:border-box!important;
- margin:0!important;padding:8px 12px!important;border-radius:0!important;
- font-size:12px!important;line-height:1.2!important;
-}
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select,
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select:disabled{
- background:#fff!important;color:#171717!important;border:1px solid #eee!important;
- box-shadow:none!important;
-}
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
- background:#F97316!important;color:#fff!important;border:0!important;
- margin-top:6px!important;
-}
-</style>
-
-<style id="kc-crystal-199-add-cart-orange-final">
-/* Force the ₹199 product-result Add to Cart button to match the ₹399 orange CTA. */
-#crystalClearSection #crystal199Products button[data-crystal-add],
-#crystalClearSection #crystal199Products .kc-crystal-match > button.add,
-#crystal199Products button[data-crystal-add]{
-  background-color:#F97316!important;
-  background-image:none!important;
-  color:#fff!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-#crystalClearSection #crystal199Products button[data-crystal-add]:hover,
-#crystalClearSection #crystal199Products button[data-crystal-add]:focus,
-#crystal199Products button[data-crystal-add]:hover,
-#crystal199Products button[data-crystal-add]:focus{
-  background-color:#F97316!important;
-  color:#fff!important;
-}
-</style>
-
-<style id="kc-crystal-199-find-orange">
-/* ₹199 section's main Add to Cart button */
-#crystalClearSection #crystal199Find{
-  background:#F97316!important;
-  background-color:#F97316!important;
-  background-image:none!important;
-  color:#fff!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-#crystalClearSection #crystal199Find:hover,
-#crystalClearSection #crystal199Find:focus{
-  background:#F97316!important;
-  color:#fff!important;
-}
-</style>
-
-<style id="kc-shop-now-match-cart-orange">
-/* Keep every Shop Now CTA in the same orange as Add to Cart. */
-.slide-caption .banner-cta,
-.collection-shop,
-.kc-top-shop,
-.kc-crystal399-home-card-copy em{
-  background:#F97316!important;
-  background-color:#F97316!important;
-  background-image:none!important;
-  color:#fff!important;
-  border-color:#F97316!important;
-}
-.slide-caption .banner-cta:hover,
-.collection-shop:hover,
-.kc-top-shop:hover,
-.kc-crystal399-home-card-copy em:hover{
-  background:#F97316!important;
-  color:#fff!important;
-}
-</style>
-
-
-<style id="kc-crystal-picker-compact-stack">
-/* Compact, vertically stacked Brand and Model selectors; keep the existing picker button only. */
-#crystalClearSection .kc-crystal-picker,
-#crystalPremiumSection .kc-crystal-picker{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:8px!important;
-  margin:12px 0 16px!important;
-}
-#crystalClearSection .kc-crystal-picker select,
-#crystalPremiumSection .kc-crystal-picker select{
-  display:block!important;
-  width:100%!important;
-  height:36px!important;
-  min-height:36px!important;
-  padding:0 12px!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-  font-size:13px!important;
-  line-height:36px!important;
-  border:1px solid #d1d5db!important;
-  border-radius:7px!important;
-  background:#fff!important;
-  color:#171717!important;
-}
-#crystalClearSection .kc-crystal-picker button,
-#crystalPremiumSection .kc-crystal-picker button{
-  display:flex!important;
-  width:100%!important;
-  min-height:40px!important;
-  height:40px!important;
-  margin:0!important;
-  align-items:center!important;
-  justify-content:center!important;
-}
-</style>
-
-
-<style id="kc-crystal-picker-final-approved">
-/* Final approved compact selector layout: Brand and Model touch; existing Add to Cart sits lower. */
-#crystalClearSection .kc-crystal-picker,
-#crystalPremiumSection .kc-crystal-picker,
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:0!important;
-}
-#crystalClearSection .kc-crystal-picker select,
-#crystalPremiumSection .kc-crystal-picker select,
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select{
-  display:block!important;
-  width:100%!important;
-  height:26px!important;
-  min-height:26px!important;
-  padding:0 10px!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-  font-size:11px!important;
-  line-height:24px!important;
-}
-#crystalClearSection .kc-crystal-picker button,
-#crystalPremiumSection .kc-crystal-picker button,
-body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
-  display:flex!important;
-  width:100%!important;
-  min-height:40px!important;
-  height:40px!important;
-  margin:26px 0 0!important;
-  padding:0 12px!important;
-  align-items:center!important;
-  justify-content:center!important;
-}
-</style>
-
-<style id="kc-christmas-ribbon-on-399-main-cart">
-/* Thin Christmas offer ribbon attached directly above the main ₹399 Add to Cart button. */
-body.kc-crystal399-page #crystal399Find{
-  position:relative!important;
-  overflow:visible!important;
-}
-body.kc-crystal399-page #crystal399Find::before{
-  content:"🎅 CHRISTMAS OFFER 🎄";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:100%;
-  height:13px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-sizing:border-box;
-  margin:0;
-  padding:0 4px;
-  background:linear-gradient(90deg,#8f1717 0%,#17452d 50%,#8f1717 100%);
-  border:1px solid #c9a45c;
-  border-bottom:0;
-  border-radius:2px 2px 0 0;
-  color:#fff2d2;
-  font-size:8px;
-  font-weight:900;
-  letter-spacing:.55px;
-  line-height:1;
-  white-space:nowrap;
-  pointer-events:none;
-}
-</style>
-
-<style id="kc-subtle-christmas-snow">
-/* Soft round snowfall: mixed tiny and larger flakes across the logo bar and offer ribbon. */
-.kc-header{
-  position:sticky!important;
-  isolation:isolate!important;
-}
-.kc-header::before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:112px;
-  z-index:40;
-  pointer-events:none;
-  opacity:.72;
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
-    radial-gradient(circle,rgba(255,255,255,.88) 0 1.7px,transparent 2.5px),
-    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
-    radial-gradient(circle,rgba(255,255,255,.92) 0 1.2px,transparent 2px),
-    radial-gradient(circle,rgba(255,255,255,.68) 0 3.1px,transparent 4px);
-  background-size:37px 43px,61px 57px,89px 83px,113px 71px,151px 127px;
-  background-position:3px -43px,21px -57px,47px -83px,76px -71px,108px -127px;
-  animation:kcRoundSnowFall 7s linear infinite;
-}
-@keyframes kcRoundSnowFall{
-  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px,108px -127px}
-  to{background-position:19px 112px,4px 114px,72px 166px,51px 142px,139px 254px}
-}
-/* Preserve the existing tiny snowfall on the main ₹399 cart button. */
-body.kc-crystal399-page #crystal399Find{
-  isolation:isolate!important;
-}
-body.kc-crystal399-page #crystal399Find::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  border-radius:inherit;
-  pointer-events:none;
-  opacity:.72;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='35' height='35' viewBox='0 0 35 35'%3E%3Cpath d='M17.5 12v11m-4.8-8 9.6 5.5m-9.6 0 9.6-5.5m-4.8-3-1.5 1.8m1.5-1.8 1.5 1.8m-1.5 7.4-1.5-1.8m1.5 1.8 1.5-1.8' fill='none' stroke='%23fff' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='51' height='51' viewBox='0 0 51 51'%3E%3Cpath d='M25.5 21v9m-4-7 8 5m-8 0 8-5m-4-2-1.2 1.5m1.2-1.5 1.2 1.5m-1.2 7-1.2-1.5m1.2 1.5 1.2-1.5' fill='none' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat:repeat;
-  background-size:35px 35px,51px 51px;
-  background-position:4px -8px,18px -19px;
-  animation:kcCartSnowFall 5s linear infinite;
-}
-@keyframes kcCartSnowFall{
-  from{background-position:4px -35px,18px -51px}
-  to{background-position:15px 35px,8px 51px}
-}
-@media(prefers-reduced-motion:reduce){
-  .kc-header::before,
-  body.kc-crystal399-page #crystal399Find::after{
-    animation:none!important;
-  }
-}
-</style>
-
-
-<style id="kc-christmas-hat-and-offer-theme">
-/* Small Santa hat tucked into the top-right corner of the black header. */
-
-/* Festive styling for the offer strip above each product Add to Cart. */
-body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart{
-  position:relative!important;
-  overflow:hidden!important;
-  background:linear-gradient(100deg,#78151d 0%,#b51f2b 22%,#155b39 50%,#b51f2b 78%,#78151d 100%)!important;
-  border:1px solid #d9b66d!important;
-  color:#fff8e8!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.45);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important;
-  padding-left:28px!important;
-  padding-right:28px!important;
-}
-body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart::before{
-  content:"🎅";
-  position:absolute;
-  left:6px;
-  top:50%;
-  transform:translateY(-50%);
-  font-size:14px;
-}
-body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart::after{
-  content:"❄";
-  position:absolute;
-  right:7px;
-  top:50%;
-  transform:translateY(-50%);
-  color:#fff;
-  font-size:13px;
-}
-body.kc-crystal399-page #crystal399Find::before{
-  padding-left:22px!important;
-  padding-right:22px!important;
-}
-body.kc-crystal399-page #crystal399Find::after{
-  /* Keep the existing small falling snowflakes; add no extra large decoration. */
-}
-</style>
-
-
-<style id="kc-santa-sack-cart-button">
-/* Turn the front header cart icon into Santa's red gift sack. */
-.kc-bag .kc-santa-sack-icon{
-  width:28px!important;
-  height:30px!important;
-  fill:none!important;
-  stroke:none!important;
-  overflow:visible;
-}
-.kc-bag #cartCount{
-  /* Live piece count printed directly on the gold patch of Santa's sack. */
-  left:50%!important;
-  right:auto!important;
-  top:69%!important;
-  transform:translate(-50%,-50%)!important;
-  min-width:0!important;
-  height:auto!important;
-  padding:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  color:#65151b!important;
-  font-size:8px!important;
-  font-weight:900!important;
-  line-height:1!important;
-  text-shadow:none!important;
-  box-shadow:none!important;
-}
-</style>
-
-<style id="kc-shared-add-to-cart-snow-theme">
-/* One shared falling-snow theme for every current and future Add to Cart button. */
-.add,
-button.add,
-button[data-crystal-add],
-#crystal199Find,
-#crystal399Find,
-button[data-add],
-button[data-buy],
-.design-main-cta{
-  position:relative!important;
-  overflow:hidden!important;
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
-    radial-gradient(circle,rgba(255,255,255,.9) 0 1.7px,transparent 2.5px),
-    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
-    radial-gradient(circle,rgba(255,255,255,.86) 0 1.2px,transparent 2px)!important;
-  background-size:37px 43px,61px 57px,89px 83px,113px 71px!important;
-  background-position:3px -43px,21px -57px,47px -83px,76px -71px!important;
-  animation:kcSharedAddCartSnow 5s linear infinite!important;
-}
-@keyframes kcSharedAddCartSnow{
-  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px}
-  to{background-position:19px 43px,4px 57px,72px 83px,51px 71px}
-}
-/* Use the same round snowfall on the ₹399 button instead of its older snowflake overlay. */
-body.kc-crystal399-page #crystal399Find::after{content:none!important;display:none!important}
-@media(prefers-reduced-motion:reduce){
-  .add,button.add,button[data-crystal-add],#crystal199Find,#crystal399Find,
-  button[data-add],button[data-buy],.design-main-cta{animation:none!important}
-}
-</style>
-
-<style id="kc-universal-button-snowfall">
-/* Shared snowfall overlay for every site button and button-style CTA, including future products. */
-button,
-[role="button"],
-a.banner-cta,
-.collection-shop,
-.kc-top-shop,
-.kc-order-now,
-.kc-crystal399-home-card-copy em,
-.design-main-cta{
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
-    radial-gradient(circle,rgba(255,255,255,.9) 0 1.7px,transparent 2.5px),
-    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
-    radial-gradient(circle,rgba(255,255,255,.86) 0 1.2px,transparent 2px)!important;
-  background-size:37px 43px,61px 57px,89px 83px,113px 71px!important;
-  background-position:3px -43px,21px -57px,47px -71px,76px -71px!important;
-  animation:kcUniversalButtonSnow 5s linear infinite!important;
-}
-@keyframes kcUniversalButtonSnow{
-  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px}
-  to{background-position:19px 43px,4px 57px,72px 83px,51px 71px}
-}
-@media(prefers-reduced-motion:reduce){
-  button,[role="button"],a.banner-cta,.collection-shop,.kc-top-shop,
-  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta{
-    animation:none!important;
-  }
-}
-</style>
-
-
-<style id="kc-snow-resting-on-button-tops">
-/* A soft settled-snow cap along the top edge of every button and CTA. */
-button,
-[role="button"],
-a.banner-cta,
-.collection-shop,
-.kc-top-shop,
-.kc-order-now,
-.kc-crystal399-home-card-copy em,
-.design-main-cta{
-  border-top:3px solid rgba(255,255,255,.96)!important;
-  box-shadow:inset 0 3px 5px rgba(255,255,255,.42),inset 0 6px 8px -7px rgba(255,255,255,.95)!important;
-}
-</style>
-
-
-<style id="kc-more-visible-settled-snow">
-/* Make the settled snow visibly thicker and brighter along the top of every button. */
-button,
-[role="button"],
-a.banner-cta,
-.collection-shop,
-.kc-top-shop,
-.kc-order-now,
-.kc-crystal399-home-card-copy em,
-.design-main-cta{
-  border-top:6px solid #fff!important;
-  box-shadow:
-    inset 0 5px 7px rgba(255,255,255,.78),
-    inset 0 9px 12px -8px rgba(255,255,255,.95),
-    0 -2px 4px rgba(255,255,255,.28)!important;
-  background-blend-mode:screen,normal,normal,normal!important;
-}
-</style>
-
-
-<style id="kc-roof-like-snow-caps">
-/* Uneven roof-like settled snow drifts across the top edge of buttons and CTAs. */
-button,
-[role="button"],
-a.banner-cta,
-.collection-shop,
-.kc-top-shop,
-.kc-order-now,
-.kc-crystal399-home-card-copy em,
-.design-main-cta{
-  border-top:0!important;
-  background-image:
-    radial-gradient(ellipse 17px 9px at 7% 0%,#fff 0 66%,transparent 73%),
-    radial-gradient(ellipse 23px 11px at 24% 0%,#fff 0 65%,transparent 73%),
-    radial-gradient(ellipse 14px 8px at 43% 0%,#fff 0 65%,transparent 74%),
-    radial-gradient(ellipse 25px 11px at 65% 0%,#fff 0 66%,transparent 74%),
-    radial-gradient(ellipse 18px 9px at 87% 0%,#fff 0 66%,transparent 74%),
-    linear-gradient(to bottom,rgba(255,255,255,.96) 0 3px,rgba(255,255,255,.35) 5px,transparent 10px),
-    radial-gradient(circle,rgba(255,255,255,.96) 0 1.5px,transparent 2.4px),
-    radial-gradient(circle,rgba(255,255,255,.9) 0 2.5px,transparent 3.6px),
-    radial-gradient(circle,rgba(255,255,255,.82) 0 3.5px,transparent 4.7px)!important;
-  background-size:100% 16px,100% 17px,100% 14px,100% 18px,100% 15px,100% 12px,37px 43px,61px 57px,89px 83px!important;
-  background-position:top left,top left,top left,top left,top left,top left,3px -43px,21px -57px,47px -83px!important;
-  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat!important;
-  box-shadow:inset 0 4px 7px rgba(255,255,255,.42),0 -2px 5px rgba(255,255,255,.25)!important;
-}
-</style>
-
-
-<style id="kc-button-snowfall-downward-fix">
-/* Keep the roof-like snow cap still while visible round snow falls downward inside every button. */
-button,
-[role="button"],
-a.banner-cta,
-.collection-shop,
-.kc-top-shop,
-.kc-order-now,
-.kc-crystal399-home-card-copy em,
-.design-main-cta{
-  animation:kcButtonSnowFallsDown 3.2s linear infinite!important;
-}
-@keyframes kcButtonSnowFallsDown{
-  0%{
-    background-position:
-      top left,top left,top left,top left,top left,top left,
-      3px -45px,21px -65px,47px -90px!important;
-  }
-  100%{
-    background-position:
-      top left,top left,top left,top left,top left,top left,
-      18px 55px,5px 75px,72px 105px!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  button,[role="button"],a.banner-cta,.collection-shop,.kc-top-shop,
-  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta{
-    animation:none!important;
-  }
-}
-</style>
-
-
-<style id="kc-santa-runs-across-logo">
-/* Move Santa's existing sleigh animation off the offer ribbon and across the KEYCASE.STORE logo. */
-.kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-santa-sleigh-run{display:none!important}
-.kc-header-main .logo{
-  position:relative!important;
-  display:inline-block!important;
-  overflow:visible!important;
-}
-.kc-header-main .kc-santa-logo-run{
-  position:absolute!important;
-  left:0!important;
-  top:-22px!important;
-  width:100%!important;
-  height:39px!important;
-  display:block!important;
-  overflow:hidden!important;
-  z-index:5!important;
-  pointer-events:none!important;
-  filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));
-}
-.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
-  position:absolute!important;
-  top:0!important;
-  left:-155px!important;
-  width:150px!important;
-  height:39px!important;
-  overflow:visible!important;
-  animation:kcSantaAcrossLogo 7s linear infinite!important;
-}
-@keyframes kcSantaAcrossLogo{
-  from{left:-155px}
-  to{left:100%}
-}
-.kc-header-main .kc-santa-logo-run .kc-deer-leg{transform-box:fill-box;transform-origin:top center;animation:kcReindeerGallop .34s ease-in-out infinite alternate}
-.kc-header-main .kc-santa-logo-run .kc-deer-two .kc-deer-leg{animation-delay:-.17s}
-@media(prefers-reduced-motion:reduce){
-  .kc-header-main .kc-santa-logo-run .kc-sleigh-art,
-  .kc-header-main .kc-santa-logo-run .kc-deer-leg{animation:none!important;display:none!important}
-}
-</style>
-
-
-<style id="kc-santa-logo-visibility-fix">
-/* Keep Santa above the header snowfall layer and visible even when reduced motion is enabled. */
-.kc-header-main .logo{
-  position:relative!important;
-  z-index:41!important;
-}
-.kc-header-main .kc-santa-logo-run{
-  z-index:45!important;
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
-.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
-@media(prefers-reduced-motion:reduce){
-  .kc-header-main .kc-santa-logo-run .kc-sleigh-art{
-    animation:none!important;
-    left:0!important;
-  }
-  .kc-header-main .kc-santa-logo-run .kc-deer-leg{
-    animation:none!important;
-  }
-}
-</style>
-
-<style id="kc-santa-logo-smaller-four-reindeer">
-/* Smaller sleigh, with a four-reindeer team, crossing above the logo. */
-.kc-header-main .kc-santa-logo-run{top:-16px!important;height:30px!important}
-.kc-header-main .kc-santa-logo-run .kc-sleigh-art{width:150px!important;height:30px!important;left:-155px!important}
-@keyframes kcSantaAcrossLogo{from{left:-155px}to{left:100%}}
-.kc-header-main .kc-santa-logo-run .kc-deer-leg{transform-box:fill-box;transform-origin:top center;animation:kcReindeerGallop .34s ease-in-out infinite alternate}
-.kc-header-main .kc-santa-logo-run .kc-deer-two .kc-deer-leg,
-.kc-header-main .kc-santa-logo-run .kc-deer-four .kc-deer-leg{animation-delay:-.17s}
-</style>
-
-<style id="kc-santa-nine-reindeer-team">
-/* Nine compact reindeer in Santa's smaller sleigh animation. */
-.kc-header-main .kc-santa-logo-run .kc-deer-leg{
-  transform-box:fill-box;
-  transform-origin:top center;
-  animation:kcReindeerGallop .34s ease-in-out infinite alternate;
-}
-.kc-header-main .kc-santa-logo-run .kc-deer-two .kc-deer-leg,
-.kc-header-main .kc-santa-logo-run .kc-deer-four .kc-deer-leg,
-.kc-header-main .kc-santa-logo-run .kc-deer-six .kc-deer-leg,
-.kc-header-main .kc-santa-logo-run .kc-deer-eight .kc-deer-leg{
-  animation-delay:-.17s;
-}
-</style>
-
-
-<style id="kc-santa-fixed-viewport-visibility">
-/* Dedicated overlay sibling of the logo: safely above header snowfall, without fixed-position clipping. */
-.kc-header{position:sticky!important;isolation:isolate!important}
-.kc-header-main{
-  position:relative!important;
-  z-index:41!important;
-  isolation:isolate!important;
-}
-.kc-header-main .kc-santa-logo-run{
-  position:absolute!important;
-  left:0!important;
-  top:0!important;
-  width:100%!important;
-  height:44px!important;
-  display:block!important;
-  overflow:hidden!important;
-  visibility:visible!important;
-  opacity:1!important;
-  z-index:100!important;
-  pointer-events:none!important;
-}
-.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
-  position:absolute!important;
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  top:0!important;
-  left:-220px!important;
-  width:210px!important;
-  height:42px!important;
-  overflow:visible!important;
-  animation:kcSantaAcrossFullHeader 7s linear infinite!important;
-}
-@keyframes kcSantaAcrossFullHeader{
-  from{left:-220px}
-  to{left:100%}
-}
-@media(max-width:600px){
-  .kc-header-main .kc-santa-logo-run{height:44px!important}
-  .kc-header-main .kc-santa-logo-run .kc-sleigh-art{width:190px!important;height:38px!important}
-  @keyframes kcSantaAcrossFullHeader{
-    from{left:-200px}
-    to{left:100%}
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .kc-header-main .kc-santa-logo-run,
-  .kc-header-main .kc-santa-logo-run .kc-sleigh-art{
-    display:block!important;
-    visibility:visible!important;
-    opacity:1!important;
-    animation:none!important;
-    left:0!important;
-  }
-  .kc-header-main .kc-santa-logo-run .kc-deer-leg{animation:none!important}
-}
-</style>
-
-<style id="kc-santa-swirling-snow-trail">
-/* Swirling round snow and speed wisps follow behind Santa's sleigh. */
-.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail{
-  transform-box:view-box;
-  transform-origin:150px 30px;
-  animation:kcSantaSnowSwirl .48s ease-in-out infinite alternate;
-}
-.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle{
-  animation:kcSantaSnowSparkle .9s ease-in-out infinite alternate;
-}
-.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(2){animation-delay:-.3s}
-.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(3){animation-delay:-.55s}
-.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(4){animation-delay:-.2s}
-@keyframes kcSantaSnowSwirl{
-  from{transform:translateX(0) rotate(-2deg);opacity:.72}
-  to{transform:translateX(-5px) rotate(3deg);opacity:1}
-}
-@keyframes kcSantaSnowSparkle{
-  from{opacity:.35;transform:scale(.7)}
-  to{opacity:1;transform:scale(1.25)}
-}
-@media(prefers-reduced-motion:reduce){
-  .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail,
-  .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle{animation:none!important}
-}
-</style>
