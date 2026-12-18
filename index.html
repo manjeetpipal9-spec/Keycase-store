@@ -2145,3 +2145,56 @@ body.kc-crystal399-page .kc-delivery-truck{display:inline-block!important;transf
  .kc-header .kc-santa-logo-run .kc-deer-nine .kc-deer{animation:none!important}
 }
 </style>
+
+
+<style id="kc-deeper-snow-on-header-and-logo">
+/* Deeper settled Christmas snow across the black header and the KEYCASE.STORE wordmark. */
+.kc-header-main{
+  position:relative!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.kc-header-main::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:9px;
+  z-index:45;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 5% 0%,#fff 0 5px,transparent 6px),
+    radial-gradient(ellipse at 17% 1%,#f8fdff 0 7px,transparent 8px),
+    radial-gradient(ellipse at 31% 0%,#fff 0 5px,transparent 7px),
+    radial-gradient(ellipse at 48% 0%,#f4fbff 0 8px,transparent 10px),
+    radial-gradient(ellipse at 66% 0%,#fff 0 6px,transparent 8px),
+    radial-gradient(ellipse at 83% 0%,#f8fdff 0 7px,transparent 9px),
+    linear-gradient(to bottom,#fff 0 3px,#eaf5fb 4px,rgba(222,240,250,.75) 6px,transparent 9px);
+  filter:drop-shadow(0 2px 1px rgba(210,235,248,.55));
+}
+.kc-header-main .logo{
+  position:relative!important;
+  z-index:46!important;
+  isolation:isolate;
+  text-shadow:0 -1px 0 rgba(255,255,255,.18);
+}
+.kc-header-main .logo::before{
+  content:"";
+  position:absolute;
+  left:-3px;right:-3px;top:-5px;
+  height:7px;
+  pointer-events:none;
+  z-index:2;
+  background:
+    radial-gradient(ellipse at 8% 0%,#fff 0 4px,transparent 5px),
+    radial-gradient(ellipse at 24% 0%,#f7fcff 0 5px,transparent 6px),
+    radial-gradient(ellipse at 43% 0%,#fff 0 4px,transparent 5px),
+    radial-gradient(ellipse at 62% 0%,#f6fcff 0 5px,transparent 6px),
+    radial-gradient(ellipse at 82% 0%,#fff 0 4px,transparent 5px),
+    linear-gradient(to bottom,#fff 0 2px,#e7f4fb 4px,rgba(222,240,250,.7) 6px,transparent 7px);
+  filter:drop-shadow(0 1px 1px rgba(205,230,245,.65));
+}
+@media(max-width:650px){
+ .kc-header-main::before{height:8px}
+ .kc-header-main .logo::before{top:-4px;height:6px}
+}
+</style>
