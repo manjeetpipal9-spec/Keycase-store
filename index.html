@@ -1412,26 +1412,73 @@ a.banner-cta,
 </style>
 
 <style id="kc-santa-final-animation-override">
-/* Final override: ensure the latest Santa flight animation wins over legacy rules. */
+/* Smooth full-header Santa pass with a gentle snake-like vertical glide. */
+.kc-header > .kc-santa-logo-run{
+  position:fixed!important;
+  left:0!important;
+  top:2px!important;
+  transform:none!important;
+  width:100vw!important;
+  max-width:none!important;
+  height:60px!important;
+  overflow:hidden!important;
+  z-index:2147483000!important;
+  pointer-events:none!important;
+}
 .kc-header > .kc-santa-logo-run .kc-sleigh-art{
-  animation:kcSantaFinalFly2026 6.5s linear infinite!important;
+  position:absolute!important;
+  top:0!important;
+  left:-230px!important;
+  width:220px!important;
+  height:59px!important;
+  overflow:visible!important;
   transform-origin:50% 50%!important;
+  animation:kcSantaSnakeAcrossHeader2026 9s linear infinite!important;
   will-change:transform!important;
 }
-@keyframes kcSantaFinalFly2026{
-  0%{transform:translateX(-115%) translateY(0) rotate(0deg)}
-  18%{transform:translateX(-65%) translateY(-4px) rotate(-4deg)}
-  34%{transform:translateX(-15%) translateY(4px) rotate(4deg)}
-  43%{transform:translateX(8%) translateY(0) rotate(0deg)}
-  50%{transform:translateX(28%) translateY(-2px) rotate(180deg)}
-  57%{transform:translateX(48%) translateY(0) rotate(360deg)}
-  72%{transform:translateX(82%) translateY(-4px) rotate(360deg)}
-  100%{transform:translateX(150%) translateY(0) rotate(360deg)}
+@keyframes kcSantaSnakeAcrossHeader2026{
+  0%{transform:translateX(0) translateY(0)}
+  12%{transform:translateX(12vw) translateY(-2px)}
+  24%{transform:translateX(24vw) translateY(2px)}
+  36%{transform:translateX(36vw) translateY(-2px)}
+  48%{transform:translateX(48vw) translateY(2px)}
+  60%{transform:translateX(60vw) translateY(-2px)}
+  72%{transform:translateX(72vw) translateY(2px)}
+  84%{transform:translateX(84vw) translateY(-2px)}
+  100%{transform:translateX(calc(100vw + 230px)) translateY(0)}
+}
+.kc-header > .kc-santa-logo-run .kc-deer-leg{
+  transform-box:fill-box!important;
+  transform-origin:top center!important;
+  animation:kcReindeerGallop .34s ease-in-out infinite alternate!important;
+}
+.kc-header > .kc-santa-logo-run .kc-santa-snow-trail{
+  animation:kcSantaSnowSwirl .48s ease-in-out infinite alternate!important;
 }
 @media(max-width:600px){
+  .kc-header > .kc-santa-logo-run{height:52px!important}
   .kc-header > .kc-santa-logo-run .kc-sleigh-art{
-    animation:kcSantaFinalFly2026 6.5s linear infinite!important;
+    width:190px!important;
+    height:51px!important;
+    left:-200px!important;
   }
+  @keyframes kcSantaSnakeAcrossHeader2026{
+    0%{transform:translateX(0) translateY(0)}
+    12%{transform:translateX(12vw) translateY(-2px)}
+    24%{transform:translateX(24vw) translateY(2px)}
+    36%{transform:translateX(36vw) translateY(-2px)}
+    48%{transform:translateX(48vw) translateY(2px)}
+    60%{transform:translateX(60vw) translateY(-2px)}
+    72%{transform:translateX(72vw) translateY(2px)}
+    84%{transform:translateX(84vw) translateY(-2px)}
+    100%{transform:translateX(calc(100vw + 200px)) translateY(0)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header > .kc-santa-logo-run .kc-sleigh-art,
+  .kc-header > .kc-santa-logo-run .kc-deer-leg,
+  .kc-header > .kc-santa-logo-run .kc-santa-snow-trail{animation:none!important}
+  .kc-header > .kc-santa-logo-run .kc-sleigh-art{left:0!important}
 }
 </style>
 </head>
