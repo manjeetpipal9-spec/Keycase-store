@@ -2360,3 +2360,35 @@ a.banner-cta,
   }
 }
 </style>
+
+
+<style id="kc-add-to-cart-match-universal-snow-cap">
+/* Force every Add to Cart control to use the same settled snow cap and falling flakes as the other buttons. */
+.add,
+button.add,
+button[data-add],
+button[data-crystal-add],
+#crystal199Find,
+#crystal399Find,
+.design-main-cta,
+.kc-crystal-match button{
+  position:relative!important;
+  overflow:hidden!important;
+  border-top:0!important;
+  background-image:
+    radial-gradient(ellipse 17px 9px at 7% 0%,#fff 0 66%,transparent 73%),
+    radial-gradient(ellipse 23px 11px at 24% 0%,#fff 0 65%,transparent 73%),
+    radial-gradient(ellipse 14px 8px at 43% 0%,#fff 0 65%,transparent 74%),
+    radial-gradient(ellipse 25px 11px at 65% 0%,#fff 0 66%,transparent 74%),
+    radial-gradient(ellipse 18px 9px at 87% 0%,#fff 0 66%,transparent 73%),
+    linear-gradient(to bottom,rgba(255,255,255,.96) 0 3px,rgba(255,255,255,.35) 5px,transparent 10px),
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1.5px,transparent 2.4px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 2.5px,transparent 3.6px),
+    radial-gradient(circle,rgba(255,255,255,.82) 0 3.5px,transparent 4.7px)!important;
+  background-size:100% 16px,100% 17px,100% 14px,100% 18px,100% 15px,100% 12px,37px 43px,61px 57px,89px 83px!important;
+  background-position:top left,top left,top left,top left,top left,top left,3px -90px,21px -135px,47px -180px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat!important;
+  animation:kcButtonSnowFallsDown 2.4s linear infinite!important;
+  box-shadow:inset 0 4px 7px rgba(255,255,255,.42),0 -2px 5px rgba(255,255,255,.25)!important;
+}
+</style>
