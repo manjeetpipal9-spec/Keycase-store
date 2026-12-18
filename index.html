@@ -1410,6 +1410,30 @@ a.banner-cta,
   .kc-header > .kc-santa-logo-run .kc-sleigh-art{left:0!important}
 }
 </style>
+
+<style id="kc-santa-final-animation-override">
+/* Final override: ensure the latest Santa flight animation wins over legacy rules. */
+.kc-header > .kc-santa-logo-run .kc-sleigh-art{
+  animation:kcSantaFinalFly2026 6.5s linear infinite!important;
+  transform-origin:50% 50%!important;
+  will-change:transform!important;
+}
+@keyframes kcSantaFinalFly2026{
+  0%{transform:translateX(-115%) translateY(0) rotate(0deg)}
+  18%{transform:translateX(-65%) translateY(-4px) rotate(-4deg)}
+  34%{transform:translateX(-15%) translateY(4px) rotate(4deg)}
+  43%{transform:translateX(8%) translateY(0) rotate(0deg)}
+  50%{transform:translateX(28%) translateY(-2px) rotate(180deg)}
+  57%{transform:translateX(48%) translateY(0) rotate(360deg)}
+  72%{transform:translateX(82%) translateY(-4px) rotate(360deg)}
+  100%{transform:translateX(150%) translateY(0) rotate(360deg)}
+}
+@media(max-width:600px){
+  .kc-header > .kc-santa-logo-run .kc-sleigh-art{
+    animation:kcSantaFinalFly2026 6.5s linear infinite!important;
+  }
+}
+</style>
 </head>
 <body>
 <header class="kc-header">
