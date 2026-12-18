@@ -2552,3 +2552,29 @@ button[data-crystal-add],
 @keyframes kcSantaUnderSleighSnowRush{from{stroke-dashoffset:0;opacity:.45}to{stroke-dashoffset:-24;opacity:1}}
 @media(prefers-reduced-motion:reduce){.kc-header .kc-santa-logo-run .kc-santa-snow-trail path{animation:none!important}}
 </style>
+
+<style id="kc-santa-visible-speed-wake-final-fix">
+/* The sleigh overlay is a direct child of .kc-header, not .kc-header-main. Put a visible snow wake in that exact moving lane. */
+.kc-header > .kc-santa-logo-run{position:absolute!important;isolation:isolate!important;overflow:hidden!important;}
+.kc-header > .kc-santa-logo-run::after{
+  content:""!important;position:absolute!important;z-index:0!important;display:block!important;
+  left:-310px!important;top:35px!important;width:92px!important;height:8px!important;
+  pointer-events:none!important;opacity:1!important;border-radius:50%!important;
+  background:
+   radial-gradient(ellipse at 92% 35%,#fff 0 1.7px,transparent 2.8px),
+   radial-gradient(ellipse at 68% 70%,rgba(235,249,255,.98) 0 1.5px,transparent 2.8px),
+   radial-gradient(ellipse at 42% 40%,rgba(255,255,255,.88) 0 1.2px,transparent 2.5px),
+   linear-gradient(90deg,transparent 0%,rgba(224,245,255,.12) 12%,rgba(236,249,255,.72) 65%,#fff 100%)!important;
+  filter:blur(.65px) drop-shadow(0 0 3px rgba(220,245,255,.95))!important;
+  animation:kcSantaWakeMovesWithSleigh 9s linear infinite!important;
+}
+.kc-header > .kc-santa-logo-run .kc-sleigh-art{position:absolute!important;z-index:1!important;}
+@keyframes kcSantaWakeMovesWithSleigh{
+  0%{transform:translateX(0);opacity:0}
+  4%{opacity:1}
+  94%{opacity:.9}
+  100%{transform:translateX(calc(100vw + 250px));opacity:0}
+}
+@media(max-width:600px){.kc-header > .kc-santa-logo-run::after{top:35px!important;height:8px!important;width:86px!important}}
+@media(prefers-reduced-motion:reduce){.kc-header > .kc-santa-logo-run::after{animation:none!important;display:none!important}}
+</style>
