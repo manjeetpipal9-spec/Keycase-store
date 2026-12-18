@@ -1806,7 +1806,12 @@ a.banner-cta,
 
 
 <style id="kc-santa-fixed-viewport-visibility">
-/* Keep Santa visible across the full header instead of clipping the animation to the logo width. */
+/* Robust viewport overlay: avoid transformed ancestors trapping fixed-position Santa. */
+.kc-header-main,.kc-header-main .logo{
+  transform:none!important;
+  perspective:none!important;
+  filter:none!important;
+}
 .kc-header-main .logo{
   position:relative!important;
   z-index:41!important;
@@ -1814,36 +1819,34 @@ a.banner-cta,
 }
 .kc-header-main .kc-santa-logo-run{
   position:fixed!important;
-  left:0!important;
-  top:0!important;
+  inset:0 auto auto 0!important;
   width:100vw!important;
-  height:44px!important;
+  height:46px!important;
   display:block!important;
   overflow:hidden!important;
   visibility:visible!important;
   opacity:1!important;
-  z-index:99999!important;
+  z-index:2147483000!important;
   pointer-events:none!important;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))!important;
 }
 .kc-header-main .kc-santa-logo-run .kc-sleigh-art{
   position:absolute!important;
   display:block!important;
   visibility:visible!important;
   opacity:1!important;
-  top:0!important;
+  top:1px!important;
   left:-220px!important;
   width:210px!important;
   height:42px!important;
   overflow:visible!important;
-  animation:kcSantaAcrossFullHeader 10s linear infinite!important;
+  animation:kcSantaAcrossFullHeader 7s linear infinite!important;
 }
 @keyframes kcSantaAcrossFullHeader{
   from{left:-220px}
   to{left:100vw}
 }
 @media(max-width:600px){
-  .kc-header-main .kc-santa-logo-run{height:40px!important}
+  .kc-header-main .kc-santa-logo-run{height:44px!important}
   .kc-header-main .kc-santa-logo-run .kc-sleigh-art{width:190px!important;height:38px!important}
   @keyframes kcSantaAcrossFullHeader{
     from{left:-200px}
@@ -1851,7 +1854,11 @@ a.banner-cta,
   }
 }
 @media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run,
   .kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
     animation:none!important;
     left:0!important;
   }
@@ -1864,7 +1871,7 @@ a.banner-cta,
 .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail{
   transform-box:view-box;
   transform-origin:150px 30px;
-  animation:kcSantaSnowSwirl .72s ease-in-out infinite alternate;
+  animation:kcSantaSnowSwirl .48s ease-in-out infinite alternate;
 }
 .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle{
   animation:kcSantaSnowSparkle .9s ease-in-out infinite alternate;
