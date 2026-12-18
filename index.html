@@ -1710,6 +1710,13 @@ a.banner-cta,
 <button id="kcOrderNow" class="kc-order-now hidden" type="button" aria-label="Order now and open your cart"><span>ORDER NOW</span><small id="kcOrderNowCount">0 ITEMS</small></button>
 <section id="cartPanel" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:20;overflow:auto;padding:18px">
 <div><div class="cart-head"><h2>Your Cart & Checkout</h2><div class="cart-actions"><button id="cartClear" type="button" class="cart-clear">REMOVE ALL</button><button id="cartClose" type="button" class="cart-close">CLOSE ✕</button></div></div><div class="cart-body">
+<div id="freeTemperedGiftBox" class="kc-free-tempered-gift" hidden>
+ <div class="kc-free-tempered-title">🎁 Choose Your FREE Tempered Glass</div>
+ <p class="kc-free-tempered-sub">Select one complimentary tempered glass with your order.</p>
+ <div id="freeTemperedGiftOptions" class="kc-free-tempered-options"></div>
+ <input type="hidden" id="freeTemperedChoice" value="">
+</div>
+
 <div id="cartItems"></div><div id="cartTotal" style="font-weight:800;font-size:18px;margin:14px 0"></div>
 <form id="checkoutForm">
 <label style="display:block;margin:10px 0 5px">Full Name *</label><input id="checkoutName" required style="width:100%;padding:11px;border:1px solid #ddd">
@@ -1718,12 +1725,6 @@ a.banner-cta,
 <label style="display:block;margin:10px 0 5px">Full Delivery Address *</label><textarea id="checkoutAddress" required rows="3" style="width:100%;padding:11px;border:1px solid #ddd"></textarea>
 <label style="display:block;margin:10px 0 5px">PIN Code *</label><input id="checkoutPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Enter 6-digit PIN Code" style="width:100%;padding:11px;border:1px solid #ddd">
 
-<div id="freeTemperedGiftBox" class="kc-free-tempered-gift" hidden>
- <div class="kc-free-tempered-title">🎁 Choose Your FREE Tempered Glass</div>
- <p class="kc-free-tempered-sub">Select one complimentary tempered glass with your order.</p>
- <div id="freeTemperedGiftOptions" class="kc-free-tempered-options"></div>
- <input type="hidden" id="freeTemperedChoice" value="">
-</div>
 
 <div id="checkoutMessage" class="notice hidden"></div><div class="cart-pay-wrap"><button id="checkoutPay" type="submit" class="add" style="margin-top:12px">CONTINUE TO SECURE PAYMENT</button><p style="font-size:12px;color:#777">Final prices and stock are checked securely before payment.</p></div>
 </form></div></div></section>
