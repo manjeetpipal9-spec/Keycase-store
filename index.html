@@ -1264,7 +1264,7 @@ body.kc-crystal399-page #crystal399Find::before{
 </style>
 
 <style id="kc-subtle-christmas-snow">
-/* Gentle snowfall on the black top header. */
+/* Recognizable six-armed snowflake shapes drifting over the black top header. */
 .kc-header-main{
   position:relative!important;
   overflow:hidden!important;
@@ -1272,19 +1272,18 @@ body.kc-crystal399-page #crystal399Find::before{
 .kc-header-main::before{
   content:"";
   position:absolute;
-  inset:-34px 0 0;
+  inset:-38px 0 0;
   z-index:0;
   pointer-events:none;
-  opacity:.52;
+  opacity:.78;
   background-image:
-    radial-gradient(circle,rgba(255,255,255,.98) 0 2.6px,transparent 3.5px),
-    radial-gradient(circle,rgba(255,255,255,.9) 0 1.8px,transparent 2.7px),
-    radial-gradient(circle,rgba(255,255,255,.86) 0 1px,transparent 1.8px),
-    radial-gradient(circle,rgba(255,255,255,.78) 0 .55px,transparent 1.2px),
-    radial-gradient(circle,rgba(255,255,255,.92) 0 3.2px,transparent 4.2px);
-  background-size:83px 91px,57px 64px,39px 47px,29px 35px,137px 119px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:42px 42px,27px 27px,62px 62px;
   background-position:8px -10px,31px -38px,62px -20px;
-  animation:kcHeaderSnowFall 7s linear infinite;
+  animation:kcHeaderSnowFall 8s linear infinite;
 }
 .kc-header-main>*{
   position:relative;
@@ -1294,7 +1293,7 @@ body.kc-crystal399-page #crystal399Find::before{
   from{background-position:8px -54px,31px -82px,62px -69px}
   to{background-position:26px 54px,12px 82px,78px 69px}
 }
-/* Tiny moving snow over the Christmas ribbon and the main ₹399 cart button. */
+/* Snowflake-shaped flakes, in mixed sizes, drifting over the main ₹399 cart button. */
 body.kc-crystal399-page #crystal399Find{
   isolation:isolate!important;
 }
@@ -1305,19 +1304,19 @@ body.kc-crystal399-page #crystal399Find::after{
   z-index:0;
   border-radius:inherit;
   pointer-events:none;
-  opacity:.68;
+  opacity:.82;
   background-image:
-    radial-gradient(circle,rgba(255,255,255,.98) 0 2.2px,transparent 3px),
-    radial-gradient(circle,rgba(255,255,255,.9) 0 1.5px,transparent 2.3px),
-    radial-gradient(circle,rgba(255,255,255,.82) 0 .7px,transparent 1.4px),
-    radial-gradient(circle,rgba(255,255,255,.9) 0 2.8px,transparent 3.8px);
-  background-size:31px 35px,23px 28px,17px 21px,59px 53px;
-  background-position:4px -8px,18px -19px;
-  animation:kcCartSnowFall 4.5s linear infinite;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:30px 30px,19px 19px,43px 43px;
+  background-position:4px -8px,18px -19px,27px -31px;
+  animation:kcCartSnowFall 5s linear infinite;
 }
 @keyframes kcCartSnowFall{
-  from{background-position:4px -27px,18px -34px}
-  to{background-position:13px 27px,8px 34px}
+  from{background-position:4px -30px,18px -19px,27px -43px}
+  to{background-position:13px 30px,8px 19px,39px 43px}
 }
 @media(prefers-reduced-motion:reduce){
   .kc-header-main::before,
