@@ -1497,9 +1497,9 @@ a.banner-cta,
  </div>
  <span class="kc-santa-logo-run" aria-hidden="true"><svg class="kc-sleigh-art" viewBox="0 0 300 80" width="220" height="59" xmlns="http://www.w3.org/2000/svg"><g stroke-linecap="round" stroke-linejoin="round">
 <g class="kc-santa-snow-trail" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M76 57h48" stroke="#eaf8ff" stroke-width=".65" opacity=".8"/>
-  <path d="M83 60h67" stroke="#fff" stroke-width=".55" opacity=".62"/>
-  <path d="M91 63h42" stroke="#dff5ff" stroke-width=".45" opacity=".48"/>
+  <path d="M76 40h48" stroke="#eaf8ff" stroke-width="1.35" opacity=".95"/>
+  <path d="M83 44h67" stroke="#fff" stroke-width="1.15" opacity=".82"/>
+  <path d="M91 48h42" stroke="#dff5ff" stroke-width=".95" opacity=".72"/>
 </g>
 
 <g class="kc-deer-one" transform="translate(204 22) scale(.72)"><g class="kc-deer" fill="#9a5b2b" stroke="#f4d8a0" stroke-width="1.2">
@@ -2541,4 +2541,14 @@ button[data-crystal-add],
 @media(prefers-reduced-motion:reduce){
   .kc-header-main .kc-santa-logo-run::before{animation:none!important;display:none!important}
 }
+</style>
+
+<style id="kc-santa-visible-under-sleigh-snow-speed">
+/* Make the speed snow visible inside the clipped logo lane, directly below the sleigh. */
+.kc-header .kc-santa-logo-run .kc-santa-snow-trail{display:block!important;opacity:1!important;filter:drop-shadow(0 0 2px rgba(220,245,255,.9))!important;}
+.kc-header .kc-santa-logo-run .kc-santa-snow-trail path{stroke-dasharray:7 5!important;stroke-width:1.35!important;animation:kcSantaUnderSleighSnowRush .48s linear infinite!important;}
+.kc-header .kc-santa-logo-run .kc-santa-snow-trail path:nth-child(2){animation-duration:.38s!important;}
+.kc-header .kc-santa-logo-run .kc-santa-snow-trail path:nth-child(3){animation-duration:.58s!important;}
+@keyframes kcSantaUnderSleighSnowRush{from{stroke-dashoffset:0;opacity:.45}to{stroke-dashoffset:-24;opacity:1}}
+@media(prefers-reduced-motion:reduce){.kc-header .kc-santa-logo-run .kc-santa-snow-trail path{animation:none!important}}
 </style>
