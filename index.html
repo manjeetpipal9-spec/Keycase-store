@@ -415,6 +415,33 @@ body.kc-crystal399-page #crystal399Find{width:auto!important;height:auto!importa
 .kc-variant-tabs .kc-variant-tab:not(.has-mag-image) svg{display:block}
 @media(max-width:420px){.kc-variant-tabs{gap:18px}.kc-variant-tabs .kc-variant-tab{width:50px;height:50px;min-width:50px;min-height:50px;flex-basis:50px;padding:0}.kc-variant-tabs .kc-variant-tab .kc-variant-image{width:50px;height:50px;flex-basis:50px}.kc-variant-tabs .kc-variant-tab svg{width:32px;height:32px;flex-basis:32px}}.kc-variant-tabs .kc-variant-tab{width:82px;height:82px;min-width:82px;min-height:82px;flex-basis:82px;padding:6px}.kc-variant-tabs .kc-variant-tab .kc-variant-image{width:48px;height:48px;flex-basis:48px}.kc-variant-tabs .kc-variant-tab svg{width:42px;height:42px;flex-basis:42px}}
 </style>
+
+<style id="kc-remove-blue-magsafe-lines">
+/* Remove blue borders and strokes from every MagSafe option button. */
+.kc-variant-tabs .kc-variant-tab,
+.kc-variant-tabs .kc-variant-tab.active {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.kc-variant-tabs .kc-variant-tab .kc-variant-image {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.kc-variant-tabs .kc-variant-tab .kc-mag-case,
+.kc-variant-tabs .kc-variant-tab .kc-mag-ring,
+.kc-variant-tabs .kc-variant-tab .kc-mag-detail,
+.kc-variant-tabs .kc-variant-tab svg * {
+  stroke: #222 !important;
+}
+.kc-variant-tabs .kc-variant-tab:focus-visible {
+  outline: 2px solid #777 !important;
+  outline-offset: 2px;
+}
+</style>
+
 </head>
 <body>
 <header class="kc-header">
