@@ -2452,3 +2452,16 @@ button[data-crystal-add],
 }
 .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-santa-sleigh-run{display:none!important}
 </style>
+
+
+<style id="kc-remove-static-header-snow">
+/* Keep the animated falling flakes, but remove the snow that appears frozen behind them. */
+.kc-header-main::before,
+.kc-header-main .logo::before,
+.kc-header-main .logo::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  filter:none!important;
+}
+</style>
