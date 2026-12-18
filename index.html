@@ -1568,15 +1568,7 @@ a.banner-cta,
   <g><ellipse cx="118" cy="42" rx="2.1" ry=".9"/><ellipse cx="126" cy="42" rx="2" ry=".8"/></g>
   <g><ellipse cx="118" cy="62" rx="2.1" ry=".9"/><ellipse cx="126" cy="62" rx="2" ry=".8"/></g>
  </g>
- <g class="kc-under-sleigh-snow-puffs" fill="#f4fbff" stroke="#d8efff" stroke-width=".65" opacity=".95" aria-hidden="true">
-  <ellipse cx="78" cy="55" rx="5.5" ry="1.7"/>
-  <ellipse cx="91" cy="59" rx="7" ry="2"/>
-  <ellipse cx="105" cy="56" rx="5" ry="1.6"/>
-  <ellipse cx="116" cy="62" rx="6.5" ry="1.8"/>
-  <circle cx="84" cy="52" r="1.5"/><circle cx="99" cy="64" r="1.3"/>
-  <circle cx="110" cy="53" r="1.2"/><circle cx="126" cy="59" r="1.4"/>
-</g>
-<path d="M83 40q18-3 39 0l-7 11H91q-11-2-8-11Z" fill="#d52b35" stroke="#f8d889" stroke-width="2"/><path d="M81 51q20 7 44 0" fill="none" stroke="#f8d889" stroke-width="3"/><path d="M84 41 77 54m47-13 8 12" fill="none" stroke="#f8d889" stroke-width="2.2"/>
+ <path d="M83 40q18-3 39 0l-7 11H91q-11-2-8-11Z" fill="#d52b35" stroke="#f8d889" stroke-width="2"/><path d="M81 51q20 7 44 0" fill="none" stroke="#f8d889" stroke-width="3"/><path d="M84 41 77 54m47-13 8 12" fill="none" stroke="#f8d889" stroke-width="2.2"/>
 <g class="kc-santa-character-smaller" transform="translate(18 4) scale(.75) translate(-18 -4)">
 <!-- Gift sack carried behind Santa's back, with wrapped presents peeking out. -->
 <g stroke-linecap="round" stroke-linejoin="round">
@@ -2588,28 +2580,10 @@ button[data-crystal-add],
 </style>
 
 <style id="kc-santa-trail-directly-under-sleigh-alignment">
-/* Reuse the moving powder-puff look beneath the sleigh; no long speed streaks. */
-.kc-header .kc-santa-logo-run .kc-santa-snow-trail{display:none!important;opacity:0!important;}
+/* Remove the added speed snow design beneath Santa's sleigh. */
+.kc-header .kc-santa-logo-run .kc-santa-snow-trail,
 .kc-header .kc-santa-logo-run .kc-under-sleigh-snow-puffs{
-  display:block!important;opacity:1!important;
-  transform-box:view-box!important;transform-origin:100px 58px!important;
-  animation:kcUnderSleighPowderRush .22s linear infinite!important;
-  filter:drop-shadow(0 0 2px rgba(225,246,255,.9))!important;
+  display:none!important;opacity:0!important;animation:none!important;
 }
-.kc-header .kc-santa-logo-run .kc-under-sleigh-snow-puffs ellipse:nth-child(even),
-.kc-header .kc-santa-logo-run .kc-under-sleigh-snow-puffs circle:nth-of-type(odd){
-  animation:kcUnderSleighPowderFlick .28s ease-in-out infinite alternate!important;
-}
-@keyframes kcUnderSleighPowderRush{
-  from{transform:translateX(5px) scaleX(.9);opacity:.58}
-  to{transform:translateX(-8px) scaleX(1.12);opacity:1}
-}
-@keyframes kcUnderSleighPowderFlick{
-  from{opacity:.3;transform:translateY(1px) scale(.72)}
-  to{opacity:1;transform:translateY(-2px) scale(1.12)}
-}
-@media(prefers-reduced-motion:reduce){
-  .kc-header .kc-santa-logo-run .kc-under-sleigh-snow-puffs,
-  .kc-header .kc-santa-logo-run .kc-under-sleigh-snow-puffs *{animation:none!important}
-}
+.kc-header .kc-santa-logo-run::after{content:none!important;display:none!important;}
 </style>
