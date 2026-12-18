@@ -755,7 +755,7 @@ function renderCrystalClear(price,mode){
  const brand=$('crystal'+price+'Brand'),model=$('crystal'+price+'Model'),result=$('crystal'+price+'Products');
  if(!brand||!model||!result)return;
  const selectedBrand=brand.value||'',selectedModel=model.value||'';
- if(!selectedBrand||!selectedModel){result.innerHTML='<small>First choose your phone brand and exact model.</small>';return}
+ if(!selectedBrand||!selectedModel){result.innerHTML='';return}
  const list=crystalProducts().filter(p=>{
   if(Number(p.price)!==Number(price))return false;
   const models=[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||''].map(x=>String(x).trim().toLowerCase());
