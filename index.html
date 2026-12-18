@@ -707,19 +707,17 @@ function setupCrystalPickers(){
   find.onclick=()=>{
    if(!brand.value){brand.focus();return}
    if(!model.value){model.focus();return}
+   /* Default to Without MagSafe if the shopper has not chosen a variant. */
    const selected=variantButtons.find(button=>button.classList.contains('active'));
-   if(!selected){
-    result.innerHTML='<small>Please choose With MagSafe or Without MagSafe first.</small>';
-    variantButtons[0]?.focus();
-    return;
-   }
-   const mode=selected.dataset.crystalFilter;
+   const mode=selected?.dataset.crystalFilter||'without';
    renderCrystalClear(price,mode);
    const matches=result.querySelectorAll('[data-crystal-add]');
    if(matches.length===1){
+    /* A single matching design is added directly. */
     matches[0].click();
    }else if(matches.length>1){
-    result.insertAdjacentHTML('afterbegin','<small>Select the correct cover below to add it to your cart.</small>');
+    /* Keep every design separately selectable; each design has its own Add to Cart action. */
+    result.insertAdjacentHTML('afterbegin','<small>Choose a design below. Each design can be added separately to your cart.</small>');
    }
    result.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
