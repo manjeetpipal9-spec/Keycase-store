@@ -1497,6 +1497,31 @@ a.banner-cta,
   .kc-header > .kc-santa-logo-run .kc-sleigh-art{left:0!important}
 }
 </style>
+
+<style id="kc-reindeer-hoof-snow-impact">
+/* Small snow bursts appear rhythmically beneath each hoof as the reindeer gallop. */
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step{
+  transform-box:fill-box;transform-origin:center;
+  animation:kcHoofSnowImpact .68s ease-out infinite;
+}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-1{animation-delay:0s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-2{animation-delay:-.11s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-3{animation-delay:-.22s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-4{animation-delay:-.33s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-5{animation-delay:-.44s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-6{animation-delay:-.55s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-7{animation-delay:-.17s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-8{animation-delay:-.39s}
+.kc-sleigh-art .kc-hoof-puffs .kc-hoof-step-9{animation-delay:-.61s}
+@keyframes kcHoofSnowImpact{
+  0%,48%,100%{opacity:.12;transform:scale(.35)}
+  58%{opacity:1;transform:scale(1.25)}
+  76%{opacity:.65;transform:scale(.9)}
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-sleigh-art .kc-hoof-puffs .kc-hoof-step{animation:none!important;opacity:.65}
+}
+</style>
 </head>
 <body>
 <header class="kc-header">
@@ -1583,15 +1608,15 @@ a.banner-cta,
 <path d="m43 23 4 1-3 3-4-1z" fill="#f4d8a0"/>
 </g></g>
  <g class="kc-hoof-puffs" fill="#f4fbff" stroke="#d8efff" stroke-width=".45" opacity=".85">
-  <g><ellipse cx="210" cy="52" rx="2.5" ry="1.1"/><ellipse cx="218" cy="52" rx="2" ry=".9"/></g>
-  <g><ellipse cx="187" cy="42" rx="2.1" ry=".9"/><ellipse cx="195" cy="42" rx="2" ry=".8"/></g>
-  <g><ellipse cx="187" cy="62" rx="2.1" ry=".9"/><ellipse cx="195" cy="62" rx="2" ry=".8"/></g>
-  <g><ellipse cx="164" cy="42" rx="2.1" ry=".9"/><ellipse cx="172" cy="42" rx="2" ry=".8"/></g>
-  <g><ellipse cx="164" cy="62" rx="2.1" ry=".9"/><ellipse cx="172" cy="62" rx="2" ry=".8"/></g>
-  <g><ellipse cx="141" cy="42" rx="2.1" ry=".9"/><ellipse cx="149" cy="42" rx="2" ry=".8"/></g>
-  <g><ellipse cx="141" cy="62" rx="2.1" ry=".9"/><ellipse cx="149" cy="62" rx="2" ry=".8"/></g>
-  <g><ellipse cx="118" cy="42" rx="2.1" ry=".9"/><ellipse cx="126" cy="42" rx="2" ry=".8"/></g>
-  <g><ellipse cx="118" cy="62" rx="2.1" ry=".9"/><ellipse cx="126" cy="62" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-1"><ellipse cx="210" cy="52" rx="2.5" ry="1.1"/><ellipse cx="218" cy="52" rx="2" ry=".9"/></g>
+  <g class="kc-hoof-step kc-hoof-step-2"><ellipse cx="187" cy="42" rx="2.1" ry=".9"/><ellipse cx="195" cy="42" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-3"><ellipse cx="187" cy="62" rx="2.1" ry=".9"/><ellipse cx="195" cy="62" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-4"><ellipse cx="164" cy="42" rx="2.1" ry=".9"/><ellipse cx="172" cy="42" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-5"><ellipse cx="164" cy="62" rx="2.1" ry=".9"/><ellipse cx="172" cy="62" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-6"><ellipse cx="141" cy="42" rx="2.1" ry=".9"/><ellipse cx="149" cy="42" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-7"><ellipse cx="141" cy="62" rx="2.1" ry=".9"/><ellipse cx="149" cy="62" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-8"><ellipse cx="118" cy="42" rx="2.1" ry=".9"/><ellipse cx="126" cy="42" rx="2" ry=".8"/></g>
+  <g class="kc-hoof-step kc-hoof-step-9"><ellipse cx="118" cy="62" rx="2.1" ry=".9"/><ellipse cx="126" cy="62" rx="2" ry=".8"/></g>
  </g>
  <path d="M83 40q18-3 39 0l-7 11H91q-11-2-8-11Z" fill="#d52b35" stroke="#f8d889" stroke-width="2"/><path d="M81 51q20 7 44 0" fill="none" stroke="#f8d889" stroke-width="3"/><path d="M84 41 77 54m47-13 8 12" fill="none" stroke="#f8d889" stroke-width="2.2"/>
 <g class="kc-santa-character-smaller" transform="translate(18 4) scale(.75) translate(-18 -4)">
