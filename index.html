@@ -1831,15 +1831,24 @@ function setupCrystalPickers(){
   const brand=$('crystal'+price+'Brand'),model=$('crystal'+price+'Model'),result=$('crystal'+price+'Products'),find=$('crystal'+price+'Find');
   if(!brand||!model||!result||!find)return;
   brand.innerHTML='<option value="">Brand</option>'+brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
-  brand.disabled=false;
   const variantButtons=[...document.querySelectorAll('button[data-crystal-filter][data-price="'+price+'"]')];
   variantButtons.forEach(button=>{
    button.classList.remove('active');
    button.setAttribute('aria-pressed','false');
   });
+  brand.value='';
+  brand.disabled=true;
   model.innerHTML='<option value="">Model</option>';
+  model.value='';
   model.disabled=true;
+  result.innerHTML='<small>First choose With MagSafe or Without MagSafe.</small>';
   brand.onchange=()=>{
+   if(!variantButtons.some(button=>button.classList.contains('active'))){
+    brand.value='';
+    brand.disabled=true;
+    result.innerHTML='<small>First choose With MagSafe or Without MagSafe.</small>';
+    return;
+   }
    const chosen=brand.value,known=CRYSTAL_PHONE_MODELS[chosen]||[];
    const extra=crystalProducts().filter(p=>String(p.brand||'').trim().toLowerCase()===chosen.toLowerCase()).flatMap(p=>[...(Array.isArray(p.compatible_models)?p.compatible_models:[]),...(Array.isArray(p.mobile_models)?p.mobile_models:[]),p.model||'']).map(x=>String(x).trim()).filter(Boolean);
    const all=[...new Set([...known,...extra])].sort((a,b)=>a.localeCompare(b));
@@ -1849,11 +1858,15 @@ function setupCrystalPickers(){
   };
   model.onchange=()=>{result.innerHTML='<small>Phone model selected. Tap ADD TO CART to continue.</small>'};
   find.onclick=()=>{
+   const selected=variantButtons.find(button=>button.classList.contains('active'));
+   if(!selected){
+    result.innerHTML='<small>Please choose With MagSafe or Without MagSafe first.</small>';
+    variantButtons[0]?.focus();
+    return;
+   }
    if(!brand.value){brand.focus();return}
    if(!model.value){model.focus();return}
-   /* Default to Without MagSafe if the shopper has not chosen a variant. */
-   const selected=variantButtons.find(button=>button.classList.contains('active'));
-   const mode=selected?.dataset.crystalFilter||'without';
+   const mode=selected.dataset.crystalFilter;
    renderCrystalClear(price,mode);
    const matches=result.querySelectorAll('[data-crystal-add]');
    if(matches.length===1){
@@ -1951,7 +1964,7 @@ function renderDeviceFinder(){
  model.onchange=()=>{if(model.value){$('search').value=model.value;activeSectionFilter='';activeCategoryFilter=category.value;renderProducts();}};
 }
 $('search').addEventListener('input',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.querySelectorAll('[data-collection-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.collectionNav;if(k==='crystal'){openCollectionTarget('#crystal-case');return}activeSectionFilter=k;activeCategoryFilter='';$('search').value='';$('brand').value='';$('catalogueToolbar').classList.remove('hidden');$('catalogueHeading').classList.remove('hidden');$('products').classList.remove('hidden');renderProducts();$('catalogueHeading').scrollIntoView({behavior:'smooth',block:'start'})}));
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-crystal-filter][data-price]');if(!b)return;e.preventDefault();const price=Number(b.dataset.price),section=b.closest('.kc-variant-section');if(!section)return;section.querySelectorAll('button[data-crystal-filter]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false')});const result=$('crystal'+price+'Products');if(result){result.innerHTML='<small>'+(b.dataset.crystalFilter==='with'?'With MagSafe':'Without MagSafe')+' selected</small>';if(price===399){const tabs=section.querySelector('.kc-variant-tabs');if(tabs)tabs.insertAdjacentElement('afterend',result);}}});$('brand').addEventListener('change',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.addEventListener('click',e=>{const shop=e.target.closest('[data-shop-section],[data-shop-category]');if(!shop)return;if(String(shop.dataset.shopCategory||shop.textContent||'').toLowerCase().includes('crystal clear')){$('crystalClearSection').scrollIntoView({behavior:'smooth',block:'start'});return}activeSectionFilter=shop.dataset.shopSection||'';activeCategoryFilter=shop.dataset.shopCategory||'';$('brand').value='';$('search').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth',block:'start'});});$('clearProductFilter').onclick=()=>{activeSectionFilter='';activeCategoryFilter='';$('brand').value='';$('search').value='';renderProducts()};$('year').textContent=new Date().getFullYear();let cart=[];try{const savedCart=localStorage.getItem('keycase_cart')||sessionStorage.getItem('keycase_cart')||'[]';const parsedCart=JSON.parse(savedCart);cart=Array.isArray(parsedCart)?parsedCart:[]}catch(error){cart=[]}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-crystal-filter][data-price]');if(!b)return;e.preventDefault();const price=Number(b.dataset.price),section=b.closest('.kc-variant-section');if(!section)return;section.querySelectorAll('button[data-crystal-filter]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false')});const brand=$('crystal'+price+'Brand'),model=$('crystal'+price+'Model'),result=$('crystal'+price+'Products');if(brand&&model){brand.value='';brand.disabled=false;model.innerHTML='<option value="">Model</option>';model.value='';model.disabled=true;}if(result){result.innerHTML='<small>'+(b.dataset.crystalFilter==='with'?'With MagSafe':'Without MagSafe')+' selected. Now choose your phone brand and model.</small>';if(price===399){const tabs=section.querySelector('.kc-variant-tabs');if(tabs)tabs.insertAdjacentElement('afterend',result);}}});$('brand').addEventListener('change',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.addEventListener('click',e=>{const shop=e.target.closest('[data-shop-section],[data-shop-category]');if(!shop)return;if(String(shop.dataset.shopCategory||shop.textContent||'').toLowerCase().includes('crystal clear')){$('crystalClearSection').scrollIntoView({behavior:'smooth',block:'start'});return}activeSectionFilter=shop.dataset.shopSection||'';activeCategoryFilter=shop.dataset.shopCategory||'';$('brand').value='';$('search').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth',block:'start'});});$('clearProductFilter').onclick=()=>{activeSectionFilter='';activeCategoryFilter='';$('brand').value='';$('search').value='';renderProducts()};$('year').textContent=new Date().getFullYear();let cart=[];try{const savedCart=localStorage.getItem('keycase_cart')||sessionStorage.getItem('keycase_cart')||'[]';const parsedCart=JSON.parse(savedCart);cart=Array.isArray(parsedCart)?parsedCart:[]}catch(error){cart=[]}
 function updateOrderNow(){const button=$('kcOrderNow');if(!button)return;const count=cart.reduce((n,x)=>n+Number(x.quantity||0),0);$('kcOrderNowCount').textContent=count+' '+(count===1?'ITEM':'ITEMS');button.classList.toggle('hidden',!count||!$('cartPanel').classList.contains('hidden'));}
 function saveCart(){const saved=JSON.stringify(cart);try{localStorage.setItem('keycase_cart',saved)}catch(error){}sessionStorage.setItem('keycase_cart',saved);$('cartCount').textContent=cart.reduce((n,x)=>n+x.quantity,0);renderCart();updateOrderNow()}
 let cartToastTimer;function showCartAdded(){const toast=$('cartAddedToast');if(!toast)return;toast.classList.add('show');clearTimeout(cartToastTimer);cartToastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
