@@ -1313,7 +1313,7 @@ a.banner-cta,
 </style>
 
 <style id="kc-santa-and-header-snow-final-fix">
-/* Restore visible snowfall across the black header and place Santa on a top-level overlay. */
+/* Keep snowfall on the header; pin Santa visibly over the centered KEYCASE.STORE logo. */
 .kc-header{
   position:sticky!important;
   top:0!important;
@@ -1342,19 +1342,19 @@ a.banner-cta,
   animation:kcRoundSnowFall 7s linear infinite!important;
 }
 .kc-header > .kc-santa-logo-run{
-  position:absolute!important;
+  position:fixed!important;
   display:block!important;
   visibility:visible!important;
   opacity:1!important;
   left:50%!important;
-  top:-14px!important;
+  top:2px!important;
   transform:translateX(-50%)!important;
   width:min(250px,68vw)!important;
-  height:42px!important;
+  height:48px!important;
   overflow:hidden!important;
-  z-index:60!important;
+  z-index:2147483000!important;
   pointer-events:none!important;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))!important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))!important;
 }
 .kc-header > .kc-santa-logo-run .kc-sleigh-art{
   position:absolute!important;
@@ -1362,15 +1362,15 @@ a.banner-cta,
   visibility:visible!important;
   opacity:1!important;
   top:0!important;
-  left:-195px!important;
+  left:0!important;
   width:185px!important;
-  height:40px!important;
+  height:44px!important;
   overflow:visible!important;
-  animation:kcSantaLogoCross 5.8s linear infinite!important;
+  animation:kcSantaLogoCross 5s linear infinite!important;
 }
 @keyframes kcSantaLogoCross{
-  from{left:-195px}
-  to{left:100%}
+  from{transform:translateX(-100%)}
+  to{transform:translateX(145%)}
 }
 .kc-header > .kc-santa-logo-run .kc-deer-leg{
   transform-box:fill-box!important;
@@ -1386,9 +1386,9 @@ a.banner-cta,
 }
 @media(max-width:600px){
   .kc-header > .kc-santa-logo-run{
-    top:-12px!important;
+    top:2px!important;
     width:min(230px,72vw)!important;
-    height:40px!important;
+    height:48px!important;
   }
   .kc-header > .kc-santa-logo-run .kc-sleigh-art{
     width:175px!important;
