@@ -2585,5 +2585,25 @@ button[data-crystal-add],
 .kc-header .kc-santa-logo-run .kc-under-sleigh-snow-puffs{
   display:none!important;opacity:0!important;animation:none!important;
 }
-.kc-header .kc-santa-logo-run::after{content:none!important;display:none!important;}
+.kc-header > .kc-santa-logo-run::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:-310px!important;
+  top:61px!important;
+  width:92px!important;
+  height:8px!important;
+  opacity:1!important;
+  pointer-events:none!important;
+  border-radius:50%!important;
+  background:
+   radial-gradient(ellipse at 92% 35%,#fff 0 1.7px,transparent 2.8px),
+   radial-gradient(ellipse at 68% 70%,rgba(235,249,255,.98) 0 1.5px,transparent 2.8px),
+   radial-gradient(ellipse at 42% 40%,rgba(255,255,255,.88) 0 1.2px,transparent 2.5px),
+   linear-gradient(90deg,transparent 0%,rgba(224,245,255,.12) 12%,rgba(236,249,255,.72) 65%,#fff 100%)!important;
+  filter:blur(.65px) drop-shadow(0 0 3px rgba(220,245,255,.95))!important;
+  animation:kcSantaWakeMovesWithSleigh 9s linear infinite!important;
+}
+@media(max-width:600px){.kc-header > .kc-santa-logo-run::after{top:61px!important;height:8px!important;width:86px!important}}
 </style>
