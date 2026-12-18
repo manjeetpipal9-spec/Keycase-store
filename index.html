@@ -1342,35 +1342,36 @@ body.kc-crystal399-page #crystal399Find::before{
 </style>
 
 <style id="kc-subtle-christmas-snow">
-/* Small, delicate snowflakes with plenty of space between them. */
-.kc-header-main{
-  position:relative!important;
-  overflow:hidden!important;
+/* Soft round snowfall: mixed tiny and larger flakes across the logo bar and offer ribbon. */
+.kc-header{
+  position:sticky!important;
+  isolation:isolate!important;
 }
-.kc-header-main::before{
+.kc-header::before{
   content:"";
   position:absolute;
-  inset:-24px 0 0;
-  z-index:0;
+  top:0;
+  left:0;
+  right:0;
+  height:112px;
+  z-index:40;
   pointer-events:none;
-  opacity:.68;
+  opacity:.72;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E%3Cpath d='M27 21v12m-5-9 10 6m-10 0 10-6m-5-3-1.7 2m1.7-2 1.7 2m-1.7 10-1.7-2m1.7 2 1.7-2m-5-7 2.4.2m-2.4-.2.8 2.2m9.2 5.6-2.4-.2m2.4.2-.8-2.2m-12.4 0 .8-2.2m-.8 2.2 2.4-.2m12.4-5.6-.8 2.2m.8-2.2-2.4.2' fill='none' stroke='%23fff' stroke-width='1.05' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='73' height='73' viewBox='0 0 73 73'%3E%3Cpath d='M36.5 32v9m-4-7 8 5m-8 0 8-5m-4-2-1.3 1.5m1.3-1.5 1.3 1.5m-1.3 7-1.3-1.5m1.3 1.5 1.3-1.5' fill='none' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat:repeat;
-  background-size:54px 54px,73px 73px;
-  background-position:8px -10px,31px -38px;
-  animation:kcHeaderSnowFall 8s linear infinite;
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.88) 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
+    radial-gradient(circle,rgba(255,255,255,.92) 0 1.2px,transparent 2px),
+    radial-gradient(circle,rgba(255,255,255,.68) 0 3.1px,transparent 4px);
+  background-size:37px 43px,61px 57px,89px 83px,113px 71px,151px 127px;
+  background-position:3px -43px,21px -57px,47px -83px,76px -71px,108px -127px;
+  animation:kcRoundSnowFall 7s linear infinite;
 }
-.kc-header-main>*{
-  position:relative;
-  z-index:1;
+@keyframes kcRoundSnowFall{
+  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px,108px -127px}
+  to{background-position:19px 112px,4px 114px,72px 166px,51px 142px,139px 254px}
 }
-@keyframes kcHeaderSnowFall{
-  from{background-position:8px -54px,31px -73px}
-  to{background-position:25px 54px,12px 73px}
-}
-/* Tiny snowflakes, not large snow crystals, drifting over the main ₹399 cart button. */
+/* Preserve the existing tiny snowfall on the main ₹399 cart button. */
 body.kc-crystal399-page #crystal399Find{
   isolation:isolate!important;
 }
@@ -1395,7 +1396,7 @@ body.kc-crystal399-page #crystal399Find::after{
   to{background-position:15px 35px,8px 51px}
 }
 @media(prefers-reduced-motion:reduce){
-  .kc-header-main::before,
+  .kc-header::before,
   body.kc-crystal399-page #crystal399Find::after{
     animation:none!important;
   }
