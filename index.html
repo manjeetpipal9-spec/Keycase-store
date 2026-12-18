@@ -2465,3 +2465,41 @@ button[data-crystal-add],
   filter:none!important;
 }
 </style>
+
+
+<style id="kc-santa-soft-snow-air-trail">
+/* A tiny, airy snow wake follows behind the sleigh; no large flame-like graphic. */
+.kc-header-main .kc-santa-logo-run{
+  isolation:isolate!important;
+}
+.kc-header-main .kc-santa-logo-run::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:17px!important;
+  left:-215px!important;
+  width:66px!important;
+  height:7px!important;
+  pointer-events:none!important;
+  opacity:.62!important;
+  background:
+    radial-gradient(ellipse at 88% 50%,rgba(255,255,255,.9) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 63% 50%,rgba(235,248,255,.8) 0 1.3px,transparent 2.5px),
+    linear-gradient(90deg,transparent 0%,rgba(230,246,255,.08) 28%,rgba(255,255,255,.48) 78%,rgba(255,255,255,.8) 100%)!important;
+  filter:blur(1.1px)!important;
+  border-radius:50%!important;
+  animation:kcSantaSnowWake 7s linear infinite!important;
+}
+.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+  z-index:1!important;
+}
+@keyframes kcSantaSnowWake{
+  0%{left:-215px;opacity:0}
+  5%{opacity:.62}
+  95%{opacity:.48}
+  100%{left:calc(100% - 150px);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run::before{animation:none!important;display:none!important}
+}
+</style>
