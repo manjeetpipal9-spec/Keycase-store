@@ -742,6 +742,7 @@ function renderCrystalGallery(id,price){
  if(!items.length){box.hidden=true;box.innerHTML='';return}
  box.hidden=false;
  box.innerHTML='<div class="kc-photo-gallery-track">'+items.map((item,i)=>'<article class="kc-photo-gallery-card"><img src="'+esc(item.url)+'" alt="'+esc(item.name)+' product photo '+(i+1)+'" loading="'+(i===0?'eager':'lazy')+'"></article>').join('')+'</div>'+(price===399?'<div class="kc-photo-gallery-thumbnails" aria-label="Choose product photo">'+items.map((item,i)=>'<button type="button" class="kc-photo-gallery-thumb '+(i===0?'active':'')+'" data-gallery-thumb="'+i+'" aria-label="Show photo '+(i+1)+'"><img src="'+esc(item.url)+'" alt="" loading="lazy"></button>').join('')+'</div>':'<div class="kc-photo-gallery-controls">'+items.map((_,i)=>'<button type="button" aria-label="Show photo '+(i+1)+'" data-gallery-dot="'+i+'" class="'+(i===0?'active':'')+'"></button>').join('')+'</div>')+(price===399?'<div class="kc-photo-gallery-price"><div class="kc-photo-gallery-price-line"><strong>₹399</strong><span class="kc-photo-gallery-discount">60% OFF</span></div><span class="kc-photo-gallery-mrp">MRP ₹999</span><span class="kc-photo-gallery-free-delivery">✦ FREE DELIVERY ✦</span></div>':'');
+ if(price===399&&id==='crystal399GalleryTop'){const tabs=document.querySelector('#crystalPremiumSection .kc-variant-tabs[aria-label="₹399 Premium Crystal Clear Cover type"]');const delivery=box.querySelector('.kc-photo-gallery-free-delivery');if(tabs&&delivery){tabs.classList.add('kc-place-399-magsafe-under-delivery');delivery.insertAdjacentElement('afterend',tabs);}}
  const track=box.querySelector('.kc-photo-gallery-track'),dots=[...box.querySelectorAll('[data-gallery-dot]')],thumbs=[...box.querySelectorAll('[data-gallery-thumb]')],cards=[...track.querySelectorAll('.kc-photo-gallery-card')];
  const go=index=>{const card=cards[index];if(card)track.scrollTo({left:card.offsetLeft-track.offsetLeft,behavior:'smooth'});};
  const update=()=>{if(!cards.length)return;const center=track.getBoundingClientRect().left+track.clientWidth/2;let idx=0,best=Infinity;cards.forEach((card,n)=>{const rect=card.getBoundingClientRect(),distance=Math.abs(rect.left+rect.width/2-center);if(distance<best){best=distance;idx=n;}});dots.forEach((d,n)=>d.classList.toggle('active',n===idx));thumbs.forEach((d,n)=>{d.classList.toggle('active',n===idx);if(n===idx&&d.parentElement){const left=d.offsetLeft-d.parentElement.offsetLeft;const right=left+d.offsetWidth; if(left<d.parentElement.scrollLeft||right>d.parentElement.scrollLeft+d.parentElement.clientWidth)d.parentElement.scrollTo({left:Math.max(0,left-d.parentElement.clientWidth/2+d.offsetWidth/2),behavior:'smooth'});}});};
@@ -889,6 +890,14 @@ body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab span{display:none!impor
 body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-mag-case,
 body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-mag-ring,
 body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-mag-detail{stroke:#222!important}
+</style>
+
+<style id="kc-place-399-magsafe-under-delivery">
+body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-price .kc-variant-tabs{
+ display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
+ flex-wrap:nowrap!important;gap:12px!important;width:100%!important;margin:10px 0 0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
 </style>
 
 </body></html>
