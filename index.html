@@ -655,7 +655,7 @@ function setupCrystalPickers(){
    model.disabled=!chosen;
    result.innerHTML='<small>Now select your exact phone model.</small>';
   };
-  model.onchange=()=>{result.innerHTML='<small>Tap CONTINUE to find available covers.</small>'};
+  model.onchange=()=>{result.innerHTML='<small>Phone model selected. Tap ADD TO CART to continue.</small>'};
   find.onclick=()=>{
    if(!brand.value){brand.focus();return}
    if(!model.value){model.focus();return}
@@ -667,6 +667,12 @@ function setupCrystalPickers(){
    }
    const mode=selected.dataset.crystalFilter;
    renderCrystalClear(price,mode);
+   const matches=result.querySelectorAll('[data-crystal-add]');
+   if(matches.length===1){
+    matches[0].click();
+   }else if(matches.length>1){
+    result.insertAdjacentHTML('afterbegin','<small>Select the correct cover below to add it to your cart.</small>');
+   }
    result.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
  });
@@ -753,7 +759,7 @@ function renderDeviceFinder(){
  model.onchange=()=>{if(model.value){$('search').value=model.value;activeSectionFilter='';activeCategoryFilter=category.value;renderProducts();}};
 }
 $('search').addEventListener('input',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.querySelectorAll('[data-collection-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.collectionNav;if(k==='crystal'){openCollectionTarget('#crystal-case');return}activeSectionFilter=k;activeCategoryFilter='';$('search').value='';$('brand').value='';$('catalogueToolbar').classList.remove('hidden');$('catalogueHeading').classList.remove('hidden');$('products').classList.remove('hidden');renderProducts();$('catalogueHeading').scrollIntoView({behavior:'smooth',block:'start'})}));
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-crystal-filter][data-price]');if(!b)return;e.preventDefault();const price=Number(b.dataset.price),section=b.closest('.kc-variant-section');if(!section)return;section.querySelectorAll('button[data-crystal-filter]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false')});const result=$('crystal'+price+'Products');if(result)result.innerHTML='<small>'+(b.dataset.crystalFilter==='with'?'With MagSafe':'Without MagSafe')+' selected. Now choose your phone brand and exact model, then tap CONTINUE.</small>';});$('brand').addEventListener('change',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.addEventListener('click',e=>{const shop=e.target.closest('[data-shop-section],[data-shop-category]');if(!shop)return;if(String(shop.dataset.shopCategory||shop.textContent||'').toLowerCase().includes('crystal clear')){$('crystalClearSection').scrollIntoView({behavior:'smooth',block:'start'});return}activeSectionFilter=shop.dataset.shopSection||'';activeCategoryFilter=shop.dataset.shopCategory||'';$('brand').value='';$('search').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth',block:'start'});});$('clearProductFilter').onclick=()=>{activeSectionFilter='';activeCategoryFilter='';$('brand').value='';$('search').value='';renderProducts()};$('year').textContent=new Date().getFullYear();let cart=[];try{const savedCart=localStorage.getItem('keycase_cart')||sessionStorage.getItem('keycase_cart')||'[]';const parsedCart=JSON.parse(savedCart);cart=Array.isArray(parsedCart)?parsedCart:[]}catch(error){cart=[]}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-crystal-filter][data-price]');if(!b)return;e.preventDefault();const price=Number(b.dataset.price),section=b.closest('.kc-variant-section');if(!section)return;section.querySelectorAll('button[data-crystal-filter]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false')});const result=$('crystal'+price+'Products');if(result)result.innerHTML='<small>'+(b.dataset.crystalFilter==='with'?'With MagSafe':'Without MagSafe')+' selected. Now choose your phone brand and exact model, then tap ADD TO CART.</small>';});$('brand').addEventListener('change',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.addEventListener('click',e=>{const shop=e.target.closest('[data-shop-section],[data-shop-category]');if(!shop)return;if(String(shop.dataset.shopCategory||shop.textContent||'').toLowerCase().includes('crystal clear')){$('crystalClearSection').scrollIntoView({behavior:'smooth',block:'start'});return}activeSectionFilter=shop.dataset.shopSection||'';activeCategoryFilter=shop.dataset.shopCategory||'';$('brand').value='';$('search').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth',block:'start'});});$('clearProductFilter').onclick=()=>{activeSectionFilter='';activeCategoryFilter='';$('brand').value='';$('search').value='';renderProducts()};$('year').textContent=new Date().getFullYear();let cart=[];try{const savedCart=localStorage.getItem('keycase_cart')||sessionStorage.getItem('keycase_cart')||'[]';const parsedCart=JSON.parse(savedCart);cart=Array.isArray(parsedCart)?parsedCart:[]}catch(error){cart=[]}
 function saveCart(){const saved=JSON.stringify(cart);try{localStorage.setItem('keycase_cart',saved)}catch(error){}sessionStorage.setItem('keycase_cart',saved);$('cartCount').textContent=cart.reduce((n,x)=>n+x.quantity,0);renderCart()}
 let cartToastTimer;function showCartAdded(){const toast=$('cartAddedToast');if(!toast)return;toast.classList.add('show');clearTimeout(cartToastTimer);cartToastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
 function cartKey(x){return String(x.product_id)+"|"+String(x.selected_brand||"")+"|"+String(x.selected_model||"")+"|"+String(x.magsafe_option||"");}
