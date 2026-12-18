@@ -743,7 +743,7 @@ function renderCrystalGallery(id,price){
  if(!items.length){box.hidden=true;box.innerHTML='';if(tabs)box.insertAdjacentElement('afterend',tabs);return}
  box.hidden=false;
  box.innerHTML='<div class="kc-photo-gallery-track">'+items.map((item,i)=>'<article class="kc-photo-gallery-card"><img src="'+esc(item.url)+'" alt="'+esc(item.name)+' product photo '+(i+1)+'" loading="'+(i===0?'eager':'lazy')+'"></article>').join('')+'</div>'+(price===399?'<div class="kc-photo-gallery-thumbnails" aria-label="Choose product photo">'+items.map((item,i)=>'<button type="button" class="kc-photo-gallery-thumb '+(i===0?'active':'')+'" data-gallery-thumb="'+i+'" aria-label="Show photo '+(i+1)+'"><img src="'+esc(item.url)+'" alt="" loading="lazy"></button>').join('')+'</div>':'<div class="kc-photo-gallery-controls">'+items.map((_,i)=>'<button type="button" aria-label="Show photo '+(i+1)+'" data-gallery-dot="'+i+'" class="'+(i===0?'active':'')+'"></button>').join('')+'</div>')+(price===399?'<div class="kc-photo-gallery-price"><div class="kc-photo-gallery-price-line"><strong>₹399</strong><span class="kc-photo-gallery-discount">60% OFF</span></div><span class="kc-photo-gallery-mrp">MRP ₹999</span><span class="kc-photo-gallery-free-delivery">✦ FREE DELIVERY ✦</span></div>':'');
- if(tabs){const delivery=box.querySelector('.kc-photo-gallery-free-delivery');if(delivery){tabs.classList.add('kc-place-399-magsafe-under-delivery');delivery.insertAdjacentElement('afterend',tabs);}else{box.insertAdjacentElement('afterend',tabs);}}
+ if(tabs){const delivery=box.querySelector('.kc-photo-gallery-free-delivery');if(delivery){tabs.classList.add('kc-place-399-magsafe-under-delivery');delivery.insertAdjacentElement('afterend',tabs);}else{box.insertAdjacentElement('afterend',tabs);}const picker=document.querySelector('#crystalPremiumSection .kc-crystal-picker');if(picker)tabs.insertAdjacentElement('afterend',picker);}
  const track=box.querySelector('.kc-photo-gallery-track'),dots=[...box.querySelectorAll('[data-gallery-dot]')],thumbs=[...box.querySelectorAll('[data-gallery-thumb]')],cards=[...track.querySelectorAll('.kc-photo-gallery-card')];
  const go=index=>{const card=cards[index];if(card)track.scrollTo({left:card.offsetLeft-track.offsetLeft,behavior:'smooth'});};
  const update=()=>{if(!cards.length)return;const center=track.getBoundingClientRect().left+track.clientWidth/2;let idx=0,best=Infinity;cards.forEach((card,n)=>{const rect=card.getBoundingClientRect(),distance=Math.abs(rect.left+rect.width/2-center);if(distance<best){best=distance;idx=n;}});dots.forEach((d,n)=>d.classList.toggle('active',n===idx));thumbs.forEach((d,n)=>{d.classList.toggle('active',n===idx);if(n===idx&&d.parentElement){const left=d.offsetLeft-d.parentElement.offsetLeft;const right=left+d.offsetWidth; if(left<d.parentElement.scrollLeft||right>d.parentElement.scrollLeft+d.parentElement.clientWidth)d.parentElement.scrollTo({left:Math.max(0,left-d.parentElement.clientWidth/2+d.offsetWidth/2),behavior:'smooth'});}});};
@@ -937,5 +937,29 @@ body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker select{
 body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
   background:#F97316!important;
   color:#fff!important;
+}
+</style>
+
+<style id="kc-crystal399-compact-picker-under-magsafe">
+/* Keep the phone selector compact and immediately below the MagSafe circles. */
+body.kc-crystal399-page #crystal399GalleryTop .kc-crystal-picker{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;
+  width:calc(100% - 16px)!important;max-width:100%!important;
+  margin:6px auto 0!important;padding:5px!important;gap:6px!important;
+  background:#333!important;border-radius:2px!important;box-sizing:border-box!important;
+}
+body.kc-crystal399-page #crystal399GalleryTop .kc-crystal-picker select{
+  min-width:0!important;width:100%!important;min-height:32px!important;height:32px!important;
+  padding:4px 7px!important;font-size:10px!important;line-height:1.1!important;
+  background:#fff!important;color:#171717!important;border:1px solid #eee!important;
+  box-shadow:none!important;border-radius:0!important;
+}
+body.kc-crystal399-page #crystal399GalleryTop .kc-crystal-picker button{
+  min-height:32px!important;height:32px!important;padding:4px 9px!important;
+  font-size:9px!important;white-space:nowrap!important;
+}
+@media(max-width:420px){
+ body.kc-crystal399-page #crystal399GalleryTop .kc-crystal-picker{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
+ body.kc-crystal399-page #crystal399GalleryTop .kc-crystal-picker button{grid-column:1/-1!important;width:100%!important;}
 }
 </style>
