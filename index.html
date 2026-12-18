@@ -2204,6 +2204,57 @@ body.kc-crystal399-page .kc-delivery-truck{display:inline-block!important;transf
   }
 }
 </style>
+
+<style id="kc-logo-festive-bulb-lights">
+/* Small festive multicolour bulbs above the KEYCASE.STORE wordmark only. */
+.kc-header .logo{
+  position:relative!important;
+  display:inline-block!important;
+  padding-top:9px!important;
+  isolation:isolate;
+}
+.kc-header .logo::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:3px;
+  right:3px;
+  top:3px;
+  height:5px;
+  border-top:1px solid #c7c7c7;
+  border-radius:50% 50% 0 0;
+  pointer-events:none;
+}
+.kc-header .logo::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  left:3px;
+  right:3px;
+  top:0;
+  height:11px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 5% 72%,#ff3838 0 2.3px,transparent 3px),
+    radial-gradient(circle at 16% 40%,#ffd52a 0 2.3px,transparent 3px),
+    radial-gradient(circle at 27% 72%,#28a9ff 0 2.3px,transparent 3px),
+    radial-gradient(circle at 38% 40%,#43df72 0 2.3px,transparent 3px),
+    radial-gradient(circle at 49% 72%,#ff3838 0 2.3px,transparent 3px),
+    radial-gradient(circle at 60% 40%,#ffd52a 0 2.3px,transparent 3px),
+    radial-gradient(circle at 71% 72%,#28a9ff 0 2.3px,transparent 3px),
+    radial-gradient(circle at 82% 40%,#43df72 0 2.3px,transparent 3px),
+    radial-gradient(circle at 94% 72%,#ff3838 0 2.3px,transparent 3px);
+  animation:kcLogoBulbsTwinkle 1.25s ease-in-out infinite alternate;
+}
+@keyframes kcLogoBulbsTwinkle{
+  0%{filter:brightness(.72) drop-shadow(0 0 1px currentColor);opacity:.78}
+  100%{filter:brightness(1.55) drop-shadow(0 0 4px #ffd52a);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header .logo::after{animation:none}
+}
+</style>
+
 </body>
 </html>
 
