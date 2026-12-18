@@ -508,6 +508,39 @@ body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-thumb{flex:0 0 4
   display:block!important;
 }
 </style>
+
+<style id="kc-top-offer-christmas-theme">
+/* Christmas styling for the top rotating offers ribbon only. */
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden!important;
+  min-height:34px;
+  padding:8px 38px!important;
+  border-top:1px solid #f5d78b!important;
+  border-bottom:1px solid #8f1717!important;
+  background:linear-gradient(100deg,#941b25 0%,#c62832 24%,#176b3a 52%,#c62832 78%,#941b25 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 7px rgba(0,0,0,.18);
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating:before,
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating:after{
+  position:absolute;
+  top:50%;
+  z-index:2;
+  transform:translateY(-50%);
+  pointer-events:none;
+  font-size:17px;
+  line-height:1;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating:before{content:"🎅";left:10px}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating:after{content:"🎄";right:10px}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide{
+  color:#fff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.45);
+  letter-spacing:.35px;
+}
+</style>
 </head>
 <body>
 <header class="kc-header">
