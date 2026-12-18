@@ -1612,3 +1612,36 @@ a.banner-cta,
   box-shadow:inset 0 4px 7px rgba(255,255,255,.42),0 -2px 5px rgba(255,255,255,.25)!important;
 }
 </style>
+
+
+<style id="kc-button-snowfall-downward-fix">
+/* Keep the roof-like snow cap still while visible round snow falls downward inside every button. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  animation:kcButtonSnowFallsDown 3.2s linear infinite!important;
+}
+@keyframes kcButtonSnowFallsDown{
+  0%{
+    background-position:
+      top left,top left,top left,top left,top left,top left,
+      3px -45px,21px -65px,47px -90px!important;
+  }
+  100%{
+    background-position:
+      top left,top left,top left,top left,top left,top left,
+      18px 55px,5px 75px,72px 105px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  button,[role="button"],a.banner-cta,.collection-shop,.kc-top-shop,
+  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta{
+    animation:none!important;
+  }
+}
+</style>
