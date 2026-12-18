@@ -122,7 +122,7 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 <section id="tab-banners" class="panel">
 <div class="card"><h2 id="bannerHeading">Add Homepage Slider Image</h2>
 <form id="bannerForm"><input type="hidden" id="bannerId"><input type="hidden" id="bannerOldUrl">
-<div class="grid"><div><label>Title</label><input id="bTitle"></div><div><label>Subtitle</label><input id="bSubtitle"></div><div><label>Banner Image *</label><input id="bFile" type="file" accept="image/*" multiple></div><div><label>Target URL</label><input id="bTarget" type="url"></div><div><label>Display Order</label><input id="bSort" type="number" value="0"></div></div>
+<div class="grid"><div><label>Title</label><input id="bTitle"></div><div><label>Subtitle</label><input id="bSubtitle"></div><div><label>Banner Image *</label><input id="bFile" type="file" accept="image/*" multiple></div><div><label>Target URL</label><input id="bTarget" type="url"></div><div><label>Display Order (position)</label><input id="bSort" type="number" value="0" step="1"></div><div><label>Banner Height (px)</label><input id="bHeight" type="number" min="120" max="900" value="320" step="10"></div><div><label>Banner Width (%)</label><input id="bWidth" type="number" min="50" max="100" value="100" step="1"></div></div>
 <div class="checks"><label><input id="bActive" type="checkbox" checked> Published</label></div>
 <div class="actions"><button id="saveBannerBtn">Save Banner</button><button type="button" class="secondary" id="clearBanner">Clear</button></div></form></div>
 <div class="card"><h2>Homepage Slider Banners</h2><div class="muted">You can select multiple images at once. To add 8–10 or more slider banners, each image will be saved as a separate record.</div><div class="tablewrap"><table><thead><tr><th>Image</th><th>Title</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bannersList"></tbody></table></div></div>
@@ -332,27 +332,26 @@ $("clearCategory").onclick=clearCategory;
 
 async function loadBanners(){
  const {data,error}=await db.from("store_banners").select("*").order("sort_order",{ascending:true});
- if(error){$("bannersList").innerHTML=`<tr><td colspan="5">${esc(error.message)}</td></tr>`;return;}
+ if(error){$("bannersList").innerHTML=`<tr><td colspan="6">${esc(error.message)}</td></tr>`;return;}
  banners=data||[];
- $("bannersList").innerHTML=banners.map(b=>`<tr><td><img class="thumb" src="${esc(b.image_url)}"></td><td>${esc(b.title||"")}</td><td>${b.sort_order}</td><td>${b.is_active?"Published":"Hidden"}</td><td><button class="secondary" data-bedit="${b.id}">Edit</button> <button class="danger" data-bdel="${b.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="5">No banners.</td></tr>';
- $("bannersList").querySelectorAll("[data-bedit]").forEach(b=>b.onclick=()=>editBanner(banners.find(x=>x.id===b.dataset.bedit)));
- $("bannersList").querySelectorAll("[data-bdel]").forEach(b=>b.onclick=()=>deleteBanner(b.dataset.bdel));
+ $("bannersList").innerHTML=banners.map(b=>`<tr><td><img class="thumb" src="${esc(b.image_url)}"></td><td>${esc(b.title||"")}</td><td>${b.sort_order}</td><td>${Number(b.display_height||320)}px × ${Number(b.display_width||100)}%</td><td>${b.is_active?"Published":"Hidden"}</td><td><button type="button" class="secondary" data-bedit="${b.id}">Edit</button> <button type="button" class="danger" data-bdel="${b.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="6">No banners.</td></tr>';
+ $("bannersList").querySelectorAll("[data-bedit]").forEach(btn=>btn.addEventListener("click",()=>{const item=banners.find(x=>String(x.id)===String(btn.dataset.bedit));editBanner(item);}));
+ $("bannersList").querySelectorAll("[data-bdel]").forEach(btn=>btn.addEventListener("click",()=>deleteBanner(btn.dataset.bdel)));
 }
-function clearBanner(){$("bannerForm").reset();$("bannerId").value="";$("bannerOldUrl").value="";$("bSort").value=0;$("bActive").checked=true;$("bFile").required=true;$("bannerHeading").textContent="Add Homepage Slider Image";}
-function editBanner(b){if(!b)return;$("bannerId").value=b.id;$("bannerOldUrl").value=b.image_url||"";$("bTitle").value=b.title||"";$("bSubtitle").value=b.subtitle||"";$("bTarget").value=b.target_url||"";$("bSort").value=b.sort_order||0;$("bActive").checked=b.is_active!==false;$("bFile").required=false;$("bannerHeading").textContent="Edit Banner";}
+function clearBanner(){$("bannerForm").reset();$("bannerId").value="";$("bannerOldUrl").value="";$("bSort").value=0;$("bHeight").value=320;$("bWidth").value=100;$("bActive").checked=true;$("bFile").required=true;$("bannerHeading").textContent="Add Homepage Slider Image";}
+function editBanner(b){if(!b){note("Banner not found. Please refresh the list.","error");return;}$("bannerId").value=b.id;$("bannerOldUrl").value=b.image_url||"";$("bTitle").value=b.title||"";$("bSubtitle").value=b.subtitle||"";$("bTarget").value=b.target_url||"";$("bSort").value=Number(b.sort_order||0);$("bHeight").value=Number(b.display_height||320);$("bWidth").value=Number(b.display_width||100);$("bActive").checked=b.is_active!==false;$("bFile").required=false;$("bannerHeading").textContent="Edit Banner";$("bannerHeading").scrollIntoView({behavior:"smooth",block:"center"});$("bTitle").focus({preventScroll:true});}
 async function deleteBanner(id){if(!confirm("Delete this banner?"))return;const {error}=await db.from("store_banners").delete().eq("id",id);if(error){note(error.message,"error");return;}note("Banner deleted.","success");await loadBanners();}
 $("bannerForm").onsubmit=async e=>{
  e.preventDefault();const btn=$("saveBannerBtn");btn.disabled=true;
  try{
   const files=[...$("bFile").files];const id=$("bannerId").value;
   if(files.length>1 && id)throw new Error("Select one image when editing; use Add mode for new images.");
-  if(files.length>1){let order=Number($("bSort").value||0);for(const file of files){const image=await uploadImage(file,"banners");const payload={title:$("bTitle").value.trim()||null,subtitle:$("bSubtitle").value.trim()||null,image_url:image,target_url:$("bTarget").value.trim()||null,sort_order:order++,is_active:$("bActive").checked};const r=await db.from("store_banners").insert(payload);if(r.error)throw r.error;}}
-  else {let image=$("bannerOldUrl").value;if(files[0])image=await uploadImage(files[0],"banners");if(!image)throw new Error("Select a banner image.");const payload={title:$("bTitle").value.trim()||null,subtitle:$("bSubtitle").value.trim()||null,image_url:image,target_url:$("bTarget").value.trim()||null,sort_order:Number($("bSort").value||0),is_active:$("bActive").checked};const r=id?await db.from("store_banners").update(payload).eq("id",id):await db.from("store_banners").insert(payload);if(r.error)throw r.error;}
+  if(files.length>1){let order=Number($("bSort").value||0);for(const file of files){const image=await uploadImage(file,"banners");const payload={title:$("bTitle").value.trim()||null,subtitle:$("bSubtitle").value.trim()||null,image_url:image,target_url:$("bTarget").value.trim()||null,sort_order:order++,display_height:Number($("bHeight").value||320),display_width:Number($("bWidth").value||100),is_active:$("bActive").checked};const r=await db.from("store_banners").insert(payload);if(r.error)throw r.error;}}
+  else {let image=$("bannerOldUrl").value;if(files[0])image=await uploadImage(files[0],"banners");if(!image)throw new Error("Select a banner image.");const payload={title:$("bTitle").value.trim()||null,subtitle:$("bSubtitle").value.trim()||null,image_url:image,target_url:$("bTarget").value.trim()||null,sort_order:Number($("bSort").value||0),display_height:Number($("bHeight").value||320),display_width:Number($("bWidth").value||100),is_active:$("bActive").checked};const r=id?await db.from("store_banners").update(payload).eq("id",id):await db.from("store_banners").insert(payload);if(r.error)throw r.error;}
   clearBanner();note("Banner saved.","success");await loadBanners();
  }catch(err){note(err.message||String(err),"error");}finally{btn.disabled=false;}
 };
 $("clearBanner").onclick=clearBanner;
-
 async function loadCollections(){
  const {data,error}=await db.from("collection_cards").select("*").order("sort_order",{ascending:true});
  if(error){$("collectionsList").innerHTML=`<tr><td colspan="5">${esc(error.message)}</td></tr>`;return;}
