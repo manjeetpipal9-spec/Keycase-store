@@ -2107,41 +2107,41 @@ body.kc-crystal399-page .kc-delivery-truck{display:inline-block!important;transf
 
 
 <style id="kc-reindeer-tight-snake-formation">
-/* Keep all nine reindeer tightly packed and give the team a subtle snake-like ripple. */
-.kc-header .kc-santa-logo-run .kc-deer-one,
-.kc-header .kc-santa-logo-run .kc-deer-two,
-.kc-header .kc-santa-logo-run .kc-deer-three,
-.kc-header .kc-santa-logo-run .kc-deer-four,
-.kc-header .kc-santa-logo-run .kc-deer-five,
-.kc-header .kc-santa-logo-run .kc-deer-six,
-.kc-header .kc-santa-logo-run .kc-deer-seven,
-.kc-header .kc-santa-logo-run .kc-deer-eight,
-.kc-header .kc-santa-logo-run .kc-deer-nine{
+/* Animate only each deer's inner drawing so its SVG position remains intact. */
+.kc-header .kc-santa-logo-run .kc-deer-one .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-two .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-three .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-four .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-five .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-six .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-seven .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-eight .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-nine .kc-deer{
   transform-box:fill-box;
   transform-origin:center;
   animation:kcReindeerSnakeRipple 1.15s ease-in-out infinite;
 }
-.kc-header .kc-santa-logo-run .kc-deer-two,
-.kc-header .kc-santa-logo-run .kc-deer-four,
-.kc-header .kc-santa-logo-run .kc-deer-six,
-.kc-header .kc-santa-logo-run .kc-deer-eight{animation-delay:-.575s}
-.kc-header .kc-santa-logo-run .kc-deer-three,
-.kc-header .kc-santa-logo-run .kc-deer-seven{animation-delay:-.29s}
-.kc-header .kc-santa-logo-run .kc-deer-five,
-.kc-header .kc-santa-logo-run .kc-deer-nine{animation-delay:-.86s}
+.kc-header .kc-santa-logo-run .kc-deer-two .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-four .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-six .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-eight .kc-deer{animation-delay:-.575s}
+.kc-header .kc-santa-logo-run .kc-deer-three .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-seven .kc-deer{animation-delay:-.29s}
+.kc-header .kc-santa-logo-run .kc-deer-five .kc-deer,
+.kc-header .kc-santa-logo-run .kc-deer-nine .kc-deer{animation-delay:-.86s}
 @keyframes kcReindeerSnakeRipple{
   0%,100%{transform:translateY(-1.4px)}
   50%{transform:translateY(1.4px)}
 }
 @media(prefers-reduced-motion:reduce){
- .kc-header .kc-santa-logo-run .kc-deer-one,
- .kc-header .kc-santa-logo-run .kc-deer-two,
- .kc-header .kc-santa-logo-run .kc-deer-three,
- .kc-header .kc-santa-logo-run .kc-deer-four,
- .kc-header .kc-santa-logo-run .kc-deer-five,
- .kc-header .kc-santa-logo-run .kc-deer-six,
- .kc-header .kc-santa-logo-run .kc-deer-seven,
- .kc-header .kc-santa-logo-run .kc-deer-eight,
- .kc-header .kc-santa-logo-run .kc-deer-nine{animation:none!important}
+ .kc-header .kc-santa-logo-run .kc-deer-one .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-two .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-three .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-four .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-five .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-six .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-seven .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-eight .kc-deer,
+ .kc-header .kc-santa-logo-run .kc-deer-nine .kc-deer{animation:none!important}
 }
 </style>
