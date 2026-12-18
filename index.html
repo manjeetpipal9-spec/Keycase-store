@@ -549,6 +549,22 @@ body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-thumb{flex:0 0 4
 .kc-sleigh-art{display:block;width:165px;height:52px;overflow:visible}
 .kc-deer-leg{transform-box:fill-box;transform-origin:top center;animation:kcReindeerGallop .34s ease-in-out infinite alternate}
 .kc-deer-two .kc-deer-leg{animation-delay:-.17s}
+
+/* Tighten the paired reindeer visually: hide the legs on the overlapping upper lane,
+   so only the lower row's legs show beneath the herd. */
+.kc-sleigh-art .kc-deer-two .kc-deer-leg,
+.kc-sleigh-art .kc-deer-four .kc-deer-leg,
+.kc-sleigh-art .kc-deer-six .kc-deer-leg,
+.kc-sleigh-art .kc-deer-eight .kc-deer-leg{
+  display:none!important;
+}
+.kc-sleigh-art .kc-deer-two,
+.kc-sleigh-art .kc-deer-four,
+.kc-sleigh-art .kc-deer-six,
+.kc-sleigh-art .kc-deer-eight{
+  transform:translateY(5px) scale(.72)!important;
+}
+
 .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide{
   top:75%!important;
   z-index:2;
