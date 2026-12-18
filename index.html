@@ -1264,7 +1264,7 @@ body.kc-crystal399-page #crystal399Find::before{
 </style>
 
 <style id="kc-subtle-christmas-snow">
-/* Recognizable six-armed snowflake shapes drifting over the black top header. */
+/* Small, delicate snowflakes with plenty of space between them. */
 .kc-header-main{
   position:relative!important;
   overflow:hidden!important;
@@ -1272,17 +1272,16 @@ body.kc-crystal399-page #crystal399Find::before{
 .kc-header-main::before{
   content:"";
   position:absolute;
-  inset:-38px 0 0;
+  inset:-24px 0 0;
   z-index:0;
   pointer-events:none;
-  opacity:.78;
+  opacity:.68;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E%3Cpath d='M27 21v12m-5-9 10 6m-10 0 10-6m-5-3-1.7 2m1.7-2 1.7 2m-1.7 10-1.7-2m1.7 2 1.7-2m-5-7 2.4.2m-2.4-.2.8 2.2m9.2 5.6-2.4-.2m2.4.2-.8-2.2m-12.4 0 .8-2.2m-.8 2.2 2.4-.2m12.4-5.6-.8 2.2m.8-2.2-2.4.2' fill='none' stroke='%23fff' stroke-width='1.05' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='73' height='73' viewBox='0 0 73 73'%3E%3Cpath d='M36.5 32v9m-4-7 8 5m-8 0 8-5m-4-2-1.3 1.5m1.3-1.5 1.3 1.5m-1.3 7-1.3-1.5m1.3 1.5 1.3-1.5' fill='none' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:repeat;
-  background-size:42px 42px,27px 27px,62px 62px;
-  background-position:8px -10px,31px -38px,62px -20px;
+  background-size:54px 54px,73px 73px;
+  background-position:8px -10px,31px -38px;
   animation:kcHeaderSnowFall 8s linear infinite;
 }
 .kc-header-main>*{
@@ -1290,10 +1289,10 @@ body.kc-crystal399-page #crystal399Find::before{
   z-index:1;
 }
 @keyframes kcHeaderSnowFall{
-  from{background-position:8px -54px,31px -82px,62px -69px}
-  to{background-position:26px 54px,12px 82px,78px 69px}
+  from{background-position:8px -54px,31px -73px}
+  to{background-position:25px 54px,12px 73px}
 }
-/* Snowflake-shaped flakes, in mixed sizes, drifting over the main ₹399 cart button. */
+/* Tiny snowflakes, not large snow crystals, drifting over the main ₹399 cart button. */
 body.kc-crystal399-page #crystal399Find{
   isolation:isolate!important;
 }
@@ -1304,19 +1303,18 @@ body.kc-crystal399-page #crystal399Find::after{
   z-index:0;
   border-radius:inherit;
   pointer-events:none;
-  opacity:.82;
+  opacity:.72;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 2l-2.2 2.5M12 2l2.2 2.5M12 22l-2.2-2.5M12 22l2.2-2.5M3.34 7l3.2.2M3.34 7l1.1 3M20.66 17l-3.2-.2M20.66 17l-1.1-3M3.34 17l1.1-3M3.34 17l3.2-.2M20.66 7l-1.1 3M20.66 7l-3.2-.2'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='35' height='35' viewBox='0 0 35 35'%3E%3Cpath d='M17.5 12v11m-4.8-8 9.6 5.5m-9.6 0 9.6-5.5m-4.8-3-1.5 1.8m1.5-1.8 1.5 1.8m-1.5 7.4-1.5-1.8m1.5 1.8 1.5-1.8' fill='none' stroke='%23fff' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='51' height='51' viewBox='0 0 51 51'%3E%3Cpath d='M25.5 21v9m-4-7 8 5m-8 0 8-5m-4-2-1.2 1.5m1.2-1.5 1.2 1.5m-1.2 7-1.2-1.5m1.2 1.5 1.2-1.5' fill='none' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:repeat;
-  background-size:30px 30px,19px 19px,43px 43px;
-  background-position:4px -8px,18px -19px,27px -31px;
+  background-size:35px 35px,51px 51px;
+  background-position:4px -8px,18px -19px;
   animation:kcCartSnowFall 5s linear infinite;
 }
 @keyframes kcCartSnowFall{
-  from{background-position:4px -30px,18px -19px,27px -43px}
-  to{background-position:13px 30px,8px 19px,39px 43px}
+  from{background-position:4px -35px,18px -51px}
+  to{background-position:15px 35px,8px 51px}
 }
 @media(prefers-reduced-motion:reduce){
   .kc-header-main::before,
