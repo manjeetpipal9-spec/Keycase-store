@@ -403,6 +403,13 @@ body.kc-crystal399-page #crystal399Find{width:auto!important;height:auto!importa
 .kc-variant-tab.active .kc-mag-detail{stroke:#fff;}
 .kc-variant-tab:focus-visible{outline:3px solid #7bb7ff;outline-offset:3px;}
 @media(max-width:420px){.kc-variant-tabs{gap:7px}.kc-variant-tab{padding:8px 10px;font-size:10px}.kc-variant-tab svg{width:29px;height:29px;flex-basis:29px}}
+/* Make each MagSafe option a true circular button. */
+.kc-variant-tabs{display:flex;justify-content:center;align-items:center;gap:18px;background:transparent;border:0;padding:0;margin:15px 0;}
+.kc-variant-tabs .kc-variant-tab{width:82px;height:82px;min-width:82px;min-height:82px;max-width:82px;padding:6px;box-sizing:border-box;flex:0 0 82px;flex-direction:column;gap:2px;border-radius:50%;white-space:normal;}
+.kc-variant-tabs .kc-variant-tab .kc-variant-image{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;}
+.kc-variant-tabs .kc-variant-tab svg{width:42px;height:42px;flex:0 0 42px;}
+.kc-variant-tabs .kc-variant-tab span{font-size:8px;line-height:1;letter-spacing:0;}
+@media(max-width:420px){.kc-variant-tabs{gap:16px}.kc-variant-tabs .kc-variant-tab{width:82px;height:82px;min-width:82px;min-height:82px;flex-basis:82px;padding:6px}.kc-variant-tabs .kc-variant-tab .kc-variant-image{width:48px;height:48px;flex-basis:48px}.kc-variant-tabs .kc-variant-tab svg{width:42px;height:42px;flex-basis:42px}}
 </style>
 </head>
 <body>
