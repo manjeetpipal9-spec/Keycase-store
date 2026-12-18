@@ -1483,3 +1483,36 @@ body.kc-crystal399-page #crystal399Find::after{
   box-shadow:none!important;
 }
 </style>
+
+<style id="kc-shared-add-to-cart-snow-theme">
+/* One shared falling-snow theme for every current and future Add to Cart button. */
+.add,
+button.add,
+button[data-crystal-add],
+#crystal199Find,
+#crystal399Find,
+button[data-add],
+button[data-buy],
+.design-main-cta{
+  position:relative!important;
+  overflow:hidden!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
+    radial-gradient(circle,rgba(255,255,255,.86) 0 1.2px,transparent 2px)!important;
+  background-size:37px 43px,61px 57px,89px 83px,113px 71px!important;
+  background-position:3px -43px,21px -57px,47px -83px,76px -71px!important;
+  animation:kcSharedAddCartSnow 5s linear infinite!important;
+}
+@keyframes kcSharedAddCartSnow{
+  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px}
+  to{background-position:19px 43px,4px 57px,72px 83px,51px 71px}
+}
+/* Use the same round snowfall on the ₹399 button instead of its older snowflake overlay. */
+body.kc-crystal399-page #crystal399Find::after{content:none!important;display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .add,button.add,button[data-crystal-add],#crystal199Find,#crystal399Find,
+  button[data-add],button[data-buy],.design-main-cta{animation:none!important}
+}
+</style>
