@@ -1346,10 +1346,11 @@ a.banner-cta,
   display:block!important;
   visibility:visible!important;
   opacity:1!important;
-  left:0!important;
-  top:0!important;
-  width:100%!important;
-  height:54px!important;
+  left:50%!important;
+  top:-14px!important;
+  transform:translateX(-50%)!important;
+  width:min(250px,68vw)!important;
+  height:42px!important;
   overflow:hidden!important;
   z-index:60!important;
   pointer-events:none!important;
@@ -1360,15 +1361,15 @@ a.banner-cta,
   display:block!important;
   visibility:visible!important;
   opacity:1!important;
-  top:2px!important;
-  left:-205px!important;
-  width:190px!important;
-  height:42px!important;
+  top:0!important;
+  left:-195px!important;
+  width:185px!important;
+  height:40px!important;
   overflow:visible!important;
-  animation:kcSantaHeaderCross 8s linear infinite!important;
+  animation:kcSantaLogoCross 5.8s linear infinite!important;
 }
-@keyframes kcSantaHeaderCross{
-  from{left:-205px}
+@keyframes kcSantaLogoCross{
+  from{left:-195px}
   to{left:100%}
 }
 .kc-header > .kc-santa-logo-run .kc-deer-leg{
@@ -1384,8 +1385,15 @@ a.banner-cta,
   animation:kcSantaSnowSwirl .48s ease-in-out infinite alternate!important;
 }
 @media(max-width:600px){
-  .kc-header > .kc-santa-logo-run{height:52px!important}
-  .kc-header > .kc-santa-logo-run .kc-sleigh-art{width:180px!important;height:40px!important}
+  .kc-header > .kc-santa-logo-run{
+    top:-12px!important;
+    width:min(230px,72vw)!important;
+    height:40px!important;
+  }
+  .kc-header > .kc-santa-logo-run .kc-sleigh-art{
+    width:175px!important;
+    height:38px!important;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   .kc-header::before{animation:none!important}
