@@ -2392,3 +2392,29 @@ button[data-crystal-add],
   box-shadow:inset 0 4px 7px rgba(255,255,255,.42),0 -2px 5px rgba(255,255,255,.25)!important;
 }
 </style>
+
+
+<style id="kc-orange-cart-buttons-snow-override">
+/* Orange Add to Cart buttons: override older orange rules that explicitly removed background images. */
+#crystalClearSection #crystal199Find,
+#crystalPremiumSection #crystal399Find,
+#crystalClearSection #crystal199Products button[data-crystal-add],
+#crystalPremiumSection #crystal399Products button[data-crystal-add],
+#crystal199Products button[data-crystal-add],
+#crystal399Products button[data-crystal-add]{
+  background-image:
+    radial-gradient(ellipse 17px 9px at 7% 0%,#fff 0 66%,transparent 73%),
+    radial-gradient(ellipse 23px 11px at 24% 0%,#fff 0 65%,transparent 73%),
+    radial-gradient(ellipse 14px 8px at 43% 0%,#fff 0 65%,transparent 74%),
+    radial-gradient(ellipse 25px 11px at 65% 0%,#fff 0 66%,transparent 74%),
+    radial-gradient(ellipse 18px 9px at 87% 0%,#fff 0 66%,transparent 73%),
+    linear-gradient(to bottom,rgba(255,255,255,.96) 0 3px,rgba(255,255,255,.35) 5px,transparent 10px),
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1.5px,transparent 2.4px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 2.5px,transparent 3.6px),
+    radial-gradient(circle,rgba(255,255,255,.82) 0 3.5px,transparent 4.7px)!important;
+  background-size:100% 16px,100% 17px,100% 14px,100% 18px,100% 15px,100% 12px,37px 43px,61px 57px,89px 83px!important;
+  background-position:top left,top left,top left,top left,top left,top left,3px -90px,21px -135px,47px -180px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat!important;
+  animation:kcButtonSnowFallsDown 2.4s linear infinite!important;
+}
+</style>
