@@ -1516,3 +1516,34 @@ body.kc-crystal399-page #crystal399Find::after{content:none!important;display:no
   button[data-add],button[data-buy],.design-main-cta{animation:none!important}
 }
 </style>
+
+<style id="kc-universal-button-snowfall">
+/* Shared snowfall overlay for every site button and button-style CTA, including future products. */
+button,
+[role="button"],
+a.banner-cta,
+.collection-shop,
+.kc-top-shop,
+.kc-order-now,
+.kc-crystal399-home-card-copy em,
+.design-main-cta{
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.96) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,255,255,.78) 0 2.5px,transparent 3.4px),
+    radial-gradient(circle,rgba(255,255,255,.86) 0 1.2px,transparent 2px)!important;
+  background-size:37px 43px,61px 57px,89px 83px,113px 71px!important;
+  background-position:3px -43px,21px -57px,47px -71px,76px -71px!important;
+  animation:kcUniversalButtonSnow 5s linear infinite!important;
+}
+@keyframes kcUniversalButtonSnow{
+  from{background-position:3px -43px,21px -57px,47px -83px,76px -71px}
+  to{background-position:19px 43px,4px 57px,72px 83px,51px 71px}
+}
+@media(prefers-reduced-motion:reduce){
+  button,[role="button"],a.banner-cta,.collection-shop,.kc-top-shop,
+  .kc-order-now,.kc-crystal399-home-card-copy em,.design-main-cta{
+    animation:none!important;
+  }
+}
+</style>
