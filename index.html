@@ -831,4 +831,32 @@ setupCrystalPickers();
 loadMagSafeButtonImages();
 Promise.all([loadBanners(),loadProducts(),loadCategories()]);
 })();
-</script></body></html>
+</script>
+<style id="kc-white-selector-and-magsafe">
+/* Keep brand/model selectors and MagSafe choices clean white with no purple fill. */
+body.kc-crystal399-page .kc-crystal-picker select,
+body.kc-crystal399-page .kc-crystal-picker select:disabled {
+  background:#fff !important;
+  color:#171717 !important;
+  border:1px solid #eee !important;
+  box-shadow:none !important;
+}
+body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab,
+body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab.active {
+  background:#fff !important;
+  color:#171717 !important;
+  border:1px solid #eee !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
+body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-mag-case,
+body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-mag-ring,
+body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-mag-detail,
+body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab svg * {
+  stroke:#222 !important;
+}
+body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab.active {
+  border-color:#777 !important;
+}
+</style>
+</body></html>
