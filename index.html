@@ -1229,3 +1229,36 @@ body.kc-crystal399-page #crystalPremiumSection .kc-crystal-picker button{
   justify-content:center!important;
 }
 </style>
+
+<style id="kc-christmas-ribbon-on-399-main-cart">
+/* Thin Christmas offer ribbon attached directly above the main ₹399 Add to Cart button. */
+body.kc-crystal399-page #crystal399Find{
+  position:relative!important;
+  overflow:visible!important;
+}
+body.kc-crystal399-page #crystal399Find::before{
+  content:"🎅 CHRISTMAS OFFER 🎄";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:100%;
+  height:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  margin:0;
+  padding:0 4px;
+  background:linear-gradient(90deg,#8f1717 0%,#17452d 50%,#8f1717 100%);
+  border:1px solid #c9a45c;
+  border-bottom:0;
+  border-radius:2px 2px 0 0;
+  color:#fff2d2;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.55px;
+  line-height:1;
+  white-space:nowrap;
+  pointer-events:none;
+}
+</style>
