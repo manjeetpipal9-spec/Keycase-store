@@ -442,6 +442,20 @@ body.kc-crystal399-page #crystal399Find{width:auto!important;height:auto!importa
 }
 </style>
 
+
+<style id="kc-magsafe-click-fix">
+/* Keep both MagSafe choices reliably tappable on mobile. */
+.kc-variant-tabs { position:relative !important; z-index:20 !important; pointer-events:auto !important; }
+.kc-variant-tabs .kc-variant-tab {
+  position:relative !important; z-index:21 !important;
+  pointer-events:auto !important; touch-action:manipulation !important;
+  cursor:pointer !important; -webkit-tap-highlight-color:transparent;
+}
+.kc-variant-tabs .kc-variant-tab img,
+.kc-variant-tabs .kc-variant-tab svg,
+.kc-variant-tabs .kc-variant-tab span { pointer-events:none !important; }
+</style>
+
 </head>
 <body>
 <header class="kc-header">
