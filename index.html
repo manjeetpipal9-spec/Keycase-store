@@ -573,6 +573,17 @@ body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-thumb{flex:0 0 4
   <button type="button" id="kcMenuToggle" class="kc-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="kcMenuOverlay"><span></span><span></span><span></span></button>
   <div class="kc-header-search"><a class="kc-icon-link" href="#search" aria-label="Search">⌕</a></div>
   <a class="logo" href="/">KEYCASE<span>.</span>STORE<span class="kc-santa-logo-run" aria-hidden="true"><svg class="kc-sleigh-art" viewBox="0 0 300 60" width="150" height="30" xmlns="http://www.w3.org/2000/svg"><g stroke-linecap="round" stroke-linejoin="round">
+<g class="kc-santa-snow-trail" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M76 39 C61 25 49 49 34 35 S12 29 5 40" stroke-width="2.5" opacity=".92"/>
+  <path d="M74 29 C60 16 49 38 36 25 S17 19 10 27" stroke="#dff5ff" stroke-width="1.8" opacity=".88"/>
+  <path d="M72 46 C58 36 48 55 34 44 S16 39 8 48" stroke-width="1.4" opacity=".72"/>
+  <path d="M61 20c-5-5-11-3-11 2 0 4 7 6 10 2 3-4-1-8-5-8" stroke-width="1.4" opacity=".85"/>
+  <circle cx="65" cy="12" r="2.2" fill="#fff" stroke="none"/>
+  <circle cx="47" cy="51" r="2.5" fill="#fff" stroke="none"/>
+  <circle cx="27" cy="17" r="1.8" fill="#fff" stroke="none"/>
+  <circle cx="17" cy="53" r="1.5" fill="#dff5ff" stroke="none"/>
+  <circle cx="4" cy="19" r="1.4" fill="#fff" stroke="none"/>
+</g>
 <g fill="none" stroke="#f5d99a" stroke-width="2"><path d="M8 18 5 8 1 5m4 3 5-5M5 8 1 11m34 7-2-10-4-4m4 4 5-5m-5 5-5 2M65 18l-3-10-4-3m4 3 5-5m-5 5-5 2"/></g>
 <g class="kc-deer-one" transform="translate(126 0) scale(.45)"><g class="kc-deer" fill="#9a5b2b" stroke="#f4d8a0" stroke-width="1.2">
 <path d="M8 30q7-9 19-5l9 5-3 6-18 1-9-3z"/>
@@ -1845,5 +1856,32 @@ a.banner-cta,
     left:0!important;
   }
   .kc-header-main .kc-santa-logo-run .kc-deer-leg{animation:none!important}
+}
+</style>
+
+<style id="kc-santa-swirling-snow-trail">
+/* Swirling round snow and speed wisps follow behind Santa's sleigh. */
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail{
+  transform-box:view-box;
+  transform-origin:150px 30px;
+  animation:kcSantaSnowSwirl .72s ease-in-out infinite alternate;
+}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle{
+  animation:kcSantaSnowSparkle .9s ease-in-out infinite alternate;
+}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(2){animation-delay:-.3s}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(3){animation-delay:-.55s}
+.kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle:nth-of-type(4){animation-delay:-.2s}
+@keyframes kcSantaSnowSwirl{
+  from{transform:translateX(0) rotate(-2deg);opacity:.72}
+  to{transform:translateX(-5px) rotate(3deg);opacity:1}
+}
+@keyframes kcSantaSnowSparkle{
+  from{opacity:.35;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.25)}
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail,
+  .kc-header-main .kc-santa-logo-run .kc-santa-snow-trail circle{animation:none!important}
 }
 </style>
