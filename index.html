@@ -2503,3 +2503,42 @@ button[data-crystal-add],
   .kc-header-main .kc-santa-logo-run::before{animation:none!important;display:none!important}
 }
 </style>
+
+
+<style id="kc-santa-under-sleigh-speed-snow">
+/* Low snow/air streak stays behind and beneath the moving sleigh. */
+.kc-header-main .kc-santa-logo-run{
+  isolation:isolate!important;
+}
+.kc-header-main .kc-santa-logo-run::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:23px!important;
+  left:-230px!important;
+  width:82px!important;
+  height:5px!important;
+  pointer-events:none!important;
+  opacity:.78!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(ellipse at 94% 35%,rgba(255,255,255,.98) 0 1.2px,transparent 2.3px),
+    radial-gradient(ellipse at 72% 75%,rgba(235,248,255,.9) 0 1px,transparent 2.2px),
+    radial-gradient(ellipse at 43% 45%,rgba(255,255,255,.7) 0 1px,transparent 2px),
+    linear-gradient(90deg,transparent 0%,rgba(225,244,255,.12) 22%,rgba(235,248,255,.48) 72%,rgba(255,255,255,.9) 100%)!important;
+  filter:blur(1.15px)!important;
+  animation:kcSantaSnowWake 7s linear infinite!important;
+}
+.kc-header-main .kc-santa-logo-run .kc-sleigh-art{
+  z-index:1!important;
+}
+@keyframes kcSantaSnowWake{
+  0%{left:-230px;opacity:0}
+  5%{opacity:.78}
+  95%{opacity:.62}
+  100%{left:calc(100% - 75px);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .kc-header-main .kc-santa-logo-run::before{animation:none!important;display:none!important}
+}
+</style>
