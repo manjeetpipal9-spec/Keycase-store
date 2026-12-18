@@ -1496,6 +1496,20 @@ a.banner-cta,
   <div class="kc-header-tools"><button id="cartOpen" class="kc-bag" aria-label="Open shopping cart"><span class="kc-cartcase-wrap"><svg class="kc-cartcase-icon kc-santa-sack-icon" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><path d="M10 9c1.5 2 10.5 2 12 0l-2.2 4.1c5.1 3.1 8 7.7 7.3 13.1-.5 4.2-4.8 6.2-11.1 6.2S5.4 30.4 4.9 26.2c-.7-5.4 2.2-10 7.3-13.1L10 9Z" fill="#b51f2b" stroke="#fff" stroke-width="1.5"/><path d="M10 9c2.5 2.2 9.5 2.2 12 0M13 8c-1.8-2.1-.8-4.4 1.7-4.4 1.2 0 2 .8 2.1 1.8.4-2.3 3.8-2.1 4.2.1.3 1.6-1 2.7-2.2 3.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 20.5c2.3-2.1 6.7-2.1 9 0v5.7h-9z" fill="#f4c76b" stroke="#fff" stroke-width="1.1"/><path d="M16 20.5v5.7m-4.5-3h9" stroke="#8f1717" stroke-width="1.1"/><path d="m8 15-1.3 1.3m17.3-1.3 1.3 1.3" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span id="cartCount">0</span></span></button></div>
  </div>
  <span class="kc-santa-logo-run" aria-hidden="true"><svg class="kc-sleigh-art" viewBox="0 0 300 80" width="220" height="59" xmlns="http://www.w3.org/2000/svg"><g stroke-linecap="round" stroke-linejoin="round">
+<g class="kc-under-sleigh-speed-powder" aria-hidden="true">
+  <g fill="#f7fcff" stroke="#dcefff" stroke-width=".65">
+    <ellipse cx="64" cy="61" rx="11" ry="4.2" opacity=".9"/>
+    <circle cx="57" cy="58" r="4.2" opacity=".96"/>
+    <circle cx="65" cy="56.5" r="5.2" opacity=".98"/>
+    <circle cx="73" cy="59" r="3.8" opacity=".9"/>
+    <circle cx="49" cy="62" r="2.2" opacity=".75"/>
+    <circle cx="79" cy="63" r="1.8" opacity=".72"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="43" cy="57" r="1.4"/><circle cx="51" cy="67" r="1.2"/>
+    <circle cx="70" cy="68" r="1.5"/><circle cx="83" cy="57" r="1.1"/>
+  </g>
+</g>
 <g class="kc-santa-snow-trail" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M12 52h106" stroke="#eaf8ff" stroke-width="2.1" opacity="1"/>
   <path d="M24 59h112" stroke="#fff" stroke-width="1.8" opacity=".96"/>
@@ -2580,30 +2594,37 @@ button[data-crystal-add],
 </style>
 
 <style id="kc-santa-trail-directly-under-sleigh-alignment">
-/* Restore the original flowing snow wake inside the sleigh SVG so it travels with the sleigh, directly underneath it. */
-.kc-header > .kc-santa-logo-run .kc-santa-snow-trail{
+/* Use a compact moving snow-puff, not streak lines; it sits below and travels inside the sleigh SVG. */
+.kc-header > .kc-santa-logo-run .kc-santa-snow-trail{display:none!important;opacity:0!important}
+.kc-header > .kc-santa-logo-run .kc-under-sleigh-speed-powder{
   display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  transform:translateY(7px)!important;
-  animation:kcSantaSnowSwirl .34s ease-in-out infinite alternate!important;
+  transform-box:view-box;
+  transform-origin:64px 62px;
+  animation:kcUnderSleighPowderBob .24s ease-in-out infinite alternate!important;
 }
-.kc-header > .kc-santa-logo-run .kc-santa-snow-trail path{
-  stroke-dasharray:9 6!important;
-  stroke-dashoffset:0;
-  stroke-width:2.2!important;
-  animation:kcSleighFineSpeed .32s linear infinite!important;
+.kc-header > .kc-santa-logo-run .kc-under-sleigh-speed-powder > g:first-child{
+  animation:kcUnderSleighPowderRush .38s ease-in-out infinite alternate!important;
 }
-.kc-header > .kc-santa-logo-run .kc-santa-snow-trail path:nth-child(2){animation-delay:-.11s!important}
-.kc-header > .kc-santa-logo-run .kc-santa-snow-trail path:nth-child(3){animation-delay:-.22s!important}
-@keyframes kcSleighFineSpeed{
-  from{stroke-dashoffset:0;opacity:.5}
-  to{stroke-dashoffset:-30;opacity:1}
+.kc-header > .kc-santa-logo-run .kc-under-sleigh-speed-powder > g:last-child{
+  animation:kcUnderSleighPowderSpark .3s linear infinite alternate!important;
 }
-/* Do not show the separate pseudo-element wake; the real SVG snow moves with Santa. */
+@keyframes kcUnderSleighPowderBob{
+  from{transform:translateY(-1px) scale(.96);opacity:.78}
+  to{transform:translateY(1px) scale(1.06);opacity:1}
+}
+@keyframes kcUnderSleighPowderRush{
+  from{transform:translateX(2px)}
+  to{transform:translateX(-5px)}
+}
+@keyframes kcUnderSleighPowderSpark{
+  from{transform:translateX(1px);opacity:.55}
+  to{transform:translateX(-7px);opacity:1}
+}
+/* Keep any separate wake disabled; the puff itself moves with the sleigh. */
 .kc-header > .kc-santa-logo-run::after{content:none!important;display:none!important}
 .kc-header > .kc-santa-logo-run .kc-under-sleigh-snow-puffs{display:none!important}
 @media(prefers-reduced-motion:reduce){
-  .kc-header > .kc-santa-logo-run .kc-santa-snow-trail path{animation:none!important}
+  .kc-header > .kc-santa-logo-run .kc-under-sleigh-speed-powder,
+  .kc-header > .kc-santa-logo-run .kc-under-sleigh-speed-powder > g{animation:none!important}
 }
 </style>
