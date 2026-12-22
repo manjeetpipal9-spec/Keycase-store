@@ -65,6 +65,7 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 <button data-tab="video">Video Section</button>
 <button data-tab="collections">Designer / New Arrivals / Premium</button>
 <button data-tab="magsafe-images">MagSafe Images</button>
+<button data-tab="models">Phone Models</button>
 <button data-tab="free-tempered">Free Tempered Gift</button>
 <button data-tab="offers">Offers & Discounts</button>
 <button data-tab="orders">Orders</button>
@@ -161,6 +162,17 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 </form></div>
 </section>
 
+<section id="tab-models" class="panel">
+<div class="card"><h2>Crystal Clear Phone Model Catalogue</h2>
+<p class="muted">Add models by brand. Put one model per line. These additions appear in both ₹199 and ₹399 Crystal Clear selectors. Keep the brand spelling consistent with the storefront list.</p>
+<form id="crystalModelsForm">
+<label>Brand and models</label>
+<textarea id="crystalModelsText" rows="14" placeholder="Vivo: Y22&#10;Samsung: Galaxy A07 5G&#10;OPPO: Reno 15"></textarea>
+<div class="muted">Format: Brand: Model. Separate models with commas or put one model on each line. Existing built-in models remain available.</div>
+<div class="actions"><button id="saveCrystalModelsBtn">Save Phone Models</button></div>
+</form></div>
+</section>
+
 <section id="tab-free-tempered" class="panel">
 <div class="card"><h2>Free Tempered Glass Gift Images</h2>
 <p class="muted">Upload the two tempered glass varieties included as a free gift with an order. These images are saved in site settings so you can manage them here.</p>
@@ -241,7 +253,7 @@ async function showApp(user){
  await requireAdmin(user);currentUser=user;
  $("adminEmail").textContent=user.email||"Admin";
  $("loginCard").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
- await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadVideoSection(),loadMagSafeButtonImages(),loadFreeTemperedImages()]);
+ await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadVideoSection(),loadMagSafeButtonImages(),loadFreeTemperedImages(),loadCrystalPhoneModels()]);
 }
 function clearProduct(){
  $("productForm").reset();$("productId").value="";$("pStock").value=0;$("pUnlimitedStock").checked=false;$("pStock").disabled=false;$("pSort").value=0;$("pActive").checked=true;$("pPrimaryVariant").checked=true;$("pDesignGroup").value="";
@@ -401,6 +413,30 @@ function renderMagSafeButtonImagePreviews(){
  $("withMagSafeImagePreview").innerHTML=withUrl?'<img src="'+esc(withUrl)+'" alt="With MagSafe preview" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #2585f5">':'No image uploaded.';
  $("withoutMagSafeImagePreview").innerHTML=withoutUrl?'<img src="'+esc(withoutUrl)+'" alt="Without MagSafe preview" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #2585f5">':'No image uploaded.';
 }
+let currentCrystalPhoneModels={};
+async function loadCrystalPhoneModels(){
+ try{
+  const settings=await readSiteSettings();
+  currentCrystalPhoneModels=settings.crystal_phone_models||{};
+  $('crystalModelsText').value=Object.entries(currentCrystalPhoneModels).map(([brand,models])=>brand+': '+(models||[]).join(', ')).join('\\n');
+ }catch(error){note('Phone model catalogue load error: '+error.message,'error');}
+}
+$('crystalModelsForm').onsubmit=async e=>{
+ e.preventDefault();const btn=$('saveCrystalModelsBtn');btn.disabled=true;
+ try{
+  const parsed={};
+  $('crystalModelsText').value.split(/\\r?\\n/).forEach(line=>{
+   const at=line.indexOf(':');if(at<1)return;
+   const brand=line.slice(0,at).trim(),models=line.slice(at+1).split(',').map(x=>x.trim()).filter(Boolean);
+   if(brand&&models.length)parsed[brand]=[...new Set([...(parsed[brand]||[]),...models])];
+  });
+  const settings=await readSiteSettings();settings.crystal_phone_models=parsed;
+  const result=await db.from('site_settings').upsert({id:1,settings,updated_at:new Date().toISOString()},{onConflict:'id'});
+  if(result.error)throw result.error;
+  currentCrystalPhoneModels=parsed;note('Crystal Clear phone models saved. Refresh the storefront to see updates.','success');
+ }catch(error){note(error.message||String(error),'error');}
+ finally{btn.disabled=false;}
+};
 async function loadMagSafeButtonImages(){
  try{const settings=await readSiteSettings();currentMagSafeButtonImages={with:settings.magsafe_button_images?.with||"",without:settings.magsafe_button_images?.without||""};renderMagSafeButtonImagePreviews();}
  catch(error){note("MagSafe image settings load error: "+error.message,"error");}
@@ -545,7 +581,7 @@ $("loginForm").onsubmit=async e=>{
  finally{btn.disabled=false;}
 };
 $("logout").onclick=async()=>{await db.auth.signOut();currentUser=null;$("app").classList.add("hidden");$("loginCard").classList.remove("hidden");$("logout").classList.add("hidden");};
-$("refreshAll").onclick=async()=>{await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadMagSafeButtonImages(),loadFreeTemperedImages()]);note("All data refreshed.","success");};
+$("refreshAll").onclick=async()=>{await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadMagSafeButtonImages(),loadFreeTemperedImages(),loadCrystalPhoneModels()]);note("All data refreshed.","success");};
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));
  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id==="tab-"+btn.dataset.tab));
