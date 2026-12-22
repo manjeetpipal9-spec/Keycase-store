@@ -1711,7 +1711,7 @@ a.banner-cta,
 
 </main>
 <div id="cartAddedToast" class="kc-cart-added-toast" role="status" aria-live="polite"><span class="kc-toast-bag" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg></span><span><b>Added to cart</b><small>Your cover is in your bag.</small></span></div>
-<button id="kcOrderNow" class="kc-order-now hidden" type="button" aria-label="Order now and open your cart"><span>ORDER NOW</span><small id="kcOrderNowCount">0 ITEMS</small></button>
+<div id="kcOrderNowDock" class="kc-order-now-dock hidden"><button id="kcOrderNow" class="kc-order-now" type="button" aria-label="Order now and open your cart"><span>ORDER NOW</span><small id="kcOrderNowCount">0 ITEMS</small></button><button id="kcOrderNowDismiss" class="kc-order-now-dismiss" type="button" aria-label="Hide Order Now button">×</button></div>
 <section id="cartPanel" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:20;overflow:auto;padding:18px">
 <div><div class="cart-head"><h2>Your Cart & Checkout</h2><div class="cart-actions"><button id="cartClose" type="button" class="cart-close">CLOSE ✕</button></div></div><div class="cart-body">
 <div id="freeTemperedGiftBox" class="kc-free-tempered-gift" hidden>
@@ -2000,7 +2000,7 @@ function renderDeviceFinder(){
 }
 $('search').addEventListener('input',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.querySelectorAll('[data-collection-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.collectionNav;if(k==='crystal'){openCollectionTarget('#crystal-case');return}activeSectionFilter=k;activeCategoryFilter='';$('search').value='';$('brand').value='';$('catalogueToolbar').classList.remove('hidden');$('catalogueHeading').classList.remove('hidden');$('products').classList.remove('hidden');renderProducts();$('catalogueHeading').scrollIntoView({behavior:'smooth',block:'start'})}));
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-crystal-filter][data-price]');if(!b)return;e.preventDefault();const price=Number(b.dataset.price),section=b.closest('.kc-variant-section');if(!section)return;section.querySelectorAll('button[data-crystal-filter]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false')});const brand=$('crystal'+price+'Brand'),model=$('crystal'+price+'Model'),result=$('crystal'+price+'Products');if(brand&&model){brand.value='';brand.disabled=false;model.innerHTML='<option value="">Model</option>';model.value='';model.disabled=true;}if(result){result.innerHTML='<small>'+(b.dataset.crystalFilter==='with'?'With MagSafe':'Without MagSafe')+' selected. Now choose your phone brand and model.</small>';if(price===399){const tabs=section.querySelector('.kc-variant-tabs');if(tabs)tabs.insertAdjacentElement('afterend',result);}}});$('brand').addEventListener('change',()=>{activeSectionFilter='';activeCategoryFilter='';renderProducts()});document.addEventListener('click',e=>{const shop=e.target.closest('[data-shop-section],[data-shop-category]');if(!shop)return;if(String(shop.dataset.shopCategory||shop.textContent||'').toLowerCase().includes('crystal clear')){$('crystalClearSection').scrollIntoView({behavior:'smooth',block:'start'});return}activeSectionFilter=shop.dataset.shopSection||'';activeCategoryFilter=shop.dataset.shopCategory||'';$('brand').value='';$('search').value='';renderProducts();$('products').scrollIntoView({behavior:'smooth',block:'start'});});$('clearProductFilter').onclick=()=>{activeSectionFilter='';activeCategoryFilter='';$('brand').value='';$('search').value='';renderProducts()};$('year').textContent=new Date().getFullYear();let cart=[];try{const savedCart=localStorage.getItem('keycase_cart')||sessionStorage.getItem('keycase_cart')||'[]';const parsedCart=JSON.parse(savedCart);cart=Array.isArray(parsedCart)?parsedCart:[]}catch(error){cart=[]}
-function updateOrderNow(){const button=$('kcOrderNow');if(!button)return;const count=cart.reduce((n,x)=>n+Number(x.quantity||0),0);$('kcOrderNowCount').textContent=count+' '+(count===1?'ITEM':'ITEMS');button.classList.toggle('hidden',!count||!$('cartPanel').classList.contains('hidden'));}
+function updateOrderNow(){const button=$('kcOrderNow'),dock=$('kcOrderNowDock');if(!button||!dock)return;const count=cart.reduce((n,x)=>n+Number(x.quantity||0),0);$('kcOrderNowCount').textContent=count+' '+(count===1?'ITEM':'ITEMS');const dismissed=localStorage.getItem('kc_order_now_dismissed')==='1';dock.classList.toggle('hidden',!count||!$('cartPanel').classList.contains('hidden')||dismissed);}
 function saveCart(){const saved=JSON.stringify(cart);try{localStorage.setItem('keycase_cart',saved)}catch(error){}sessionStorage.setItem('keycase_cart',saved);$('cartCount').textContent=cart.reduce((n,x)=>n+x.quantity,0);renderCart();updateOrderNow()}
 let cartToastTimer;function showCartAdded(){const toast=$('cartAddedToast');if(!toast)return;toast.classList.add('show');clearTimeout(cartToastTimer);cartToastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
 function cartKey(x){return String(x.product_id)+"|"+String(x.selected_brand||"")+"|"+String(x.selected_model||"")+"|"+String(x.magsafe_option||"");}
@@ -2251,6 +2251,28 @@ body.kc-crystal399-page .kc-delivery-truck{display:inline-block!important;transf
 @keyframes kcLogoBulbBlink{from{opacity:.5}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.kc-top-bulb-lights circle{animation:none}}
 </style>
+
+
+<style id="kc-order-now-drag-and-dismiss">
+#kcOrderNowDock{position:fixed;left:50%;bottom:24px;right:auto;top:auto;z-index:900;display:flex;align-items:flex-start;gap:5px;width:max-content;max-width:calc(100vw - 20px);transform:translateX(-50%);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#kcOrderNowDock.dragging{cursor:grabbing}
+#kcOrderNowDock.hidden{display:none!important}
+#kcOrderNowDock #kcOrderNow{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;touch-action:none}
+#kcOrderNowDismiss{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;padding:0;border:1px solid #fff;border-radius:50%;background:#222;color:#fff;font-size:19px;line-height:1;box-shadow:0 2px 8px #0004;cursor:pointer;touch-action:manipulation}
+@media(max-width:650px){#kcOrderNowDock{left:auto;right:12px;bottom:86px;transform:none}#kcOrderNowDock #kcOrderNow{min-width:142px!important;max-width:calc(100vw - 45px)!important;padding:10px 13px!important;gap:7px!important;font-size:11px!important}}
+</style>
+<script id="kc-order-now-user-controls">
+(()=>{const dock=document.getElementById('kcOrderNowDock'),btn=document.getElementById('kcOrderNow'),close=document.getElementById('kcOrderNowDismiss');if(!dock||!btn||!close)return;
+const key='kc_order_now_position_v1';let moved=false,startX=0,startY=0,startLeft=0,startTop=0,pointerId=null;
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){dock.style.left=Math.max(0,Math.min(innerWidth-dock.offsetWidth,saved.left))+'px';dock.style.top=Math.max(0,Math.min(innerHeight-dock.offsetHeight,saved.top))+'px';dock.style.right='auto';dock.style.bottom='auto';dock.style.transform='none'}}catch(e){}
+dock.addEventListener('pointerdown',e=>{if(e.target===close)return;pointerId=e.pointerId;moved=false;startX=e.clientX;startY=e.clientY;const r=dock.getBoundingClientRect();startLeft=r.left;startTop=r.top;dock.setPointerCapture(pointerId);});
+dock.addEventListener('pointermove',e=>{if(pointerId!==e.pointerId)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(!moved)return;const x=Math.max(0,Math.min(innerWidth-dock.offsetWidth,startLeft+dx)),y=Math.max(0,Math.min(innerHeight-dock.offsetHeight,startTop+dy));dock.style.left=x+'px';dock.style.top=y+'px';dock.style.right='auto';dock.style.bottom='auto';dock.style.transform='none';});
+const finish=e=>{if(pointerId!==e.pointerId)return;if(moved){try{const r=dock.getBoundingClientRect();localStorage.setItem(key,JSON.stringify({left:r.left,top:r.top}))}catch(err){}btn.dataset.dragged='1';setTimeout(()=>delete btn.dataset.dragged,250)}pointerId=null;};
+dock.addEventListener('pointerup',finish);dock.addEventListener('pointercancel',finish);
+btn.addEventListener('click',e=>{if(btn.dataset.dragged==='1'){e.preventDefault();e.stopImmediatePropagation();delete btn.dataset.dragged}});
+close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{localStorage.setItem('kc_order_now_dismissed','1')}catch(err){}dock.classList.add('hidden')});
+})();
+</script>
 
 </body>
 </html>
