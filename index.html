@@ -1866,8 +1866,8 @@ function productCard(p){
 function renderDesignVariants(main){
  const variants=products.filter(p=>main.design_group_id?p.design_group_id===main.design_group_id:String(p.id)===String(main.id)).sort((a,b)=>(a.is_primary_variant===false?1:0)-(b.is_primary_variant===false?1:0)||Number(a.sort_order||0)-Number(b.sort_order||0));
  $('designModalTitle').textContent=main.name||'Choose your color';
- $('designModalSub').textContent='Each photo shows a different cover color. Choose your preferred color and tap Add to Cart below that photo.';
- $('designVariants').innerHTML=variants.map(v=>{const img=imageOf(v);return '<article class="design-variant-card">'+(img?'<img src="'+esc(img)+'" alt="'+esc(v.variant_color||v.name)+'" data-add="'+esc(v.id)+'" style="cursor:pointer" loading="lazy">':'<div class="photo"><div class="kc-art gold"></div></div>')+'<div class="design-variant-info"><b>'+esc(v.variant_color||'Default color')+'</b><div class="models">'+esc(v.name||'Phone cover')+'</div><strong>'+money(v.price)+'</strong><button type="button" class="design-main-cta" data-add="'+esc(v.id)+'">ADD TO CART</button></div></article>'}).join('')||'<div class="empty">No color variants are available for this design yet.</div>';
+ $('designModalSub').textContent='Choose your preferred cover color, then tap CHECKOUT to continue.';
+ $('designVariants').innerHTML=variants.map(v=>{const img=imageOf(v);return '<article class="design-variant-card">'+(img?'<img src="'+esc(img)+'" alt="'+esc(v.variant_color||v.name)+'" data-add="'+esc(v.id)+'" style="cursor:pointer" loading="lazy">':'<div class="photo"><div class="kc-art gold"></div></div>')+'<div class="design-variant-info"><b>'+esc(v.variant_color||'Default color')+'</b><div class="models">'+esc(v.name||'Phone cover')+'</div><strong>'+money(v.price)+'</strong><button type="button" class="design-main-cta" data-design-checkout="'+esc(v.id)+'">CHECKOUT</button></div></article>'}).join('')||'<div class="empty">No color variants are available for this design yet.</div>';
  $('designModal').classList.remove('hidden');
 }
 $('designModalClose').onclick=()=>$('designModal').classList.add('hidden');
@@ -2139,6 +2139,8 @@ function renderCart(){
 function openCart(){$('cartPanel').classList.remove('hidden');renderCart();updateOrderNow()}
 saveCart();$('cartOpen').onclick=openCart;$('kcOrderNow').onclick=openCart;function closeCart(){$('cartPanel').classList.add('hidden');updateOrderNow()}$('cartClose').onclick=closeCart;$('cartPanel').addEventListener('click',e=>{if(e.target===$('cartPanel'))closeCart()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cartPanel').classList.contains('hidden'))closeCart();if(e.key==='Escape')$('designModal').classList.add('hidden')});
 document.addEventListener('click',e=>{
+ const designCheckout=e.target.closest('[data-design-checkout]');
+ if(designCheckout){const p=products.find(x=>String(x.id)===String(designCheckout.dataset.designCheckout));if(!p)return;const found=cart.find(x=>cartKey(x)===cartKey({product_id:p.id}));if(found)found.quantity++;else cart.push({product_id:p.id,quantity:1});saveCart();$('designModal').classList.add('hidden');openCart();return;}
  const crystalAdd=e.target.closest('[data-crystal-add]');
  if(crystalAdd){const p=products.find(x=>String(x.id)===String(crystalAdd.dataset.crystalAdd));if(!p)return;const item={product_id:p.id,quantity:1,selected_brand:crystalAdd.dataset.crystalBrand,selected_model:crystalAdd.dataset.crystalModel,magsafe_option:crystalAdd.dataset.crystalMag};const found=cart.find(x=>cartKey(x)===cartKey(item));if(found)found.quantity++;else cart.push(item);saveCart();showCartAdded();return;}
  const keyed=e.target.closest('[data-plus-key],[data-minus-key]');
