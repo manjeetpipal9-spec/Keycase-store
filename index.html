@@ -3549,3 +3549,50 @@ body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-track > .kc-phot
 /* Keep the color-selection modal CHECKOUT button blue. */
 .design-main-cta{background-color:#1877F2!important;}
 </style>
+
+<style id="kc-magsafe-shared-final-199-399">
+/* One shared MagSafe button treatment for ₹199 and ₹399, including future admin-uploaded images. */
+/* Keep each product's existing button dimensions and shape; remove all blue/default emphasis. */
+html body button.kc-variant-tab[data-price="199"],
+html body button.kc-variant-tab[data-price="399"]{
+  box-sizing:border-box!important;
+  border:2px solid transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:#fff!important;
+  color:#222!important;
+  filter:none!important;
+  transform:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+html body button.kc-variant-tab[data-price="199"]:not(.active),
+html body button.kc-variant-tab[data-price="399"]:not(.active),
+html body button.kc-variant-tab[data-price="199"]:not(.active):hover,
+html body button.kc-variant-tab[data-price="399"]:not(.active):hover,
+html body button.kc-variant-tab[data-price="199"]:not(.active):focus,
+html body button.kc-variant-tab[data-price="399"]:not(.active):focus,
+html body button.kc-variant-tab[data-price="199"]:not(.active):focus-visible,
+html body button.kc-variant-tab[data-price="399"]:not(.active):focus-visible{
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:#fff!important;
+  color:#222!important;
+}
+html body button.kc-variant-tab[data-price="199"].active,
+html body button.kc-variant-tab[data-price="399"].active{
+  border:2px solid #FFB36B!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:#fff!important;
+  color:#222!important;
+  filter:none!important;
+  transform:none!important;
+}
+/* Uploaded button photos inherit the same clean, borderless treatment in both products. */
+html body button.kc-variant-tab[data-price="199"] .kc-variant-image,
+html body button.kc-variant-tab[data-price="399"] .kc-variant-image{
+  outline:0!important;
+  box-shadow:none!important;
+}
+</style>
