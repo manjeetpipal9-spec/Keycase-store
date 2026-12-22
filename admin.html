@@ -418,14 +418,14 @@ async function loadCrystalPhoneModels(){
  try{
   const settings=await readSiteSettings();
   currentCrystalPhoneModels=settings.crystal_phone_models||{};
-  $('crystalModelsText').value=Object.entries(currentCrystalPhoneModels).map(([brand,models])=>brand+': '+(models||[]).join(', ')).join('\\n');
+  $('crystalModelsText').value=Object.entries(currentCrystalPhoneModels).map(([brand,models])=>brand+': '+(models||[]).join(', ')).join('\n');
  }catch(error){note('Phone model catalogue load error: '+error.message,'error');}
 }
 $('crystalModelsForm').onsubmit=async e=>{
  e.preventDefault();const btn=$('saveCrystalModelsBtn');btn.disabled=true;
  try{
   const parsed={};
-  $('crystalModelsText').value.split(/\\r?\\n/).forEach(line=>{
+  $('crystalModelsText').value.split(/\r?\n/).forEach(line=>{
    const at=line.indexOf(':');if(at<1)return;
    const brand=line.slice(0,at).trim(),models=line.slice(at+1).split(',').map(x=>x.trim()).filter(Boolean);
    if(brand&&models.length)parsed[brand]=[...new Set([...(parsed[brand]||[]),...models])];
