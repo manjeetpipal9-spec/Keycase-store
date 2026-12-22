@@ -1968,11 +1968,13 @@ function setupCrystalPickers(){
    });
   });
   brand.value='';
-  brand.disabled=true;
+  /* Keep Brand available first; show the MagSafe-first instruction only
+     when the shopper tries to open/select a brand. */
+  brand.disabled=false;
   model.innerHTML='<option value="">Model</option>';
   model.value='';
   model.disabled=true;
-  result.innerHTML='<small>First choose With MagSafe or Without MagSafe.</small>';
+  result.innerHTML='<small>Choose your phone brand.</small>';
   const requireMagSafeFirst=()=>{
    if(variantButtons.some(button=>button.classList.contains('active')))return true;
    result.innerHTML='<small>Choose MagSafe or Without MagSafe first.</small>';
@@ -1991,8 +1993,8 @@ function setupCrystalPickers(){
   brand.onchange=()=>{
    if(!variantButtons.some(button=>button.classList.contains('active'))){
     brand.value='';
-    brand.disabled=true;
-    result.innerHTML='<small>First choose With MagSafe or Without MagSafe.</small>';
+    brand.disabled=false;
+    result.innerHTML='<small>Choose With MagSafe or Without MagSafe first, then select your brand.</small>';
     return;
    }
    const chosen=brand.value,known=CRYSTAL_PHONE_MODELS[chosen]||[];
