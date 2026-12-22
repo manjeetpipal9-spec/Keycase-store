@@ -2208,7 +2208,7 @@ saveCart();checkPaymentReturn();
 setupCrystalPickers();
 loadMagSafeButtonImages();
 loadFreeTemperedGiftOptions();
-Promise.all([loadBanners(),loadProducts(),loadCategories()]);
+Promise.all([loadBanners(),loadProducts(),loadCategories()]).then(()=>loadMagSafeButtonImages()).catch(error=>console.warn('Final MagSafe button image refresh failed:',error.message));
 })();
 </script>
 <style id="kc-white-selector-and-magsafe">
