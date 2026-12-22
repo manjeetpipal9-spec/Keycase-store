@@ -2485,6 +2485,74 @@ close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{lo
 }
 </style>
 
+
+<style id="kc-magsafe-shape-specificity-final-fix">
+/* Force the approved square/rounded-square MagSafe buttons on both product pages, overriding older circular styles. */
+html body.kc-crystal399-page .kc-variant-tabs,
+html body #crystalClearSection .kc-variant-tabs,
+html body #crystalPremiumSection .kc-variant-tabs{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:10px!important;margin:15px 0!important;padding:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+}
+html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab,
+html body #crystalClearSection .kc-variant-tabs .kc-variant-tab,
+html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab{
+  box-sizing:border-box!important;display:flex!important;flex:0 0 85px!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;width:85px!important;min-width:85px!important;max-width:85px!important;
+  height:85px!important;min-height:85px!important;max-height:85px!important;padding:5px!important;
+  overflow:hidden!important;border:1px solid #1268cf!important;border-radius:8px!important;
+  background:#fff!important;color:#1268cf!important;font-size:11px!important;line-height:1.1!important;
+  letter-spacing:0!important;white-space:normal!important;box-shadow:none!important;
+}
+html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-variant-image,
+html body #crystalClearSection .kc-variant-tabs .kc-variant-tab .kc-variant-image,
+html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab .kc-variant-image{
+  display:block!important;flex:0 0 45px!important;width:45px!important;height:45px!important;
+  max-width:45px!important;max-height:45px!important;border-radius:4px!important;
+  object-fit:contain!important;border:0!important;
+}
+html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab svg,
+html body #crystalClearSection .kc-variant-tabs .kc-variant-tab svg,
+html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab svg{
+  display:block!important;flex:0 0 45px!important;width:45px!important;height:45px!important;
+}
+html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab span,
+html body #crystalClearSection .kc-variant-tabs .kc-variant-tab span,
+html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab span{
+  display:block!important;font-size:11px!important;line-height:1.1!important;white-space:nowrap!important;
+}
+html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab.active,
+html body #crystalClearSection .kc-variant-tabs .kc-variant-tab.active,
+html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab.active{
+  background:#1268cf!important;color:#fff!important;border-color:#0757b8!important;
+  box-shadow:0 3px 10px rgba(18,104,207,.22)!important;
+}
+@media(min-width:651px){
+  html body.kc-crystal399-page .kc-variant-tabs{gap:12px!important}
+  html body #crystalClearSection .kc-variant-tabs,
+  html body #crystalPremiumSection .kc-variant-tabs{gap:12px!important}
+  html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab,
+  html body #crystalClearSection .kc-variant-tabs .kc-variant-tab,
+  html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab{
+    flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important;
+    height:100px!important;min-height:100px!important;max-height:100px!important;gap:5px!important;font-size:12px!important;
+  }
+  html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab .kc-variant-image,
+  html body #crystalClearSection .kc-variant-tabs .kc-variant-tab .kc-variant-image,
+  html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab .kc-variant-image,
+  html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab svg,
+  html body #crystalClearSection .kc-variant-tabs .kc-variant-tab svg,
+  html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab svg{
+    flex-basis:55px!important;width:55px!important;height:55px!important;max-width:55px!important;max-height:55px!important;
+  }
+  html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab span,
+  html body #crystalClearSection .kc-variant-tabs .kc-variant-tab span,
+  html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab span{font-size:12px!important}
+}
+</style>
+
 </body>
 </html>
 
