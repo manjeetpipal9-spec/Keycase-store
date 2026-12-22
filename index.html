@@ -1539,6 +1539,29 @@ a.banner-cta,
 .kc-free-tempered-option strong{font-size:13px}
 @media(max-width:420px){.kc-free-tempered-options{gap:7px}.kc-free-tempered-option{padding:6px}}
 </style>
+
+<style id="kc-email-otp-profile">
+.kc-profile-open{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:#fff;cursor:pointer}
+.kc-profile-open svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kc-profile-open:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kc-profile-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:16px;background:#0009}
+.kc-profile-overlay[hidden]{display:none!important}
+.kc-profile-card{width:min(100%,440px);max-height:88dvh;overflow:auto;background:#fff;color:#1f2937;padding:22px;box-shadow:0 18px 55px #0004}
+.kc-profile-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.kc-profile-head h2{margin:0;font:26px Georgia,serif;color:#111827}
+.kc-profile-close{border:0;background:#f3f4f6;color:#111827;padding:8px 12px;cursor:pointer}
+.kc-profile-card label{display:block;margin:12px 0 6px;font-weight:700;font-size:12px}
+.kc-profile-card input{display:block;width:100%;height:44px;padding:0 12px;border:1px solid #d1d5db;background:#fff;color:#111827}
+.kc-profile-primary{width:100%;min-height:44px;margin-top:14px;border:0;background:#ff9900;color:#fff;font-weight:800;cursor:pointer}
+.kc-profile-secondary{width:100%;min-height:42px;margin-top:9px;border:1px solid #d1d5db;background:#fff;color:#111827;font-weight:700;cursor:pointer}
+.kc-profile-message{margin:12px 0 0;padding:10px;background:#f3f4f6;color:#374151;font-size:12px;line-height:1.5}
+.kc-profile-order{padding:12px 0;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.55}
+.kc-profile-order strong{color:#111827}
+.kc-profile-muted{color:#6b7280;font-size:12px;line-height:1.6}
+.kc-profile-orders{margin-top:14px}
+@media(max-width:650px){.kc-header-tools{gap:10px}.kc-profile-open{width:29px;height:32px}.kc-profile-open svg{width:22px;height:22px}.kc-profile-card{padding:18px}}
+</style>
+
 </head>
 <body>
 <header class="kc-header">
@@ -1547,7 +1570,7 @@ a.banner-cta,
   <button type="button" id="kcMenuToggle" class="kc-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="kcMenuOverlay"><span></span><span></span><span></span></button>
   <div class="kc-header-search"><a class="kc-icon-link" href="#search" aria-label="Search">⌕</a></div>
   <a class="logo" href="/">KEYCASE<span>.</span>STORE</a>
-  <div class="kc-header-tools"><button id="cartOpen" class="kc-bag" aria-label="Open shopping cart"><span class="kc-cartcase-wrap"><svg class="kc-cartcase-icon kc-santa-sack-icon" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><path d="M10 9c1.5 2 10.5 2 12 0l-2.2 4.1c5.1 3.1 8 7.7 7.3 13.1-.5 4.2-4.8 6.2-11.1 6.2S5.4 30.4 4.9 26.2c-.7-5.4 2.2-10 7.3-13.1L10 9Z" fill="#b51f2b" stroke="#fff" stroke-width="1.5"/><path d="M10 9c2.5 2.2 9.5 2.2 12 0M13 8c-1.8-2.1-.8-4.4 1.7-4.4 1.2 0 2 .8 2.1 1.8.4-2.3 3.8-2.1 4.2.1.3 1.6-1 2.7-2.2 3.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 20.5c2.3-2.1 6.7-2.1 9 0v5.7h-9z" fill="#f4c76b" stroke="#fff" stroke-width="1.1"/><path d="M16 20.5v5.7m-4.5-3h9" stroke="#8f1717" stroke-width="1.1"/><path d="m8 15-1.3 1.3m17.3-1.3 1.3 1.3" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span id="cartCount">0</span></span></button></div>
+  <div class="kc-header-tools"><button id="cartOpen" class="kc-bag" aria-label="Open shopping cart"><span class="kc-cartcase-wrap"><svg class="kc-cartcase-icon kc-santa-sack-icon" viewBox="0 0 32 34" aria-hidden="true" focusable="false"><path d="M10 9c1.5 2 10.5 2 12 0l-2.2 4.1c5.1 3.1 8 7.7 7.3 13.1-.5 4.2-4.8 6.2-11.1 6.2S5.4 30.4 4.9 26.2c-.7-5.4 2.2-10 7.3-13.1L10 9Z" fill="#b51f2b" stroke="#fff" stroke-width="1.5"/><path d="M10 9c2.5 2.2 9.5 2.2 12 0M13 8c-1.8-2.1-.8-4.4 1.7-4.4 1.2 0 2 .8 2.1 1.8.4-2.3 3.8-2.1 4.2.1.3 1.6-1 2.7-2.2 3.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 20.5c2.3-2.1 6.7-2.1 9 0v5.7h-9z" fill="#f4c76b" stroke="#fff" stroke-width="1.1"/><path d="M16 20.5v5.7m-4.5-3h9" stroke="#8f1717" stroke-width="1.1"/><path d="m8 15-1.3 1.3m17.3-1.3 1.3 1.3" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span id="cartCount">0</span></span></button><button type="button" id="kcProfileOpen" class="kc-profile-open" aria-label="My Profile" title="My Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.7-3.5 3.2-5.3 7.2-5.3s6.5 1.8 7.2 5.3"/></svg></button></div>
  </div>
  <span class="kc-santa-logo-run" aria-hidden="true"><svg class="kc-sleigh-art" viewBox="0 0 300 80" width="220" height="59" xmlns="http://www.w3.org/2000/svg"><g stroke-linecap="round" stroke-linejoin="round">
 <g class="kc-under-sleigh-speed-powder" aria-hidden="true">
@@ -1725,7 +1748,7 @@ a.banner-cta,
 <form id="checkoutForm">
 <label style="display:block;margin:10px 0 5px">Full Name *</label><input id="checkoutName" required style="width:100%;padding:11px;border:1px solid #ddd">
 <label style="display:block;margin:10px 0 5px">Mobile Number *</label><input id="checkoutPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" style="width:100%;padding:11px;border:1px solid #ddd">
-<label style="display:block;margin:10px 0 5px">Email (optional)</label><input id="checkoutEmail" type="email" style="width:100%;padding:11px;border:1px solid #ddd">
+<label style="display:block;margin:10px 0 5px">Google Account Email</label><input id="checkoutEmail" type="email" readonly aria-readonly="true" autocomplete="email" placeholder="Sign in with Google to add your email" style="width:100%;padding:11px;border:1px solid #ddd;background:#f7f7f7">
 <label style="display:block;margin:10px 0 5px">Full Delivery Address *</label><textarea id="checkoutAddress" required rows="3" style="width:100%;padding:11px;border:1px solid #ddd"></textarea>
 <label style="display:block;margin:10px 0 5px">PIN Code *</label><input id="checkoutPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Enter 6-digit PIN Code" style="width:100%;padding:11px;border:1px solid #ddd">
 
@@ -1733,6 +1756,24 @@ a.banner-cta,
 <div id="checkoutMessage" class="notice hidden"></div><div class="cart-pay-wrap"><button id="checkoutPay" type="submit" class="add" style="margin-top:12px">CONTINUE TO SECURE PAYMENT</button><p style="font-size:12px;color:#777">Final prices and stock are checked securely before payment.</p></div>
 </form></div></div></section>
 <section id="designModal" class="design-modal hidden" aria-modal="true" role="dialog" aria-label="Choose a color"><div class="design-modal-inner"><div class="design-modal-head"><div><h2 id="designModalTitle">Choose your color</h2><p id="designModalSub" class="design-modal-sub"></p></div><button type="button" id="designModalClose" class="design-modal-close">CLOSE ✕</button></div><div id="designVariants" class="design-variants-grid"></div></div></section>
+
+<section id="kcProfileOverlay" class="kc-profile-overlay" hidden aria-hidden="true">
+ <div class="kc-profile-card" role="dialog" aria-modal="true" aria-labelledby="kcProfileTitle">
+  <div class="kc-profile-head"><h2 id="kcProfileTitle">My Profile</h2><button type="button" id="kcProfileClose" class="kc-profile-close">CLOSE ✕</button></div>
+  <div id="kcProfileLogin">
+   <p class="kc-profile-muted">Choose your existing Google account to sign in securely. This device will remember your login.</p>
+   <button type="button" id="kcProfileGoogleButton" class="kc-profile-primary">CONTINUE WITH GOOGLE</button>
+  </div>
+  <div id="kcProfileAccount" hidden>
+   <p class="kc-profile-muted">Signed in as</p><p id="kcProfileSignedEmail" style="font-weight:800;overflow-wrap:anywhere"></p>
+   <button type="button" id="kcProfileOrdersButton" class="kc-profile-primary">MY ORDERS</button>
+   <div id="kcProfileOrders" class="kc-profile-orders" hidden></div>
+   <button type="button" id="kcProfileSignOut" class="kc-profile-secondary">SIGN OUT</button>
+  </div>
+  <div id="kcProfileMessage" class="kc-profile-message" role="status" aria-live="polite" hidden></div>
+ </div>
+</section>
+
 <footer class="footer"><nav class="kc-footer-links" aria-label="Helpful links"><a href="/crystal-clear">CRYSTAL CLEAR GUIDE</a><a href="#crystalClearSection">SHOP CRYSTAL CLEAR</a><a href="#crystalPremiumSection">ANTI-YELLOW COLLECTION</a><a href="#shopping-faq">SHOPPING FAQ</a></nav>© <span id="year"></span> KEYCASE.STORE · <a href="https://wa.me/" target="_blank" rel="noopener">Customer support</a></footer>
 <script>
 (()=>{
@@ -1742,7 +1783,65 @@ const SUPABASE_KEY='sb_publishable_iPQiqgg3q-bFS6DbfCD9Zw_EJtt388B';
 const isCrystal399Page=new URLSearchParams(location.search).get('view')==='crystal399';
 if(isCrystal399Page)document.body.classList.add('kc-crystal399-page');
 function openCrystal399Page(){location.href='/?view=crystal399'}
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+let kcProfileSession=null;
+const kcProfileOverlay=document.getElementById('kcProfileOverlay');
+const kcProfileMessage=document.getElementById('kcProfileMessage');
+const kcProfileLogin=document.getElementById('kcProfileLogin');
+const kcProfileAccount=document.getElementById('kcProfileAccount');
+function kcProfileMsg(message,show=true){if(!kcProfileMessage)return;kcProfileMessage.textContent=message||'';kcProfileMessage.hidden=!show;}
+function kcProfileOpen(){kcProfileOverlay.hidden=false;kcProfileOverlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';kcProfileMsg('');kcProfileRender();}
+function kcProfileClose(){kcProfileOverlay.hidden=true;kcProfileOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function kcProfileRender(){
+ const signedIn=!!kcProfileSession?.user;
+ kcProfileLogin.hidden=signedIn;kcProfileAccount.hidden=!signedIn;
+ if(signedIn){document.getElementById('kcProfileSignedEmail').textContent=kcProfileSession.user.email||'';const emailField=document.getElementById('checkoutEmail');if(emailField){emailField.value=kcProfileSession.user.email||'';emailField.readOnly=true;emailField.required=true;emailField.setAttribute('aria-readonly','true');emailField.placeholder='Verified Google account email';}}
+ else{const emailField=document.getElementById('checkoutEmail');if(emailField){emailField.value='';emailField.readOnly=true;emailField.required=false;emailField.setAttribute('aria-readonly','true');emailField.placeholder='Sign in with Google to add your email';}}
+}
+function kcProfileEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('kcProfileOpen').addEventListener('click',kcProfileOpen);
+document.getElementById('kcProfileClose').addEventListener('click',kcProfileClose);
+kcProfileOverlay.addEventListener('click',e=>{if(e.target===kcProfileOverlay)kcProfileClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kcProfileOverlay.hidden)kcProfileClose();});
+async function kcProfileGoogleSignIn(){
+ const button=document.getElementById('kcProfileGoogleButton');
+ button.disabled=true;kcProfileMsg('Connecting to Google…');
+ try{
+  const {error}=await db.auth.signInWithOAuth({
+   provider:'google',
+   options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account'}}
+  });
+  if(error)throw error;
+ }catch(error){kcProfileMsg(error.message||'Google sign-in could not start. Please try again.');button.disabled=false;}
+}
+document.getElementById('kcProfileGoogleButton').addEventListener('click',kcProfileGoogleSignIn);
+document.getElementById('kcProfileOrdersButton').addEventListener('click',async()=>{
+ const area=document.getElementById('kcProfileOrders');const button=document.getElementById('kcProfileOrdersButton');
+ if(!kcProfileSession?.access_token){kcProfileMsg('Please sign in again to view your orders.');return;}
+ button.disabled=true;area.hidden=false;area.innerHTML='<p class="kc-profile-muted">Loading your orders…</p>';
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+kcProfileSession.access_token},body:JSON.stringify({action:'my_orders'})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'Your orders could not be loaded.');
+  const orders=Array.isArray(result.orders)?result.orders:[];
+  if(!orders.length){area.innerHTML='<p class="kc-profile-muted">No orders were found for this email address yet. Orders placed as a guest with a different or blank email will not appear here.</p>';return;}
+  area.innerHTML=orders.map(order=>{
+   const date=order.created_at?new Date(order.created_at).toLocaleString('en-IN'):'';
+   const items=Array.isArray(order.items)?order.items.map(item=>(item.name||'Product')+' × '+(item.qty||item.quantity||1)).join(', '):'';
+   return '<div class="kc-profile-order"><strong>Order #'+kcProfileEscape(order.id)+'</strong><br>'+kcProfileEscape(date)+'<br>'+kcProfileEscape(items)+'<br><strong>₹'+kcProfileEscape(Number(order.total||0).toLocaleString('en-IN'))+'</strong> · '+kcProfileEscape(order.payment_status||order.status||'Status unavailable')+'</div>';
+  }).join('');
+ }catch(error){area.innerHTML='<p class="kc-profile-muted">'+kcProfileEscape(error.message||'Unable to load orders.')+'</p>';}
+ finally{button.disabled=false;}
+});
+document.getElementById('kcProfileSignOut').addEventListener('click',async()=>{
+ const button=document.getElementById('kcProfileSignOut');button.disabled=true;
+ try{const {error}=await db.auth.signOut();if(error)throw error;kcProfileSession=null;document.getElementById('kcProfileOrders').hidden=true;kcProfileRender();kcProfileMsg('You have been signed out.');}
+ catch(error){kcProfileMsg(error.message||'Could not sign out.');}
+ finally{button.disabled=false;}
+});
+db.auth.getSession().then(({data})=>{kcProfileSession=data?.session||null;kcProfileRender();});
+db.auth.onAuthStateChange((_event,session)=>{kcProfileSession=session;kcProfileRender();});
+
 const $=id=>document.getElementById(id);let products=[],crystal399BannerPhotos=[],crystal399FestiveOfferUrl='';
 const menuOverlay=$('kcMenuOverlay'),menuToggle=$('kcMenuToggle'),menuClose=$('kcMenuClose');
 function setMenuOpen(open){if(!menuOverlay||!menuToggle)return;menuOverlay.classList.toggle('hidden',!open);menuOverlay.setAttribute('aria-hidden',String(!open));menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.style.overflow=open?'hidden':'';}
@@ -2053,9 +2152,24 @@ document.addEventListener('click',e=>{
  saveCart();
 });
 $('checkoutForm').onsubmit=async e=>{
- e.preventDefault();if(!cart.length)return;const btn=$('checkoutPay'),msg=$('checkoutMessage');btn.disabled=true;msg.classList.remove('hidden');msg.textContent='Creating secure order…';
+ e.preventDefault();if(!cart.length)return;
+ const btn=$('checkoutPay'),msg=$('checkoutMessage');
+ let session=kcProfileSession;
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({items:cart,free_tempered_choice:$('freeTemperedChoice')?.value||'',customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:$('checkoutEmail').value.trim(),address:$('checkoutAddress').value.trim(),pincode:$('checkoutPincode').value.trim()}})});
+  const current=await db.auth.getSession();
+  session=current.data?.session||null;
+  kcProfileSession=session;
+ }catch(_error){session=null;}
+ if(!session?.access_token||!session?.user?.email){
+  btn.disabled=false;msg.classList.remove('hidden');msg.textContent='Please sign in with Google before checkout. Your cart will be kept.';
+  kcProfileOpen();kcProfileMsg('Sign in with Google to continue checkout. Your cart will be kept.');
+  return;
+ }
+ const verifiedEmail=String(session.user.email).trim();
+ $('checkoutEmail').value=verifiedEmail;
+ btn.disabled=true;msg.classList.remove('hidden');msg.textContent='Creating secure order…';
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({items:cart,free_tempered_choice:$('freeTemperedChoice')?.value||'',customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:verifiedEmail,address:$('checkoutAddress').value.trim(),pincode:$('checkoutPincode').value.trim()}})});
   const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not create payment order.');
   if(!result.payment_session_id)throw new Error('Payment session missing.');
   const cashfree=Cashfree({mode:result.mode||'production'});
