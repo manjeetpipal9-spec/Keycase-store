@@ -1851,11 +1851,20 @@ function setupCrystalPickers(){
    button.setAttribute('aria-pressed','false');
   });
   brand.value='';
-  brand.disabled=true;
+  brand.disabled=false;
   model.innerHTML='<option value="">Model</option>';
   model.value='';
-  model.disabled=true;
+  model.disabled=false;
   result.innerHTML='<small>First choose With MagSafe or Without MagSafe.</small>';
+  const requireMagSafeFirst=()=>{
+   if(variantButtons.some(button=>button.classList.contains('active')))return true;
+   result.innerHTML='<small>Choose MagSafe or Without MagSafe first.</small>';
+   return false;
+  };
+  brand.addEventListener('click',requireMagSafeFirst);
+  brand.addEventListener('focus',requireMagSafeFirst);
+  model.addEventListener('click',requireMagSafeFirst);
+  model.addEventListener('focus',requireMagSafeFirst);
   const manual=document.createElement('input');
   manual.type='text';manual.id='crystal'+price+'ManualModel';manual.placeholder='Enter your phone model number';manual.autocomplete='off';
   manual.style.cssText='display:none;width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;background:#fff;color:#1f2937;margin-top:8px;border-radius:4px';
@@ -1878,7 +1887,7 @@ function setupCrystalPickers(){
    model.disabled=!chosen;
    result.innerHTML='<small>Now select your exact phone model.</small>';
   };
-  model.onchange=()=>{if(model.value===manualOption){manual.style.display='block';manual.focus();result.innerHTML='<small>Enter your exact phone model number.</small>';return;}manual.style.display='none';manual.value='';result.innerHTML='<small>Phone model selected. Tap ADD TO CART to continue.</small>'};
+  model.onchange=()=>{if(!requireMagSafeFirst()){model.value='';return;}if(model.value===manualOption){manual.style.display='block';manual.focus();result.innerHTML='<small>Enter your exact phone model number.</small>';return;}manual.style.display='none';manual.value='';result.innerHTML='<small>Phone model selected. Tap ADD TO CART to continue.</small>'};
   find.onclick=()=>{
    const selected=variantButtons.find(button=>button.classList.contains('active'));
    if(!selected){
