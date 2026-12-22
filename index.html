@@ -2647,6 +2647,24 @@ html body .kc-variant-tabs .kc-variant-tab .kc-variant-image{
 }
 </style>
 
+
+<style id="kc399-detail-image-only-fix">
+/* On the opened ₹399 product page, show only the uploaded MagSafe/Non-Mag photo inside each choice. */
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-price .kc-variant-tab svg,
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-price .kc-variant-tab .kc-mag-icon,
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-price .kc-variant-tab .kc-mag-logo{
+ display:none!important;
+}
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-price .kc-variant-tab .kc-variant-image:not([hidden]){
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+ flex:0 0 48px!important;object-fit:contain!important;border:0!important;outline:0!important;box-shadow:none!important;
+}
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-price .kc-variant-tab span{
+ display:none!important;
+}
+</style>
+
 </body>
 </html>
 
