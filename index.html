@@ -1748,7 +1748,7 @@ a.banner-cta,
 <form id="checkoutForm">
 <label style="display:block;margin:10px 0 5px">Full Name *</label><input id="checkoutName" required style="width:100%;padding:11px;border:1px solid #ddd">
 <label style="display:block;margin:10px 0 5px">Mobile Number *</label><input id="checkoutPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" style="width:100%;padding:11px;border:1px solid #ddd">
-<label style="display:block;margin:10px 0 5px">Email (optional)</label><input id="checkoutEmail" type="email" style="width:100%;padding:11px;border:1px solid #ddd">
+<label style="display:block;margin:10px 0 5px">Google Account Email</label><input id="checkoutEmail" type="email" readonly aria-readonly="true" autocomplete="email" placeholder="Sign in with Google to add your email" style="width:100%;padding:11px;border:1px solid #ddd;background:#f7f7f7">
 <label style="display:block;margin:10px 0 5px">Full Delivery Address *</label><textarea id="checkoutAddress" required rows="3" style="width:100%;padding:11px;border:1px solid #ddd"></textarea>
 <label style="display:block;margin:10px 0 5px">PIN Code *</label><input id="checkoutPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Enter 6-digit PIN Code" style="width:100%;padding:11px;border:1px solid #ddd">
 
@@ -1796,8 +1796,8 @@ function kcProfileClose(){kcProfileOverlay.hidden=true;kcProfileOverlay.setAttri
 function kcProfileRender(){
  const signedIn=!!kcProfileSession?.user;
  kcProfileLogin.hidden=signedIn;kcProfileAccount.hidden=!signedIn;
- if(signedIn){document.getElementById('kcProfileSignedEmail').textContent=kcProfileSession.user.email||'';const emailField=document.getElementById('checkoutEmail');if(emailField){emailField.value=kcProfileSession.user.email||emailField.value;emailField.readOnly=true;emailField.setAttribute('aria-readonly','true');}}
- else{const emailField=document.getElementById('checkoutEmail');if(emailField){emailField.readOnly=false;emailField.removeAttribute('aria-readonly');}}
+ if(signedIn){document.getElementById('kcProfileSignedEmail').textContent=kcProfileSession.user.email||'';const emailField=document.getElementById('checkoutEmail');if(emailField){emailField.value=kcProfileSession.user.email||'';emailField.readOnly=true;emailField.required=true;emailField.setAttribute('aria-readonly','true');emailField.placeholder='Verified Google account email';}}
+ else{const emailField=document.getElementById('checkoutEmail');if(emailField){emailField.value='';emailField.readOnly=true;emailField.required=false;emailField.setAttribute('aria-readonly','true');emailField.placeholder='Sign in with Google to add your email';}}
 }
 function kcProfileEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('kcProfileOpen').addEventListener('click',kcProfileOpen);
@@ -1835,7 +1835,7 @@ document.getElementById('kcProfileOrdersButton').addEventListener('click',async(
 });
 document.getElementById('kcProfileSignOut').addEventListener('click',async()=>{
  const button=document.getElementById('kcProfileSignOut');button.disabled=true;
- try{const {error}=await db.auth.signOut();if(error)throw error;kcProfileSession=null;document.getElementById('kcProfileOrders').hidden=true;document.getElementById('kcProfileEmail').value='';kcProfileRender();kcProfileMsg('You have been signed out.');}
+ try{const {error}=await db.auth.signOut();if(error)throw error;kcProfileSession=null;document.getElementById('kcProfileOrders').hidden=true;kcProfileRender();kcProfileMsg('You have been signed out.');}
  catch(error){kcProfileMsg(error.message||'Could not sign out.');}
  finally{button.disabled=false;}
 });
@@ -2152,9 +2152,24 @@ document.addEventListener('click',e=>{
  saveCart();
 });
 $('checkoutForm').onsubmit=async e=>{
- e.preventDefault();if(!cart.length)return;const btn=$('checkoutPay'),msg=$('checkoutMessage');btn.disabled=true;msg.classList.remove('hidden');msg.textContent='Creating secure order…';
+ e.preventDefault();if(!cart.length)return;
+ const btn=$('checkoutPay'),msg=$('checkoutMessage');
+ let session=kcProfileSession;
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({items:cart,free_tempered_choice:$('freeTemperedChoice')?.value||'',customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:$('checkoutEmail').value.trim(),address:$('checkoutAddress').value.trim(),pincode:$('checkoutPincode').value.trim()}})});
+  const current=await db.auth.getSession();
+  session=current.data?.session||null;
+  kcProfileSession=session;
+ }catch(_error){session=null;}
+ if(!session?.access_token||!session?.user?.email){
+  btn.disabled=false;msg.classList.remove('hidden');msg.textContent='Please sign in with Google before checkout. Your cart will be kept.';
+  kcProfileOpen();kcProfileMsg('Sign in with Google to continue checkout. Your cart will be kept.');
+  return;
+ }
+ const verifiedEmail=String(session.user.email).trim();
+ $('checkoutEmail').value=verifiedEmail;
+ btn.disabled=true;msg.classList.remove('hidden');msg.textContent='Creating secure order…';
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/create-cashfree-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({items:cart,free_tempered_choice:$('freeTemperedChoice')?.value||'',customer:{name:$('checkoutName').value.trim(),phone:$('checkoutPhone').value.trim(),email:verifiedEmail,address:$('checkoutAddress').value.trim(),pincode:$('checkoutPincode').value.trim()}})});
   const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not create payment order.');
   if(!result.payment_session_id)throw new Error('Payment session missing.');
   const cashfree=Cashfree({mode:result.mode||'production'});
