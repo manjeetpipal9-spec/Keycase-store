@@ -1937,8 +1937,12 @@ async function loadMagSafeButtonImages(){
    const type=button.dataset.crystalFilter,url=images[type]||'';
    const img=button.querySelector('[data-mag-image="'+type+'"]');
    if(!img)return;
-   if(url){img.src=url;img.hidden=false;button.classList.add('has-mag-image');}
-   else{img.removeAttribute('src');img.hidden=true;button.classList.remove('has-mag-image');}
+   if(url){
+    img.src=url;img.hidden=false;button.classList.add('has-mag-image');
+    if(button.dataset.price==='399')button.querySelectorAll('svg').forEach(icon=>icon.remove());
+   }else{
+    img.removeAttribute('src');img.hidden=true;button.classList.remove('has-mag-image');
+   }
   });
  }catch(error){console.warn('MagSafe button images could not be loaded:',error.message);}
 }
