@@ -2700,6 +2700,18 @@ html body .kc-variant-tabs:has(button.kc-variant-tab[data-price="399"]){
  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
  flex-wrap:nowrap!important;gap:10px!important;
 }
+
+/* ₹399 must show the uploaded photo only: no fallback icon and no text label. */
+html body button.kc-variant-tab[data-price="399"] svg,
+html body button.kc-variant-tab[data-price="399"] span{
+ display:none!important;
+}
+html body button.kc-variant-tab[data-price="399"].has-mag-image .kc-variant-image{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+html body button.kc-variant-tab[data-price="399"] .kc-variant-image[hidden]{
+ display:none!important;
+}
 </style>
 
 </body>
