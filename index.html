@@ -1761,11 +1761,9 @@ a.banner-cta,
  <div class="kc-profile-card" role="dialog" aria-modal="true" aria-labelledby="kcProfileTitle">
   <div class="kc-profile-head"><h2 id="kcProfileTitle">My Profile</h2><button type="button" id="kcProfileClose" class="kc-profile-close">CLOSE ✕</button></div>
   <div id="kcProfileLogin">
-   <p class="kc-profile-muted">Sign in with your email and password, or create a new account. Your browser can save your login details for next time.</p>
-   <label for="kcProfileEmail">Email Address</label><input id="kcProfileEmail" type="email" autocomplete="username" name="email" placeholder="Enter your email address">
-   <label for="kcProfilePassword">Password</label><input id="kcProfilePassword" type="password" autocomplete="current-password" name="password" placeholder="Enter your password">
-   <button type="button" id="kcProfileLoginButton" class="kc-profile-primary">LOG IN</button>
-   <button type="button" id="kcProfileCreateButton" class="kc-profile-secondary">CREATE ACCOUNT</button>
+   <p class="kc-profile-muted">Enter your email address. We’ll send a secure sign-in link. After you verify once, this device will remember your login.</p>
+   <label for="kcProfileEmail">Email Address</label><input id="kcProfileEmail" type="email" autocomplete="email" name="email" placeholder="Choose or enter your email address" inputmode="email">
+   <button type="button" id="kcProfileLoginButton" class="kc-profile-primary">CONTINUE WITH EMAIL</button>
   </div>
   <div id="kcProfileAccount" hidden>
    <p class="kc-profile-muted">Signed in as</p><p id="kcProfileSignedEmail" style="font-weight:800;overflow-wrap:anywhere"></p>
@@ -1786,7 +1784,7 @@ const SUPABASE_KEY='sb_publishable_iPQiqgg3q-bFS6DbfCD9Zw_EJtt388B';
 const isCrystal399Page=new URLSearchParams(location.search).get('view')==='crystal399';
 if(isCrystal399Page)document.body.classList.add('kc-crystal399-page');
 function openCrystal399Page(){location.href='/?view=crystal399'}
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
 let kcProfileSession=null;
 const kcProfileOverlay=document.getElementById('kcProfileOverlay');
@@ -1807,28 +1805,23 @@ document.getElementById('kcProfileOpen').addEventListener('click',kcProfileOpen)
 document.getElementById('kcProfileClose').addEventListener('click',kcProfileClose);
 kcProfileOverlay.addEventListener('click',e=>{if(e.target===kcProfileOverlay)kcProfileClose();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kcProfileOverlay.hidden)kcProfileClose();});
-async function kcProfileAuth(mode){
+async function kcProfileSendLink(){
  const email=document.getElementById('kcProfileEmail').value.trim().toLowerCase();
- const password=document.getElementById('kcProfilePassword').value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){kcProfileMsg('Please enter a valid email address.');return;}
- if(password.length<6){kcProfileMsg('Please enter a password with at least 6 characters.');return;}
- const button=document.getElementById(mode==='login'?'kcProfileLoginButton':'kcProfileCreateButton');
- button.disabled=true;kcProfileMsg(mode==='login'?'Signing in…':'Creating your account…');
+ const button=document.getElementById('kcProfileLoginButton');
+ button.disabled=true;kcProfileMsg('Sending your secure sign-in link…');
  try{
-  if(mode==='login'){
-   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-   kcProfileSession=data.session;kcProfileRender();document.getElementById('kcProfileOrders').hidden=true;kcProfileMsg('You are signed in successfully.');
-  }else{
-   const {data,error}=await db.auth.signUp({email,password});if(error)throw error;
-   if(data.session){kcProfileSession=data.session;kcProfileRender();kcProfileMsg('Your account has been created and you are signed in.');}
-   else{kcProfileMsg('Account created. Please check your email for the confirmation link, then return here and log in.');}
-  }
- }catch(error){kcProfileMsg(error.message||'Login failed. Please try again.');}
+  const {error}=await db.auth.signInWithOtp({
+   email,
+   options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/'}
+  });
+  if(error)throw error;
+  kcProfileMsg('A secure sign-in link has been sent. Open that email on this same phone and browser. Once verified, this device will stay signed in.');
+ }catch(error){kcProfileMsg(error.message||'Could not send the sign-in link. Please try again.');}
  finally{button.disabled=false;}
 }
-document.getElementById('kcProfileLoginButton').addEventListener('click',()=>kcProfileAuth('login'));
-document.getElementById('kcProfileCreateButton').addEventListener('click',()=>kcProfileAuth('signup'));
-document.getElementById('kcProfilePassword').addEventListener('keydown',e=>{if(e.key==='Enter')kcProfileAuth('login');});
+document.getElementById('kcProfileLoginButton').addEventListener('click',kcProfileSendLink);
+document.getElementById('kcProfileEmail').addEventListener('keydown',e=>{if(e.key==='Enter')kcProfileSendLink();});
 document.getElementById('kcProfileOrdersButton').addEventListener('click',async()=>{
  const area=document.getElementById('kcProfileOrders');const button=document.getElementById('kcProfileOrdersButton');
  if(!kcProfileSession?.access_token){kcProfileMsg('Please sign in again to view your orders.');return;}
@@ -1848,7 +1841,7 @@ document.getElementById('kcProfileOrdersButton').addEventListener('click',async(
 });
 document.getElementById('kcProfileSignOut').addEventListener('click',async()=>{
  const button=document.getElementById('kcProfileSignOut');button.disabled=true;
- try{const {error}=await db.auth.signOut();if(error)throw error;kcProfileSession=null;document.getElementById('kcProfileOrders').hidden=true;document.getElementById('kcProfilePassword').value='';kcProfileRender();kcProfileMsg('You have been signed out.');}
+ try{const {error}=await db.auth.signOut();if(error)throw error;kcProfileSession=null;document.getElementById('kcProfileOrders').hidden=true;document.getElementById('kcProfileEmail').value='';kcProfileRender();kcProfileMsg('You have been signed out.');}
  catch(error){kcProfileMsg(error.message||'Could not sign out.');}
  finally{button.disabled=false;}
 });
