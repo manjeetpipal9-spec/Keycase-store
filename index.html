@@ -1951,6 +1951,21 @@ function setupCrystalPickers(){
   variantButtons.forEach(button=>{
    button.classList.remove('active');
    button.setAttribute('aria-pressed','false');
+   /* Bind the MagSafe-first flow directly to each option so ₹199 and ₹399
+      unlock Brand/Model consistently on mobile taps. */
+   button.addEventListener('click',()=>{
+    variantButtons.forEach(option=>{
+     const active=option===button;
+     option.classList.toggle('active',active);
+     option.setAttribute('aria-pressed',active?'true':'false');
+    });
+    brand.value='';
+    brand.disabled=false;
+    model.innerHTML='<option value="">Model</option>';
+    model.value='';
+    model.disabled=true;
+    result.innerHTML='<small>'+(button.dataset.crystalFilter==='with'?'With MagSafe':'Without MagSafe')+' selected. Now choose your phone brand and model.</small>';
+   });
   });
   brand.value='';
   brand.disabled=true;
