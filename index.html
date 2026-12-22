@@ -2064,13 +2064,30 @@ function renderTopCrystalSlider(){
  if(!picks.length){host.innerHTML='';dotsHost.innerHTML='';return}
  host.innerHTML=picks.map((url,i)=>'<article class="kc-top-slide" data-crystal399-page="1" role="link" tabindex="0" aria-label="Open Premium Crystal Clear Cover"><img src="'+esc(url)+'" alt="Premium Crystal Clear Cover photo '+(i+1)+'" loading="'+(i<2?'eager':'lazy')+'"></article>').join('');
  dotsHost.innerHTML='';
- let index=0,paused=false;
- const step=()=>{if(paused||picks.length<=2)return;index=(index+1)%Math.max(1,picks.length-1);const card=host.querySelector('.kc-top-slide');host.scrollTo({left:index*((card?.getBoundingClientRect().width||0)+10),behavior:'smooth'});};
- // Automatic sliding disabled; customers can swipe manually.
- host.addEventListener('pointerdown',()=>{paused=true},{passive:true});
- host.addEventListener('pointerup',()=>{paused=false},{passive:true});
- host.addEventListener('touchstart',()=>{paused=true},{passive:true});
- host.addEventListener('touchend',()=>{paused=false},{passive:true});
+ let paused=false,animationFrame=0;
+ const slideWidth=()=>{const card=host.querySelector('.kc-top-slide');return card?(card.getBoundingClientRect().width+10):host.clientWidth;};
+ const step=()=>{
+  if(paused||picks.length<2||document.hidden)return;
+  const width=slideWidth(),max=Math.max(0,width*(picks.length-1));
+  const current=host.scrollLeft;
+  const next=current>=max-4?0:Math.min(max,current+width);
+  const start=performance.now(),duration=1700;
+  if(animationFrame)cancelAnimationFrame(animationFrame);
+  const animate=now=>{
+   if(paused)return;
+   const t=Math.min(1,(now-start)/duration),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+   host.scrollLeft=current+(next-current)*ease;
+   if(t<1)animationFrame=requestAnimationFrame(animate);
+   else animationFrame=0;
+  };
+  animationFrame=requestAnimationFrame(animate);
+ };
+ const timer=setInterval(step,5200);
+ host.addEventListener('pointerdown',()=>{paused=true;if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;},{passive:true});
+ host.addEventListener('pointerup',()=>{paused=false;},{passive:true});
+ host.addEventListener('pointercancel',()=>{paused=false;},{passive:true});
+ host.addEventListener('touchstart',()=>{paused=true;if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;},{passive:true});
+ host.addEventListener('touchend',()=>{paused=false;},{passive:true});
  host.addEventListener('click',e=>{if(e.target.closest('[data-crystal399-page]'))openCrystal399Page()});
  host.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-crystal399-page]')){e.preventDefault();openCrystal399Page()}});
 }
