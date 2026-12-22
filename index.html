@@ -2601,6 +2601,42 @@ html body .kc-variant-tabs .kc-variant-tab:focus-visible{
 }
 </style>
 
+
+<style id="kc-magsafe-no-blue-before-select">
+/* Plain MagSafe buttons before selection; only the selected option gets a soft orange outline. */
+html body .kc-variant-tabs .kc-variant-tab,
+html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab,
+html body #crystalClearSection .kc-variant-tabs .kc-variant-tab,
+html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab,
+html body .kc-variant-tabs .kc-variant-tab:not(.active):hover,
+html body .kc-variant-tabs .kc-variant-tab:not(.active):focus,
+html body .kc-variant-tabs .kc-variant-tab:not(.active):focus-visible{
+  border:2px solid transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:#fff!important;
+  color:#222!important;
+  filter:none!important;
+}
+html body .kc-variant-tabs .kc-variant-tab.active,
+html body.kc-crystal399-page .kc-variant-tabs .kc-variant-tab.active,
+html body #crystalClearSection .kc-variant-tabs .kc-variant-tab.active,
+html body #crystalPremiumSection .kc-variant-tabs .kc-variant-tab.active{
+  border:2px solid #FFB36B!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:#fff!important;
+  color:#222!important;
+  filter:none!important;
+  transform:none!important;
+}
+html body .kc-variant-tabs .kc-variant-tab .kc-variant-image{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body>
 </html>
 
