@@ -1549,7 +1549,7 @@ a.banner-cta,
 .kc-profile-card{width:min(100%,440px);max-height:88dvh;overflow:auto;background:#fff;color:#1f2937;padding:22px;box-shadow:0 18px 55px #0004}
 .kc-profile-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .kc-profile-head h2{margin:0;font:26px Georgia,serif;color:#111827}
-.kc-profile-close{border:0;background:#f3f4f6;color:#111827;padding:8px 12px;cursor:pointer}
+.kc-profile-close{border:0;background:#f3f4f6;color:#111827;padding:8px 12px;cursor:pointer}.cart-close,.design-modal-close,.kc-profile-close,#kcMenuClose{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;padding:0!important;border:0;border-radius:50%;background:#f3f4f6!important;color:#111827!important;font-size:27px!important;font-weight:400;line-height:1;cursor:pointer}.cart-close:hover,.design-modal-close:hover,.kc-profile-close:hover,#kcMenuClose:hover{background:#e5e7eb!important}
 .kc-profile-card label{display:block;margin:12px 0 6px;font-weight:700;font-size:12px}
 .kc-profile-card input{display:block;width:100%;height:44px;padding:0 12px;border:1px solid #d1d5db;background:#fff;color:#111827}
 .kc-profile-primary{width:100%;min-height:44px;margin-top:14px;border:0;background:#ff9900;color:#fff;font-weight:800;cursor:pointer}
@@ -1736,7 +1736,7 @@ a.banner-cta,
 <div id="cartAddedToast" class="kc-cart-added-toast" role="status" aria-live="polite"><span class="kc-toast-bag" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg></span><span><b>Added to cart</b><small>Your cover is in your bag.</small></span></div>
 <div id="kcOrderNowDock" class="kc-order-now-dock hidden"><button id="kcOrderNow" class="kc-order-now" type="button" aria-label="Order now and open your cart"><span>ORDER NOW</span><small id="kcOrderNowCount">0 ITEMS</small></button><button id="kcOrderNowDismiss" class="kc-order-now-dismiss" type="button" aria-label="Hide Order Now button">×</button></div>
 <section id="cartPanel" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:20;overflow:auto;padding:18px">
-<div><div class="cart-head"><h2>Your Cart & Checkout</h2><div class="cart-actions"><button id="cartClose" type="button" class="cart-close">CLOSE ✕</button></div></div><div class="cart-body">
+<div><div class="cart-head"><h2>Your Cart & Checkout</h2><div class="cart-actions"><button id="cartClose" type="button" class="cart-close" aria-label="Close cart" title="Close">×</button></div></div><div class="cart-body">
 <div id="freeTemperedGiftBox" class="kc-free-tempered-gift" hidden>
  <div class="kc-free-tempered-title">🎁 Choose Your FREE Tempered Glass</div>
  <p class="kc-free-tempered-sub">Select one complimentary tempered glass with your order.</p>
@@ -1755,11 +1755,11 @@ a.banner-cta,
 
 <div id="checkoutMessage" class="notice hidden"></div><div class="cart-pay-wrap"><button id="checkoutPay" type="submit" class="add" style="margin-top:12px">CONTINUE TO SECURE PAYMENT</button><p style="font-size:12px;color:#777">Final prices and stock are checked securely before payment.</p></div>
 </form></div></div></section>
-<section id="designModal" class="design-modal hidden" aria-modal="true" role="dialog" aria-label="Choose a color"><div class="design-modal-inner"><div class="design-modal-head"><div><h2 id="designModalTitle">Choose your color</h2><p id="designModalSub" class="design-modal-sub"></p></div><button type="button" id="designModalClose" class="design-modal-close">CLOSE ✕</button></div><div id="designVariants" class="design-variants-grid"></div></div></section>
+<section id="designModal" class="design-modal hidden" aria-modal="true" role="dialog" aria-label="Choose a color"><div class="design-modal-inner"><div class="design-modal-head"><div><h2 id="designModalTitle">Choose your color</h2><p id="designModalSub" class="design-modal-sub"></p></div><button type="button" id="designModalClose" class="design-modal-close" aria-label="Close color selection" title="Close">×</button></div><div id="designVariants" class="design-variants-grid"></div></div></section>
 
 <section id="kcProfileOverlay" class="kc-profile-overlay" hidden aria-hidden="true">
  <div class="kc-profile-card" role="dialog" aria-modal="true" aria-labelledby="kcProfileTitle">
-  <div class="kc-profile-head"><h2 id="kcProfileTitle">My Profile</h2><button type="button" id="kcProfileClose" class="kc-profile-close">CLOSE ✕</button></div>
+  <div class="kc-profile-head"><h2 id="kcProfileTitle">My Profile</h2><button type="button" id="kcProfileClose" class="kc-profile-close" aria-label="Close profile" title="Close">×</button></div>
   <div id="kcProfileLogin">
    <p class="kc-profile-muted">Choose your existing Google account to sign in securely. This device will remember your login.</p>
    <button type="button" id="kcProfileGoogleButton" class="kc-profile-primary">CONTINUE WITH GOOGLE</button>
