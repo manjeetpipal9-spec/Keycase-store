@@ -1761,14 +1761,11 @@ a.banner-cta,
  <div class="kc-profile-card" role="dialog" aria-modal="true" aria-labelledby="kcProfileTitle">
   <div class="kc-profile-head"><h2 id="kcProfileTitle">My Profile</h2><button type="button" id="kcProfileClose" class="kc-profile-close">CLOSE ✕</button></div>
   <div id="kcProfileLogin">
-   <p class="kc-profile-muted">Sign in or create your account using your email address. We will send you a one-time 6-digit code.</p>
-   <label for="kcProfileEmail">Email Address</label><input id="kcProfileEmail" type="email" autocomplete="email" placeholder="Enter your email address">
-   <button type="button" id="kcProfileSendOtp" class="kc-profile-primary">SEND EMAIL OTP</button>
-   <div id="kcProfileOtpArea" hidden>
-    <label for="kcProfileOtp">6-Digit OTP</label><input id="kcProfileOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code">
-    <button type="button" id="kcProfileVerifyOtp" class="kc-profile-primary">VERIFY & SIGN IN</button>
-    <button type="button" id="kcProfileChangeEmail" class="kc-profile-secondary">CHANGE EMAIL</button>
-   </div>
+   <p class="kc-profile-muted">Sign in with your email and password, or create a new account. Your browser can save your login details for next time.</p>
+   <label for="kcProfileEmail">Email Address</label><input id="kcProfileEmail" type="email" autocomplete="username" name="email" placeholder="Enter your email address">
+   <label for="kcProfilePassword">Password</label><input id="kcProfilePassword" type="password" autocomplete="current-password" name="password" placeholder="Enter your password">
+   <button type="button" id="kcProfileLoginButton" class="kc-profile-primary">LOG IN</button>
+   <button type="button" id="kcProfileCreateButton" class="kc-profile-secondary">CREATE ACCOUNT</button>
   </div>
   <div id="kcProfileAccount" hidden>
    <p class="kc-profile-muted">Signed in as</p><p id="kcProfileSignedEmail" style="font-weight:800;overflow-wrap:anywhere"></p>
@@ -1791,7 +1788,7 @@ if(isCrystal399Page)document.body.classList.add('kc-crystal399-page');
 function openCrystal399Page(){location.href='/?view=crystal399'}
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let kcProfileSession=null,kcProfilePendingEmail='';
+let kcProfileSession=null;
 const kcProfileOverlay=document.getElementById('kcProfileOverlay');
 const kcProfileMessage=document.getElementById('kcProfileMessage');
 const kcProfileLogin=document.getElementById('kcProfileLogin');
@@ -1810,23 +1807,28 @@ document.getElementById('kcProfileOpen').addEventListener('click',kcProfileOpen)
 document.getElementById('kcProfileClose').addEventListener('click',kcProfileClose);
 kcProfileOverlay.addEventListener('click',e=>{if(e.target===kcProfileOverlay)kcProfileClose();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kcProfileOverlay.hidden)kcProfileClose();});
-document.getElementById('kcProfileSendOtp').addEventListener('click',async()=>{
+async function kcProfileAuth(mode){
  const email=document.getElementById('kcProfileEmail').value.trim().toLowerCase();
+ const password=document.getElementById('kcProfilePassword').value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){kcProfileMsg('Please enter a valid email address.');return;}
- const button=document.getElementById('kcProfileSendOtp');button.disabled=true;kcProfileMsg('Sending your OTP…');
- try{const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error)throw error;kcProfilePendingEmail=email;document.getElementById('kcProfileOtpArea').hidden=false;document.getElementById('kcProfileEmail').readOnly=true;kcProfileMsg('A 6-digit OTP has been sent to '+email+'. Check your inbox and spam folder.');}
- catch(error){kcProfileMsg(error.message||'Could not send OTP. Please try again.');}
+ if(password.length<6){kcProfileMsg('Please enter a password with at least 6 characters.');return;}
+ const button=document.getElementById(mode==='login'?'kcProfileLoginButton':'kcProfileCreateButton');
+ button.disabled=true;kcProfileMsg(mode==='login'?'Signing in…':'Creating your account…');
+ try{
+  if(mode==='login'){
+   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+   kcProfileSession=data.session;kcProfileRender();document.getElementById('kcProfileOrders').hidden=true;kcProfileMsg('You are signed in successfully.');
+  }else{
+   const {data,error}=await db.auth.signUp({email,password});if(error)throw error;
+   if(data.session){kcProfileSession=data.session;kcProfileRender();kcProfileMsg('Your account has been created and you are signed in.');}
+   else{kcProfileMsg('Account created. Please check your email for the confirmation link, then return here and log in.');}
+  }
+ }catch(error){kcProfileMsg(error.message||'Login failed. Please try again.');}
  finally{button.disabled=false;}
-});
-document.getElementById('kcProfileVerifyOtp').addEventListener('click',async()=>{
- const token=document.getElementById('kcProfileOtp').value.trim();const button=document.getElementById('kcProfileVerifyOtp');
- if(!/^\d{6}$/.test(token)){kcProfileMsg('Enter the 6-digit OTP from your email.');return;}
- button.disabled=true;kcProfileMsg('Verifying OTP…');
- try{const {data,error}=await db.auth.verifyOtp({email:kcProfilePendingEmail,token,type:'email'});if(error)throw error;kcProfileSession=data.session;kcProfileRender();kcProfileMsg('You are signed in successfully.');document.getElementById('kcProfileOtpArea').hidden=true;document.getElementById('kcProfileOrders').hidden=true;}
- catch(error){kcProfileMsg(error.message||'OTP verification failed.');}
- finally{button.disabled=false;}
-});
-document.getElementById('kcProfileChangeEmail').addEventListener('click',()=>{kcProfilePendingEmail='';document.getElementById('kcProfileEmail').readOnly=false;document.getElementById('kcProfileEmail').value='';document.getElementById('kcProfileOtp').value='';document.getElementById('kcProfileOtpArea').hidden=true;kcProfileMsg('Enter the email address you want to use.');});
+}
+document.getElementById('kcProfileLoginButton').addEventListener('click',()=>kcProfileAuth('login'));
+document.getElementById('kcProfileCreateButton').addEventListener('click',()=>kcProfileAuth('signup'));
+document.getElementById('kcProfilePassword').addEventListener('keydown',e=>{if(e.key==='Enter')kcProfileAuth('login');});
 document.getElementById('kcProfileOrdersButton').addEventListener('click',async()=>{
  const area=document.getElementById('kcProfileOrders');const button=document.getElementById('kcProfileOrdersButton');
  if(!kcProfileSession?.access_token){kcProfileMsg('Please sign in again to view your orders.');return;}
@@ -1846,7 +1848,7 @@ document.getElementById('kcProfileOrdersButton').addEventListener('click',async(
 });
 document.getElementById('kcProfileSignOut').addEventListener('click',async()=>{
  const button=document.getElementById('kcProfileSignOut');button.disabled=true;
- try{const {error}=await db.auth.signOut();if(error)throw error;kcProfileSession=null;document.getElementById('kcProfileOrders').hidden=true;document.getElementById('kcProfileOtp').value='';kcProfileRender();kcProfileMsg('You have been signed out.');}
+ try{const {error}=await db.auth.signOut();if(error)throw error;kcProfileSession=null;document.getElementById('kcProfileOrders').hidden=true;document.getElementById('kcProfilePassword').value='';kcProfileRender();kcProfileMsg('You have been signed out.');}
  catch(error){kcProfileMsg(error.message||'Could not sign out.');}
  finally{button.disabled=false;}
 });
