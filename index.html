@@ -1890,8 +1890,7 @@ function setupCrystalPickers(){
    const chosenModel=model.value===manualOption?manual.value.trim():model.value;
    if(!chosenModel){if(model.value===manualOption)manual.focus();else model.focus();return}
    const mode=selected.dataset.crystalFilter;
-   renderCrystalClear(price,mode);
-   model.value=chosenModel;
+   renderCrystalClear(price,mode,chosenModel);
    const matches=result.querySelectorAll('[data-crystal-add]');
    if(matches.length===1){
     /* A single matching design is added directly. */
@@ -1954,10 +1953,10 @@ function renderCrystalGallery(id,price){
  dots.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.galleryDot))));
  thumbs.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.galleryThumb))));
 }
-function renderCrystalClear(price,mode){
+function renderCrystalClear(price,mode,modelOverride){
  const brand=$('crystal'+price+'Brand'),model=$('crystal'+price+'Model'),result=$('crystal'+price+'Products');
  if(!brand||!model||!result)return;
- const selectedBrand=brand.value||'',selectedModel=model.value||'';
+ const selectedBrand=brand.value||'',selectedModel=modelOverride||model.value||'';
  if(!selectedBrand||!selectedModel){result.innerHTML='';return}
  const list=crystalProducts().filter(p=>{
   if(Number(p.price)!==Number(price))return false;
