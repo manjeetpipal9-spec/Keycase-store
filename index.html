@@ -3722,7 +3722,26 @@ body.kc-crystal399-page #crystal399BottomMarquee .kc-top-slide img{
 }
 </style>
 
-
-
-
-
+<style id="kc-399-bottom-marquee-zero-gap-v2">
+/* ₹399 product-page bottom motion strip: photos sit directly next to one another. */
+body.kc-crystal399-page #crystal399BottomMarquee{
+  box-sizing:border-box!important;width:100%!important;max-width:100vw!important;
+  margin:12px 0!important;padding:0!important;overflow:hidden!important;
+}
+body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack{
+  display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+  gap:0!important;column-gap:0!important;row-gap:0!important;
+  margin:0!important;padding:0!important;border:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:none!important;
+}
+body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.kc-top-slide{
+  box-sizing:border-box!important;flex:0 0 50vw!important;width:50vw!important;
+  min-width:50vw!important;max-width:50vw!important;margin:0!important;padding:0!important;
+  border:0!important;scroll-snap-align:none!important;
+}
+body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.kc-top-slide img{
+  display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;
+  aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;
+  margin:0!important;padding:0!important;border:0!important;background:#fff!important;
+}
+</style>
