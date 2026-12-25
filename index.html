@@ -1718,6 +1718,44 @@ body.kc-crystal399-page .kc-festive-above-cart:before{
   margin-top:54px!important;
 }
 </style>
+
+<style id="kc-final-christmas-ribbon-override">
+/* Remove the obsolete emoji ribbon attached to the ₹399 checkout button. */
+body.kc-crystal399-page #crystal399Find::before,
+body.kc-crystal399-page #crystal399Find::after{
+  content:none!important;display:none!important;animation:none!important;
+}
+/* Keep the actual illustrated Christmas banner at the requested full height. */
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-festive-above-cart{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  height:56px!important;min-height:56px!important;max-height:56px!important;
+  padding:5px 9px 8px!important;margin:5px 0 0!important;gap:clamp(4px,1vw,12px)!important;
+  overflow:hidden!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:6px!important;
+  background:linear-gradient(110deg,#0b1528 0%,#08111f 48%,#050a14 100%)!important;
+  color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 10px rgba(0,0,0,.18)!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-trees{
+  flex:0 0 42px!important;width:42px!important;height:44px!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-message{
+  flex:1 1 auto!important;min-width:0!important;font-size:clamp(11px,3.8vw,16px)!important;
+  line-height:1.12!important;font-weight:800!important;font-style:italic!important;
+  color:#fff!important;text-align:center!important;white-space:normal!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-message b{
+  color:#ff8c00!important;white-space:nowrap!important;
+}
+body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-santa{
+  flex:0 0 82px!important;width:82px!important;height:44px!important;
+}
+@media(max-width:380px){
+  body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-trees{flex-basis:34px!important;width:34px!important}
+  body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-trees svg{width:34px!important;height:38px!important}
+  body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-santa{flex-basis:68px!important;width:68px!important}
+  body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-santa svg{width:68px!important}
+}
+</style>
 </head>
 <body>
 <header class="kc-header">
