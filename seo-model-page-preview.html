@@ -513,7 +513,7 @@ footer{text-align:center;color:#667085;background:#f7f7f7;padding:18px;font-size
 </div>
 
 <section class="brand-gallery" aria-label="Brand photo slider">
- <div class="gallery-head"><div><h2 id="galleryTitle">Vivo Photo Gallery</h2><p class="gallery-note">Swipe to view photos · Auto-slide preview</p></div><span class="pill" id="galleryCount">0 photos</span></div>
+ <div class="gallery-head"><div><h2 id="galleryTitle">Vivo Crystal Clear Cover Gallery</h2><p class="gallery-note">Brand-labelled sample visuals · With Mag and Without Mag</p></div><span class="pill" id="galleryCount">2 photos</span></div>
  <div class="gallery-track" id="galleryTrack" aria-live="polite">
   <div class="gallery-slide"><div class="gallery-placeholder"><div class="phone-mock"></div><strong id="galleryEmptyBrand">Vivo photos will appear here</strong><small>Upload photos in the demo panel below</small></div></div>
  </div>
@@ -586,6 +586,13 @@ const brandSelect=document.getElementById('adminBrand');
 const modelGroups=[...model.querySelectorAll('optgroup')];
 modelGroups.forEach(group=>{const option=document.createElement('option');option.value=group.label;option.textContent=group.label;brandSelect.appendChild(option)});
 const brandPhotos={},savedBrandPhotos={};
+modelGroups.forEach(group=>{
+ const brand=group.label;
+ brandPhotos[brand]=[
+  {name:brand+' Crystal Clear Cover — Without Mag',url:sampleCaseArtwork(brand,'Without Mag')},
+  {name:brand+' Crystal Clear Cover — With Mag',url:sampleCaseArtwork(brand,'With Mag')}
+ ];
+});
 const photosForBrand=brand=>(savedBrandPhotos[brand]&&savedBrandPhotos[brand].length?savedBrandPhotos[brand]:(brandPhotos[brand]||[]));
 let galleryIndex=0,autoTimer=null;
 const galleryTrack=document.getElementById('galleryTrack');
@@ -605,15 +612,22 @@ function setBrand(brand,changeModel=false){
  renderBrandGallery();
  loadSavedBrandGallery(brand);
 }
+function sampleCaseArtwork(brand,variant){
+ const mag=variant==='With Mag';
+ const safeBrand=String(brand).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const ring=mag?'<circle cx="300" cy="310" r="76" fill="none" stroke="#a9b8c8" stroke-width="13"/><circle cx="300" cy="310" r="10" fill="#a9b8c8"/><path d="M260 392 Q300 420 340 392" fill="none" stroke="#a9b8c8" stroke-width="10" stroke-linecap="round"/>':'';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#e9eef4"/></linearGradient><linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#b9c8d8" stop-opacity=".35"/></linearGradient></defs><rect width="600" height="600" fill="url(#bg)"/><text x="300" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#17202b">'+safeBrand+'</text><text x="300" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#667085">CRYSTAL CLEAR COVER</text><rect x="195" y="130" width="210" height="370" rx="42" fill="#26313d" opacity=".14"/><rect x="204" y="122" width="192" height="370" rx="38" fill="url(#case)" stroke="#7e91a5" stroke-width="7"/><rect x="218" y="137" width="164" height="340" rx="28" fill="#f8fbff" fill-opacity=".52" stroke="#ffffff" stroke-width="3"/><rect x="231" y="153" width="65" height="72" rx="17" fill="#d5dee8" stroke="#8495a8" stroke-width="5"/><circle cx="251" cy="174" r="10" fill="#64748b"/><circle cx="276" cy="174" r="10" fill="#64748b"/><circle cx="251" cy="201" r="7" fill="#94a3b8"/>'+ring+'<path d="M220 260 L380 205" stroke="#ffffff" stroke-width="9" opacity=".7"/><text x="300" y="540" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="800" fill="#17202b">'+(mag?'WITH MAG':'WITHOUT MAG')+'</text><text x="300" y="570" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#667085">Illustrative preview · confirm exact phone fit</text></svg>';
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
 function renderBrandGallery(){
  const brand=brandSelect.value||activeBrand(),photos=photosForBrand(brand);
- document.getElementById('galleryTitle').textContent=brand+' Photo Gallery';
+ document.getElementById('galleryTitle').textContent=brand+' Crystal Clear Cover Gallery';
  document.getElementById('galleryCount').textContent=photos.length+' photos';
  galleryTrack.innerHTML='';
  if(!photos.length){
   galleryTrack.innerHTML='<div class="gallery-slide"><div class="gallery-placeholder"><div class="phone-mock"></div><strong>'+brand+' photos will appear here</strong><small>Upload photos in the demo panel below</small></div></div>';
  }else{
-  photos.forEach((photo,i)=>{const slide=document.createElement('div');slide.className='gallery-slide';const img=document.createElement('img');img.src=photo.url;img.alt=brand+' product photo '+(i+1);slide.appendChild(img);galleryTrack.appendChild(slide)});
+  photos.forEach((photo,i)=>{const slide=document.createElement('div');slide.className='gallery-slide';const img=document.createElement('img');img.src=photo.url;img.alt=photo.name||brand+' Crystal Clear Cover';slide.appendChild(img);galleryTrack.appendChild(slide)});
  }
  galleryIndex=0;renderDots();renderAdminList();restartAutoSlide();
 }
