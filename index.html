@@ -2344,7 +2344,7 @@ function renderCrystalClear(price,mode,modelOverride){
   return phoneMatch&&magMatch;
  });
  const productLabel=price===399?'Premium Crystal Clear · ANTI-YELLOWING · SCRATCH-PROOF':'Crystal Clear Cover';
-  result.innerHTML=list.length?list.map(p=>{const price=Number(p.price)||0,mrp=Number(p.mrp)||0,discount=mrp>price&&price>0?Math.round((mrp-price)*100/mrp):0;return '<div class="kc-crystal-match"><div><b>'+esc(selectedBrand)+' · '+esc(selectedModel)+'</b><small>'+productLabel+' · '+(mode==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'</small><div class="kc-price-line"><strong>'+money(price)+'</strong>'+(mrp>price?'<span class="kc-mrp">'+money(mrp)+'</span><span class="kc-discount">'+discount+'% OFF</span>':'')+'</div><span class="kc-free-delivery"><span class="kc-delivery-truck" aria-hidden="true"><svg viewBox="0 0 42 22" width="25" height="16" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#16803b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7M0 10h8M3 15h5"/><path d="M11 5h17v11H11zM28 9h6l5 5v2H28z"/><circle cx="17" cy="17" r="2.5" fill="#fff"/><circle cx="34" cy="17" r="2.5" fill="#fff"/></g></svg></span> FREE DELIVERY</span></div>'+(price===199||price===399?'<div class="kc-festive-above-cart" role="note"><span class="kc-confidence-trees" aria-hidden="true">🎄 ❄</span><span class="kc-confidence-message">Shop with Confidence at <b>KEYCASE.STORE</b></span><span class="kc-confidence-santa" aria-hidden="true">🛷🎅🦌</span></div>':'')+'<button type="button" class="add" data-crystal-checkout="'+esc(p.id)+'" data-crystal-brand="'+esc(selectedBrand)+'" data-crystal-model="'+esc(selectedModel)+'" data-crystal-mag="'+(mode==='with'?'With MagSafe':'Without MagSafe')+'" style="background:#1877F2!important;background-color:#1877F2!important;background-image:none!important;color:#fff!important;border:0!important">CHECKOUT</button>'+'</div>'}).join(''):'<div class="kc-crystal-match"><div><b>A cover is not available for this selection yet.</b><small>Try another phone model.</small></div></div>';
+  result.innerHTML=list.length?list.map(p=>{const price=Number(p.price)||0,mrp=Number(p.mrp)||0,discount=mrp>price&&price>0?Math.round((mrp-price)*100/mrp):0;return '<div class="kc-crystal-match"><div><b>'+esc(selectedBrand)+' · '+esc(selectedModel)+'</b><small>'+productLabel+' · '+(mode==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'</small><div class="kc-price-line"><strong>'+money(price)+'</strong>'+(mrp>price?'<span class="kc-mrp">'+money(mrp)+'</span><span class="kc-discount">'+discount+'% OFF</span>':'')+'</div><span class="kc-free-delivery"><span class="kc-delivery-truck" aria-hidden="true"><svg viewBox="0 0 42 22" width="25" height="16" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#16803b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7M0 10h8M3 15h5"/><path d="M11 5h17v11H11zM28 9h6l5 5v2H28z"/><circle cx="17" cy="17" r="2.5" fill="#fff"/><circle cx="34" cy="17" r="2.5" fill="#fff"/></g></svg></span> FREE DELIVERY</span></div>'+(price===199||price===399?'<div class="kc-festive-above-cart" role="note" aria-label="Shop with Confidence at KEYCASE.STORE"><span class="kc-confidence-trees" aria-hidden="true"><i>🎄</i><i>🎄</i></span><span class="kc-confidence-message">Shop with Confidence at <b>KEYCASE.STORE</b></span><span class="kc-confidence-santa" aria-hidden="true"><span class="kc-santa-sleigh">🛷🎅</span><span class="kc-four-reindeer">🦌🦌🦌🦌</span></span></div>':'')+'<button type="button" class="add" data-crystal-checkout="'+esc(p.id)+'" data-crystal-brand="'+esc(selectedBrand)+'" data-crystal-model="'+esc(selectedModel)+'" data-crystal-mag="'+(mode==='with'?'With MagSafe':'Without MagSafe')+'" style="background:#1877F2!important;background-color:#1877F2!important;background-image:none!important;color:#fff!important;border:0!important">CHECKOUT</button>'+'</div>'}).join(''):'<div class="kc-crystal-match"><div><b>A cover is not available for this selection yet.</b><small>Try another phone model.</small></div></div>';
 }
 function demoProductRail(title,subtitle,images){return '<div class="demo-section-head"><div><h2>'+title+'</h2><p>'+subtitle+'</p></div></div><div class="horizontal-rail">'+images.map((u,i)=>'<article class="demo-product-card"><img src="'+u+'" alt="KEYCASE demo product '+(i+1)+'" loading="lazy"><div class="info"><small>KEYCASE · DEMO PREVIEW</small><h3>'+['Minimal Designer Case','Premium Printed Case','Everyday Protection','Everyday Protection'][i%4]+'</h3><p>Actual photos and prices will come from the Admin Panel.</p><span class="demo-tag">SAMPLE DESIGN</span></div></article>').join('')+'</div>'}function renderBestSellers(){const available=products.filter(p=>!isCrystalProduct(p)&&isCatalogVisible(p));const featured=available.filter(p=>p.is_featured===true);const list=(featured.length?featured:available).slice(0,8);$('bestSellersSection').classList.remove('hidden');$('bestSellers').innerHTML=list.length?'<div class="demo-section-head"><div><h2>Best Sellers</h2><p>Customer favourites from KEYCASE</p></div></div><div class="horizontal-rail">'+list.map(productCard).join('')+'</div>':demoProductRail('Best Sellers','Explore the styles customers love',["https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?auto=format&fit=crop&w=1200&q=85"])}
 function renderDeviceFinder(){
@@ -2878,6 +2878,70 @@ html body .kc-variant-tabs .kc-variant-tab .kc-variant-image{
 </style>
 
 
+
+<style id="kc-reference-christmas-confidence-ribbon">
+/* Reference-matched Christmas confidence ribbon. Only the existing ribbon's appearance changes. */
+.kc-crystal-match .kc-festive-above-cart{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:clamp(3px,1vw,10px)!important;
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  min-height:48px!important;height:48px!important;margin:5px 0 0!important;
+  padding:5px 8px 8px!important;overflow:hidden!important;
+  border:0!important;border-radius:0!important;
+  background:#080a0d!important;color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.kc-crystal-match .kc-festive-above-cart:before{
+  content:"";position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  opacity:.78!important;
+  background-image:
+    radial-gradient(circle at 12% 25%,#fff 0 1px,transparent 1.8px),
+    radial-gradient(circle at 73% 32%,#fff 0 1px,transparent 1.8px),
+    radial-gradient(circle at 42% 18%,rgba(255,255,255,.9) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 91% 18%,rgba(255,255,255,.9) 0 1px,transparent 1.8px);
+  background-size:43px 29px,57px 35px,67px 31px,49px 37px!important;
+  animation:kcReferenceSnowfall 7s linear infinite!important;
+}
+.kc-crystal-match .kc-festive-above-cart:after{
+  content:"";position:absolute!important;left:-2%!important;right:-2%!important;bottom:-1px!important;z-index:3!important;
+  height:9px!important;pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 8% 100%,#fff 0 55%,transparent 57%),
+    radial-gradient(ellipse at 24% 100%,#f8fbff 0 58%,transparent 60%),
+    radial-gradient(ellipse at 43% 100%,#fff 0 57%,transparent 59%),
+    radial-gradient(ellipse at 63% 100%,#f7fbff 0 59%,transparent 61%),
+    radial-gradient(ellipse at 83% 100%,#fff 0 58%,transparent 60%),
+    linear-gradient(to bottom,transparent 0 30%,#fff 33% 100%)!important;
+}
+.kc-crystal-match .kc-festive-above-cart .kc-confidence-trees{
+  position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;
+  flex:0 0 auto!important;gap:0!important;font-size:17px!important;line-height:1!important;
+}
+.kc-crystal-match .kc-confidence-trees i{font-style:normal!important;display:block!important}
+.kc-crystal-match .kc-confidence-message{
+  position:relative!important;z-index:2!important;flex:1 1 auto!important;min-width:0!important;
+  color:#fff!important;font-size:clamp(8px,2.2vw,12px)!important;font-weight:800!important;
+  line-height:1.15!important;letter-spacing:.05px!important;text-align:center!important;white-space:nowrap!important;
+}
+.kc-crystal-match .kc-confidence-message b{color:#fff!important;white-space:nowrap!important}
+.kc-crystal-match .kc-confidence-santa{
+  position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+  gap:0!important;white-space:nowrap!important;line-height:1!important;
+}
+.kc-crystal-match .kc-santa-sleigh{font-size:16px!important;line-height:1!important}
+.kc-crystal-match .kc-four-reindeer{display:block!important;font-size:10px!important;letter-spacing:-2px!important;line-height:.9!important;white-space:nowrap!important}
+@keyframes kcReferenceSnowfall{from{background-position:0 -30px,0 -40px,0 -24px,0 -35px}to{background-position:8px 35px,-9px 42px,11px 38px,-7px 45px}}
+@media(max-width:380px){
+ .kc-crystal-match .kc-festive-above-cart{min-height:45px!important;height:45px!important;padding-left:5px!important;padding-right:5px!important}
+ .kc-crystal-match .kc-confidence-trees{font-size:14px!important}
+ .kc-crystal-match .kc-confidence-message{font-size:7.2px!important}
+ .kc-crystal-match .kc-santa-sleigh{font-size:14px!important}
+ .kc-crystal-match .kc-four-reindeer{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.kc-crystal-match .kc-festive-above-cart:before{animation:none!important}}
+</style>
 </body>
 </html>
 
