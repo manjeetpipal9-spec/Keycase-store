@@ -147,6 +147,21 @@ body,.wrap,.hero,.hero-photo,.trust,.section,.choice-grid,.choice,.steps,.step,.
 }
 
 </style>
+<style id="kc-mobile-viewport-fit">
+/* Mobile viewport fit: prevent accidental page-wide sideways drift while preserving swipeable product rails. */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+body{min-width:0}
+main,header,footer,section,article,figure,nav,form{min-width:0;max-width:100%}
+img,video,iframe,canvas,svg{max-width:100%}
+button,input,select,textarea{max-width:100%}
+@media(max-width:650px){
+  main{width:100%;min-width:0}
+  .wrap{width:100%;min-width:0}
+  .hero,.grid,.tiles,.columns,.steps{min-width:0}
+  .hero>* , .grid>* , .tiles>* , .columns>* , .steps>*{min-width:0}
+  .kc-header-main{max-width:100%;min-width:0}
+}
+</style>
 </head>
 <body>
 <div class="top">KEYCASE.STORE · PREMIUM PHONE COVER COLLECTIONS</div>
