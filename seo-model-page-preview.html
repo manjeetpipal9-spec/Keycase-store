@@ -558,7 +558,9 @@ footer{text-align:center;color:#667085;background:#f7f7f7;padding:18px;font-size
 </section>
 </main>
 <footer>KEYCASE.STORE · Model SEO page prototype · Not submitted to Google</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const previewDb=window.supabase?.createClient?window.supabase.createClient("https://nmfngctyvkhpaqngbuyw.supabase.co","sb_publishable_iPQiqgg3q-bFS6DbfCD9Zw_EJtt388B"):null;
 const model=document.getElementById('model');
 function updateModel(){
  const name=model.value, brand=model.selectedOptions[0].dataset.brand;
@@ -583,17 +585,28 @@ document.querySelectorAll('[data-product]').forEach(group=>{
 const brandSelect=document.getElementById('adminBrand');
 const modelGroups=[...model.querySelectorAll('optgroup')];
 modelGroups.forEach(group=>{const option=document.createElement('option');option.value=group.label;option.textContent=group.label;brandSelect.appendChild(option)});
-const brandPhotos={};
+const brandPhotos={},savedBrandPhotos={};
+const photosForBrand=brand=>(savedBrandPhotos[brand]&&savedBrandPhotos[brand].length?savedBrandPhotos[brand]:(brandPhotos[brand]||[]));
 let galleryIndex=0,autoTimer=null;
 const galleryTrack=document.getElementById('galleryTrack');
 function activeBrand(){return model.selectedOptions[0].dataset.brand}
+async function loadSavedBrandGallery(brand){
+ if(!previewDb)return;
+ try{
+  const {data,error}=await previewDb.from("brand_gallery_photos").select("image_url,alt_text,sort_order").eq("brand",brand).eq("is_active",true).order("sort_order",{ascending:true});
+  if(error)return;
+  savedBrandPhotos[brand]=(data||[]).map((row,i)=>({name:row.alt_text||brand+" cover "+(i+1),url:row.image_url}));
+  renderBrandGallery();
+ }catch(error){console.info("Saved brand gallery is not available in this preview yet.");}
+}
 function setBrand(brand,changeModel=false){
  brandSelect.value=brand;
  if(changeModel){const first=[...model.options].find(o=>o.dataset.brand===brand);if(first)model.value=first.value;updateModel()}
  renderBrandGallery();
+ loadSavedBrandGallery(brand);
 }
 function renderBrandGallery(){
- const brand=brandSelect.value||activeBrand(),photos=brandPhotos[brand]||[];
+ const brand=brandSelect.value||activeBrand(),photos=photosForBrand(brand);
  document.getElementById('galleryTitle').textContent=brand+' Photo Gallery';
  document.getElementById('galleryCount').textContent=photos.length+' photos';
  galleryTrack.innerHTML='';
@@ -605,18 +618,18 @@ function renderBrandGallery(){
  galleryIndex=0;renderDots();renderAdminList();restartAutoSlide();
 }
 function renderDots(){
- const dots=document.getElementById('galleryDots'),photos=brandPhotos[brandSelect.value]||[];
+ const dots=document.getElementById('galleryDots'),photos=photosForBrand(brandSelect.value);
  dots.innerHTML='';
  photos.forEach((_,i)=>{const dot=document.createElement('span');dot.className='gallery-dot'+(i===galleryIndex?' active':'');dots.appendChild(dot)});
 }
 function moveGallery(direction){
- const photos=brandPhotos[brandSelect.value]||[];if(photos.length<2)return;
+ const photos=photosForBrand(brandSelect.value);if(photos.length<2)return;
  galleryIndex=(galleryIndex+direction+photos.length)%photos.length;
  galleryTrack.scrollTo({left:galleryTrack.children[galleryIndex].offsetLeft-galleryTrack.offsetLeft,behavior:'smooth'});renderDots();
 }
 function restartAutoSlide(){
  clearInterval(autoTimer);
- if(document.getElementById('autoSlideToggle').checked&&(brandPhotos[brandSelect.value]||[]).length>1)autoTimer=setInterval(()=>moveGallery(1),3500);
+ if(document.getElementById('autoSlideToggle').checked&&photosForBrand(brandSelect.value).length>1)autoTimer=setInterval(()=>moveGallery(1),3500);
 }
 function renderAdminList(){
  const list=document.getElementById('adminPhotoList'),photos=brandPhotos[brandSelect.value]||[];list.innerHTML='';
@@ -644,6 +657,8 @@ galleryTrack.addEventListener('mouseleave',restartAutoSlide);
 galleryTrack.addEventListener('touchstart',()=>clearInterval(autoTimer),{passive:true});
 galleryTrack.addEventListener('touchend',restartAutoSlide,{passive:true});
 model.addEventListener('change',()=>setBrand(activeBrand()));
+if([...model.options].some(option=>option.value==="Vivo V60"))model.value="Vivo V60";
+updateModel();
 setBrand(activeBrand(),false);
 
 </script>
