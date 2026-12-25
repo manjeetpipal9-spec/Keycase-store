@@ -2,7 +2,7 @@ const MODEL_GROUPS = {"Apple":["iPhone 18 Pro Max","iPhone 18 Pro","iPhone 18","
 const SITE = "https://keycase.store";
 const SAMPLE_IMAGE = "https://nmfngctyvkhpaqngbuyw.supabase.co/storage/v1/object/public/keycase-media/products/1795944448162-1695f4f3-2c17-4e75-b91e-8da221543436.png";
 const esc = (v) => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slug = (v) => String(v).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slug = (v) => String(v).replace(/\\+/g," plus ").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const allModels = Object.entries(MODEL_GROUPS).flatMap(([brand, models]) => models.map(model => ({brand,model,slug:slug(brand+" "+model)})));
 function pageHtml(item) {
   const {brand,model}=item, name=brand+" "+model, title=name+" Crystal Clear Mobile Cover | KEYCASE.STORE";
