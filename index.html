@@ -1787,6 +1787,7 @@ a.banner-cta,
 <label style="display:block;margin:10px 0 5px">Google Account Email</label><input id="checkoutEmail" type="email" readonly aria-readonly="true" autocomplete="email" placeholder="Sign in with Google to add your email" style="width:100%;padding:11px;border:1px solid #ddd;background:#f7f7f7">
 <label style="display:block;margin:10px 0 5px">Full Delivery Address *</label><textarea id="checkoutAddress" required rows="3" style="width:100%;padding:11px;border:1px solid #ddd"></textarea>
 <label style="display:block;margin:10px 0 5px">PIN Code *</label><input id="checkoutPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Enter 6-digit PIN Code" style="width:100%;padding:11px;border:1px solid #ddd">
+<div id="checkoutPincodeStatus" class="notice hidden" role="status" aria-live="polite"></div>
 
 
 <div id="checkoutMessage" class="notice hidden"></div><div class="cart-pay-wrap"><button id="checkoutPay" type="submit" class="add" style="margin-top:12px">CONTINUE TO SECURE PAYMENT</button><p style="font-size:12px;color:#777">Final prices and stock are checked securely before payment.</p></div>
@@ -2282,8 +2283,29 @@ document.addEventListener('click',e=>{
  else if(b.dataset.minus){const x=cart.find(y=>String(y.product_id)===String(id));if(x)x.quantity--;cart=cart.filter(y=>y.quantity>0);}
  saveCart();
 });
+const DELHI_PIN_CODES=new Set(["110001","110002","110003","110004","110005","110006","110007","110008","110009","110010","110011","110012","110013","110014","110015","110016","110017","110018","110019","110020","110021","110022","110023","110024","110025","110026","110027","110028","110029","110030","110031","110032","110033","110034","110035","110036","110037","110038","110039","110040","110041","110042","110043","110044","110045","110046","110047","110048","110049","110051","110052","110053","110054","110055","110056","110057","110058","110059","110060","110061","110062","110063","110064","110065","110066","110067","110068","110069","110070","110071","110072","110073","110074","110075","110076","110077","110078","110080","110081","110082","110083","110084","110085","110086","110087","110088","110089","110090","110091","110092","110093","110094","110095","110096","110097","110099","110102","110106","110110","110119","110124","110151","110195"]);
+function validateDelhiCheckoutPin(showStatus=true){
+ const pin=String($('checkoutPincode').value||'').trim();
+ const status=$('checkoutPincodeStatus');
+ if(!/^\d{6}$/.test(pin)){
+  if(showStatus&&status){status.classList.remove('hidden');status.textContent='Please enter a valid 6-digit PIN Code.';status.style.color='#b42318';}
+  return false;
+ }
+ if(!DELHI_PIN_CODES.has(pin)){
+  if(showStatus&&status){status.classList.remove('hidden');status.textContent='Sorry! Currently, we deliver only within Delhi.';status.style.color='#b42318';}
+  return false;
+ }
+ if(showStatus&&status){status.classList.remove('hidden');status.textContent='Delhi delivery available! You can place your order.';status.style.color='#15803d';}
+ return true;
+}
+$('checkoutPincode').addEventListener('input',()=>{
+ const pin=String($('checkoutPincode').value||'').trim();
+ if(pin.length===6)validateDelhiCheckoutPin(true);
+ else $('checkoutPincodeStatus').classList.add('hidden');
+});
 $('checkoutForm').onsubmit=async e=>{
  e.preventDefault();if(!cart.length)return;
+ if(!validateDelhiCheckoutPin(true)){ $('checkoutPay').disabled=false; $('checkoutPincode').focus(); return; }
  const btn=$('checkoutPay'),msg=$('checkoutMessage');
  let session=kcProfileSession;
  try{
