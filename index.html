@@ -4055,3 +4055,42 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
   transform-origin:center center!important;
 }
 </style>
+
+
+<style id="kc-christmas-snow-covered-ground">
+/* A continuous snowy ground beneath the trees and sleigh on every ₹199/₹399 CTA and checkout ribbon. */
+#crystalClearSection .kc-festive-above-cart,
+#crystalPremiumSection .kc-festive-above-cart{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+#crystalClearSection .kc-festive-above-cart::after,
+#crystalPremiumSection .kc-festive-above-cart::after{
+  content:""!important;
+  position:absolute!important;
+  left:-2%!important;right:-2%!important;bottom:-1px!important;
+  height:11px!important;
+  z-index:3!important;
+  display:block!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 7% 100%,#fff 0 55%,transparent 57%),
+    radial-gradient(ellipse at 22% 100%,#f8fbff 0 59%,transparent 61%),
+    radial-gradient(ellipse at 40% 100%,#fff 0 57%,transparent 59%),
+    radial-gradient(ellipse at 59% 100%,#f7fbff 0 60%,transparent 62%),
+    radial-gradient(ellipse at 78% 100%,#fff 0 58%,transparent 60%),
+    radial-gradient(ellipse at 96% 100%,#f8fbff 0 56%,transparent 58%),
+    linear-gradient(to bottom,transparent 0 28%,#f8fbff 32% 100%)!important;
+  filter:drop-shadow(0 -1px 1px rgba(255,255,255,.3))!important;
+}
+#crystalClearSection .kc-confidence-trees,
+#crystalClearSection .kc-confidence-santa,
+#crystalClearSection .kc-confidence-message,
+#crystalPremiumSection .kc-confidence-trees,
+#crystalPremiumSection .kc-confidence-santa,
+#crystalPremiumSection .kc-confidence-message{
+  position:relative!important;
+  z-index:4!important;
+}
+</style>
