@@ -66,6 +66,7 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 <button data-tab="collections">Designer / New Arrivals / Premium</button>
 <button data-tab="magsafe-images">MagSafe Images</button>
 <button data-tab="models">Phone Models</button>
+<button data-tab="brand-gallery">Brand Photo Gallery</button>
 <button data-tab="free-tempered">Free Tempered Gift</button><button data-tab="festive-offer">₹399 Festive Offer</button>
 <button data-tab="offers">Offers & Discounts</button>
 <button data-tab="orders">Orders</button>
@@ -162,6 +163,28 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 </form></div>
 </section>
 
+<section id="tab-brand-gallery" class="panel">
+<div class="card">
+<h2>Brand-wise Phone Cover Photo Gallery</h2>
+<p class="muted">Upload multiple cover photos for a brand. The same brand gallery can be shown on every matching phone-model page. Photos are stored in the existing keycase-media bucket; this feature does not change checkout or payment settings.</p>
+<form id="brandGalleryForm">
+<div class="grid">
+<div><label>Phone Brand *</label><select id="brandGalleryBrand" required>
+<option value="">Choose brand</option>
+<option>Apple</option><option>Samsung</option><option>Vivo</option><option>OPPO</option><option>OnePlus</option><option>Xiaomi</option><option>Redmi</option><option>POCO</option><option>realme</option><option>Motorola</option><option>Google Pixel</option><option>iQOO</option><option>Nothing</option><option>CMF</option><option>Infinix</option><option>TECNO</option><option>Lava</option><option>itel</option><option>Honor</option><option>ASUS</option><option>HMD</option><option>Jio</option>
+</select></div>
+<div><label>Upload Photos (select multiple)</label><input id="brandGalleryFiles" type="file" accept="image/*" multiple required><div class="muted">Maximum 8 MB per image. JPG, PNG, WEBP supported.</div></div>
+</div>
+<div class="checks"><label><input id="brandGalleryActive" type="checkbox" checked> Show photos to customers</label></div>
+<div class="actions"><button id="brandGalleryUploadBtn">Upload Brand Photos</button><button type="button" class="secondary" id="brandGalleryReloadBtn">Refresh Gallery</button></div>
+</form>
+<div id="brandGalleryMsg" class="notice hidden"></div>
+</div>
+<div class="card"><h2>Uploaded Brand Photos</h2><p class="muted">Use the arrows to change the customer slider order. Turn off Published to hide a photo without deleting it.</p>
+<div class="tablewrap"><table><thead><tr><th>Photo</th><th>Brand</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead><tbody id="brandGalleryList"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+</div>
+</section>
+
 <section id="tab-models" class="panel">
 <div class="card"><h2>Crystal Clear Phone Model Catalogue</h2>
 <p class="muted">Add models by brand. Put one model per line. These additions appear in both ₹199 and ₹399 Crystal Clear selectors. Keep the brand spelling consistent with the storefront list.</p>
@@ -251,11 +274,79 @@ async function uploadImage(file,folder){
  if(error)throw new Error("Image upload failed: "+error.message);
  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
+let brandGalleryRows=[];
+function brandGalleryNote(message,type=""){const el=$("brandGalleryMsg");el.textContent=message;el.className="notice"+(type?" "+type:"");}
+async function loadBrandGalleryPhotos(){
+ const {data,error}=await db.from("brand_gallery_photos").select("*").order("brand",{ascending:true}).order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+ if(error){brandGalleryNote("Gallery load error: "+error.message,"error");$("brandGalleryList").innerHTML='<tr><td colspan="5">Could not load photos. Apply supabase/brand-gallery-setup.sql first.</td></tr>';return;}
+ brandGalleryRows=data||[];
+ renderBrandGalleryRows();
+}
+function renderBrandGalleryRows(){
+ const body=$("brandGalleryList");body.innerHTML="";
+ if(!brandGalleryRows.length){body.innerHTML='<tr><td colspan="5">No brand photos uploaded yet.</td></tr>';return;}
+ brandGalleryRows.forEach((row,index)=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML='<td><img class="thumb" src="'+esc(row.image_url)+'" alt="'+esc(row.alt_text||row.brand)+'"></td><td class="rowtitle">'+esc(row.brand)+'</td><td>'+Number(row.sort_order||0)+'</td><td><span class="pill">'+(row.is_active?"Published":"Hidden")+'</span></td><td><div class="actions" style="margin:0"><button type="button" class="secondary" data-gallery-up="'+esc(row.id)+'" '+(index===0||brandGalleryRows[index-1].brand!==row.brand?"disabled":"")+'>↑</button><button type="button" class="secondary" data-gallery-down="'+esc(row.id)+'" '+(index===brandGalleryRows.length-1||brandGalleryRows[index+1].brand!==row.brand?"disabled":"")+'>↓</button><button type="button" class="secondary" data-gallery-toggle="'+esc(row.id)+'">'+(row.is_active?"Hide":"Publish")+'</button><button type="button" class="danger" data-gallery-delete="'+esc(row.id)+'">Delete</button></div></td>';
+  body.appendChild(tr);
+ });
+ body.querySelectorAll("[data-gallery-up],[data-gallery-down]").forEach(btn=>btn.onclick=()=>moveBrandGalleryPhoto(btn.dataset.galleryUp||btn.dataset.galleryDown,btn.hasAttribute("data-gallery-up")?-1:1));
+ body.querySelectorAll("[data-gallery-toggle]").forEach(btn=>btn.onclick=()=>toggleBrandGalleryPhoto(btn.dataset.galleryToggle));
+ body.querySelectorAll("[data-gallery-delete]").forEach(btn=>btn.onclick=()=>deleteBrandGalleryPhoto(btn.dataset.galleryDelete));
+}
+async function moveBrandGalleryPhoto(id,direction){
+ const row=brandGalleryRows.find(x=>x.id===id);if(!row)return;
+ const peers=brandGalleryRows.filter(x=>x.brand===row.brand).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
+ const i=peers.findIndex(x=>x.id===id),j=i+direction;if(j<0||j>=peers.length)return;
+ const a=peers[i],b=peers[j],aOrder=a.sort_order||0,bOrder=b.sort_order||0;
+ const [ra,rb]=await Promise.all([
+  db.from("brand_gallery_photos").update({sort_order:bOrder,updated_at:new Date().toISOString()}).eq("id",a.id),
+  db.from("brand_gallery_photos").update({sort_order:aOrder,updated_at:new Date().toISOString()}).eq("id",b.id)
+ ]);
+ if(ra.error||rb.error){brandGalleryNote((ra.error||rb.error).message,"error");return;}
+ await loadBrandGalleryPhotos();
+}
+async function toggleBrandGalleryPhoto(id){
+ const row=brandGalleryRows.find(x=>x.id===id);if(!row)return;
+ const {error}=await db.from("brand_gallery_photos").update({is_active:!row.is_active,updated_at:new Date().toISOString()}).eq("id",id);
+ if(error){brandGalleryNote(error.message,"error");return;}await loadBrandGalleryPhotos();
+}
+async function deleteBrandGalleryPhoto(id){
+ const row=brandGalleryRows.find(x=>x.id===id);if(!row)return;
+ if(!confirm("Delete this "+row.brand+" photo?"))return;
+ const {error}=await db.from("brand_gallery_photos").delete().eq("id",id);
+ if(error){brandGalleryNote(error.message,"error");return;}
+ if(row.storage_path){const removed=await db.storage.from(BUCKET).remove([row.storage_path]);if(removed.error)brandGalleryNote("Photo record deleted; storage cleanup warning: "+removed.error.message,"error");}
+ await loadBrandGalleryPhotos();
+}
+$("brandGalleryForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("brandGalleryUploadBtn"),brand=$("brandGalleryBrand").value,files=Array.from($("brandGalleryFiles").files||[]);
+ if(!brand||!files.length){brandGalleryNote("Choose a brand and at least one photo.","error");return;}
+ if(files.some(file=>!file.type.startsWith("image/")||file.size>8*1024*1024)){brandGalleryNote("Each file must be an image no larger than 8 MB.","error");return;}
+ btn.disabled=true;
+ try{
+  let nextOrder=Math.max(-1,...brandGalleryRows.filter(x=>x.brand===brand).map(x=>Number(x.sort_order)||0))+1;
+  for(const file of files){
+   const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+   const path="brand-gallery/"+slugify(brand)+"/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;
+   const upload=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});
+   if(upload.error)throw upload.error;
+   const imageUrl=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+   const insert=await db.from("brand_gallery_photos").insert({brand,image_url:imageUrl,storage_path:path,alt_text:brand+" mobile cover",sort_order:nextOrder++,is_active:$("brandGalleryActive").checked,created_by:currentUser?.id||null}).select().single();
+   if(insert.error){await db.storage.from(BUCKET).remove([path]);throw insert.error;}
+  }
+  $("brandGalleryFiles").value="";
+  brandGalleryNote(files.length+" photo(s) uploaded for "+brand+".","success");
+  await loadBrandGalleryPhotos();
+ }catch(error){brandGalleryNote("Upload failed: "+(error.message||String(error)),"error");}
+ finally{btn.disabled=false;}
+};
+$("brandGalleryReloadBtn").onclick=loadBrandGalleryPhotos;
 async function showApp(user){
  await requireAdmin(user);currentUser=user;
  $("adminEmail").textContent=user.email||"Admin";
  $("loginCard").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
- await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadVideoSection(),loadMagSafeButtonImages(),loadFreeTemperedImages(),loadFestiveOfferImage(),loadCrystalPhoneModels()]);
+ await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadVideoSection(),loadMagSafeButtonImages(),loadFreeTemperedImages(),loadFestiveOfferImage(),loadCrystalPhoneModels(),loadBrandGalleryPhotos()]);
 }
 function clearProduct(){
  $("productForm").reset();$("productId").value="";$("pStock").value=0;$("pUnlimitedStock").checked=false;$("pStock").disabled=false;$("pSort").value=0;$("pActive").checked=true;$("pPrimaryVariant").checked=true;$("pDesignGroup").value="";
@@ -589,7 +680,7 @@ $("loginForm").onsubmit=async e=>{
  finally{btn.disabled=false;}
 };
 $("logout").onclick=async()=>{await db.auth.signOut();currentUser=null;$("app").classList.add("hidden");$("loginCard").classList.remove("hidden");$("logout").classList.add("hidden");};
-$("refreshAll").onclick=async()=>{await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadMagSafeButtonImages(),loadFreeTemperedImages(),loadCrystalPhoneModels()]);note("All data refreshed.","success");};
+$("refreshAll").onclick=async()=>{await Promise.all([loadProducts(),loadCategories(),loadBanners(),loadCollections(),loadOrders(),loadReviews(),loadOffers(),loadMagSafeButtonImages(),loadFreeTemperedImages(),loadCrystalPhoneModels(),loadBrandGalleryPhotos()]);note("All data refreshed.","success");};
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));
  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id==="tab-"+btn.dataset.tab));
