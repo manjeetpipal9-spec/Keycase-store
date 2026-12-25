@@ -2162,7 +2162,6 @@ async function loadFestivalBanner(){
      media.decoding='async';media.loading='eager';
     }
     media.className='kc-seasonal-banner-media';frame.appendChild(media);el.replaceChildren(frame);
-    if(cfg.snow_enabled!==false){const snow=document.createElement('span');snow.className='kc-seasonal-banner-snow';snow.setAttribute('aria-hidden','true');el.appendChild(snow);}
    };
    document.querySelectorAll('.kc-festive-above-cart').forEach(apply);
    if(!window.__kcFestivalBannerObserver){
@@ -4279,19 +4278,4 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
 .kc-festive-above-cart.kc-seasonal-banner-active::after{display:none!important;content:none!important}
 .kc-seasonal-banner-frame{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;z-index:1!important;overflow:hidden!important}
 .kc-seasonal-banner-media{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
-.kc-seasonal-banner-snow{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;pointer-events:none!important;opacity:.82!important;
- background-image:
-  radial-gradient(circle,rgba(255,255,255,.98) 0 1px,transparent 1.8px),
-  radial-gradient(circle,rgba(255,255,255,.94) 0 1.5px,transparent 2.4px),
-  radial-gradient(circle,rgba(235,247,255,.9) 0 2px,transparent 3px),
-  radial-gradient(circle,rgba(255,255,255,.88) 0 1.2px,transparent 2px);
- background-size:37px 43px,59px 61px,83px 79px,113px 97px;
- background-position:3px -43px,21px -61px,47px -79px,76px -97px;
- animation:kcSeasonalBannerSnowFall 6.2s linear infinite!important;
-}
-@keyframes kcSeasonalBannerSnowFall{
- from{background-position:3px -43px,21px -61px,47px -79px,76px -97px}
- to{background-position:19px 115px,7px 139px,69px 157px,48px 151px}
-}
-@media(prefers-reduced-motion:reduce){.kc-seasonal-banner-snow{animation:none!important}}
 </style>
