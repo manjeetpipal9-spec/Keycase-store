@@ -1670,6 +1670,45 @@ body.kc-crystal399-page .kc-festive-above-cart:before{
 }
 @media(prefers-reduced-motion:reduce){.kc-festive-above-cart:before{animation:none!important}}
 </style>
+
+<style id="kc-shared-compact-confidence-ribbon">
+/* One shared compact ribbon style for ₹199 and ₹399 product result cards. */
+.kc-crystal-match{display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:0!important}
+.kc-crystal-match>div:first-child{min-width:0!important;flex:1 1 100%!important}
+.kc-crystal-match .kc-festive-above-cart{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;
+ order:2!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;min-height:22px!important;height:22px!important;box-sizing:border-box!important;
+ margin:5px 0 0!important;padding:2px 5px!important;overflow:hidden!important;
+ border:1px solid #b99a62!important;border-radius:4px!important;
+ background-color:#090b0e!important;
+ background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),linear-gradient(180deg,#17191d 0%,#080a0d 100%)!important;
+ background-size:29px 23px,auto!important;color:#fff!important;
+ box-shadow:0 1px 4px rgba(0,0,0,.15)!important;text-shadow:none!important;
+ white-space:normal!important;position:relative!important;
+}
+.kc-crystal-match .kc-festive-above-cart:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+ background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.7px);
+ background-size:37px 29px;animation:kcConfidenceRibbonSnow 6s linear infinite;
+}
+.kc-crystal-match .kc-confidence-trees,.kc-crystal-match .kc-confidence-santa{
+ position:relative!important;z-index:1!important;flex:0 0 auto!important;
+ font-size:10px!important;line-height:1!important;white-space:nowrap!important;
+}
+.kc-crystal-match .kc-confidence-message{
+ position:relative!important;z-index:1!important;flex:1 1 auto!important;min-width:0!important;
+ font-size:clamp(7px,1.9vw,9px)!important;font-weight:800!important;line-height:1.1!important;
+ text-align:center!important;white-space:nowrap!important;
+}
+.kc-crystal-match .kc-confidence-message b{color:#ff9b16!important;white-space:nowrap!important}
+.kc-crystal-match>.add{order:3!important;position:relative!important;z-index:1!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;margin-top:5px!important}
+@media(max-width:380px){
+ .kc-crystal-match .kc-confidence-trees,.kc-crystal-match .kc-confidence-santa{font-size:9px!important}
+ .kc-crystal-match .kc-confidence-message{font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){.kc-crystal-match .kc-festive-above-cart:before{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="kc-header">
@@ -2293,7 +2332,7 @@ function renderCrystalClear(price,mode,modelOverride){
   return phoneMatch&&magMatch;
  });
  const productLabel=price===399?'Premium Crystal Clear · ANTI-YELLOWING · SCRATCH-PROOF':'Crystal Clear Cover';
-  result.innerHTML=list.length?list.map(p=>{const price=Number(p.price)||0,mrp=Number(p.mrp)||0,discount=mrp>price&&price>0?Math.round((mrp-price)*100/mrp):0;return '<div class="kc-crystal-match"><div><b>'+esc(selectedBrand)+' · '+esc(selectedModel)+'</b><small>'+productLabel+' · '+(mode==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'</small><div class="kc-price-line"><strong>'+money(price)+'</strong>'+(mrp>price?'<span class="kc-mrp">'+money(mrp)+'</span><span class="kc-discount">'+discount+'% OFF</span>':'')+'</div><span class="kc-free-delivery"><span class="kc-delivery-truck" aria-hidden="true"><svg viewBox="0 0 42 22" width="25" height="16" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#16803b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7M0 10h8M3 15h5"/><path d="M11 5h17v11H11zM28 9h6l5 5v2H28z"/><circle cx="17" cy="17" r="2.5" fill="#fff"/><circle cx="34" cy="17" r="2.5" fill="#fff"/></g></svg></span> FREE DELIVERY</span></div>'+(price===399?'<div class="kc-festive-above-cart" role="note"><span class="kc-confidence-trees" aria-hidden="true">🎄 ❄ 🎄</span><span class="kc-confidence-message">Shop with Confidence at <b>KEYCASE.STORE</b></span><span class="kc-confidence-santa" aria-hidden="true">🛷🎅🦌</span></div>':'')+'<button type="button" class="add" data-crystal-checkout="'+esc(p.id)+'" data-crystal-brand="'+esc(selectedBrand)+'" data-crystal-model="'+esc(selectedModel)+'" data-crystal-mag="'+(mode==='with'?'With MagSafe':'Without MagSafe')+'" style="background:#1877F2!important;background-color:#1877F2!important;background-image:none!important;color:#fff!important;border:0!important">CHECKOUT</button>'+'</div>'}).join(''):'<div class="kc-crystal-match"><div><b>A cover is not available for this selection yet.</b><small>Try another phone model.</small></div></div>';
+  result.innerHTML=list.length?list.map(p=>{const price=Number(p.price)||0,mrp=Number(p.mrp)||0,discount=mrp>price&&price>0?Math.round((mrp-price)*100/mrp):0;return '<div class="kc-crystal-match"><div><b>'+esc(selectedBrand)+' · '+esc(selectedModel)+'</b><small>'+productLabel+' · '+(mode==='with'?'WITH MAGSAFE':'WITHOUT MAGSAFE')+'</small><div class="kc-price-line"><strong>'+money(price)+'</strong>'+(mrp>price?'<span class="kc-mrp">'+money(mrp)+'</span><span class="kc-discount">'+discount+'% OFF</span>':'')+'</div><span class="kc-free-delivery"><span class="kc-delivery-truck" aria-hidden="true"><svg viewBox="0 0 42 22" width="25" height="16" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#16803b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7M0 10h8M3 15h5"/><path d="M11 5h17v11H11zM28 9h6l5 5v2H28z"/><circle cx="17" cy="17" r="2.5" fill="#fff"/><circle cx="34" cy="17" r="2.5" fill="#fff"/></g></svg></span> FREE DELIVERY</span></div>'+(price===199||price===399?'<div class="kc-festive-above-cart" role="note"><span class="kc-confidence-trees" aria-hidden="true">🎄 ❄</span><span class="kc-confidence-message">Shop with Confidence at <b>KEYCASE.STORE</b></span><span class="kc-confidence-santa" aria-hidden="true">🛷🎅🦌</span></div>':'')+'<button type="button" class="add" data-crystal-checkout="'+esc(p.id)+'" data-crystal-brand="'+esc(selectedBrand)+'" data-crystal-model="'+esc(selectedModel)+'" data-crystal-mag="'+(mode==='with'?'With MagSafe':'Without MagSafe')+'" style="background:#1877F2!important;background-color:#1877F2!important;background-image:none!important;color:#fff!important;border:0!important">CHECKOUT</button>'+'</div>'}).join(''):'<div class="kc-crystal-match"><div><b>A cover is not available for this selection yet.</b><small>Try another phone model.</small></div></div>';
 }
 function demoProductRail(title,subtitle,images){return '<div class="demo-section-head"><div><h2>'+title+'</h2><p>'+subtitle+'</p></div></div><div class="horizontal-rail">'+images.map((u,i)=>'<article class="demo-product-card"><img src="'+u+'" alt="KEYCASE demo product '+(i+1)+'" loading="lazy"><div class="info"><small>KEYCASE · DEMO PREVIEW</small><h3>'+['Minimal Designer Case','Premium Printed Case','Everyday Protection','Everyday Protection'][i%4]+'</h3><p>Actual photos and prices will come from the Admin Panel.</p><span class="demo-tag">SAMPLE DESIGN</span></div></article>').join('')+'</div>'}function renderBestSellers(){const available=products.filter(p=>!isCrystalProduct(p)&&isCatalogVisible(p));const featured=available.filter(p=>p.is_featured===true);const list=(featured.length?featured:available).slice(0,8);$('bestSellersSection').classList.remove('hidden');$('bestSellers').innerHTML=list.length?'<div class="demo-section-head"><div><h2>Best Sellers</h2><p>Customer favourites from KEYCASE</p></div></div><div class="horizontal-rail">'+list.map(productCard).join('')+'</div>':demoProductRail('Best Sellers','Explore the styles customers love',["https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?auto=format&fit=crop&w=1200&q=85"])}
 function renderDeviceFinder(){
