@@ -595,7 +595,6 @@ function setBrand(brand,changeModel=false){
 function renderBrandGallery(){
  const brand=brandSelect.value||activeBrand(),photos=brandPhotos[brand]||[];
  document.getElementById('galleryTitle').textContent=brand+' Photo Gallery';
- document.getElementById('galleryEmptyBrand').textContent=brand+' photos will appear here';
  document.getElementById('galleryCount').textContent=photos.length+' photos';
  galleryTrack.innerHTML='';
  if(!photos.length){
