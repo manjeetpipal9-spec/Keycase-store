@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Vivo V60 Crystal Clear & Anti-Yellow Covers | KEYCASE.STORE — Private Preview</title>
-<meta name="description" content="Private preview of a model-specific KEYCASE.STORE landing page for Crystal Clear and Anti-Yellow covers, with MagSafe and Non-MagSafe choices.">
+<meta name="description" content="Private preview of a model-specific KEYCASE.STORE landing page for Crystal Clear and Anti-Yellow covers, with MagSafe and Non-Mag choices.">
 <style>
 :root{--ink:#171717;--muted:#667085;--orange:#ff9900;--line:#e6e6e6;--blue:#1877f2}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
@@ -50,31 +50,31 @@ footer{text-align:center;color:#667085;background:#f7f7f7;padding:18px;font-size
 <option value="OnePlus 13" data-brand="OnePlus">OnePlus 13</option>
 </select>
 </div>
-<div class="pills"><span class="pill">Crystal Clear Cover</span><span class="pill">Transparent Back Cover</span><span class="pill">Anti-Yellow Option</span><span class="pill">MagSafe / Non-MagSafe</span></div>
+<div class="pills"><span class="pill">Crystal Clear Cover</span><span class="pill">Transparent Back Cover</span><span class="pill">Anti-Yellow Option</span><span class="pill">MagSafe / Non-Mag</span></div>
 <section class="product" aria-labelledby="basicTitle">
 <h2 id="basicTitle">Crystal Clear Cover</h2><p class="sub">₹199 collection · clear transparent finish</p>
 <div class="price">₹199 <small>Crystal Clear</small></div>
 <div class="choices" data-product="199">
-<button class="choice" type="button" aria-pressed="true" data-choice="Non-MagSafe">Non-MagSafe<span>Without magnetic ring</span></button>
+<button class="choice" type="button" aria-pressed="true" data-choice="Non-Mag">Non-Mag<span>Without magnetic ring</span></button>
 <button class="choice" type="button" aria-pressed="false" data-choice="MagSafe">MagSafe<span>With magnetic ring</span></button>
 </div>
-<div class="status" id="status199" role="status">Preview selection: Vivo V60 · Non-MagSafe · ₹199</div>
+<div class="status" id="status199" role="status">Preview selection: Vivo V60 · Non-Mag · ₹199</div>
 <button class="cta" type="button" disabled>PREVIEW ONLY — STORE CONNECTION NOT ENABLED</button>
 </section>
 <section class="product" aria-labelledby="premiumTitle">
 <h2 id="premiumTitle">Premium Crystal Clear — Anti-Yellow</h2><p class="sub">₹399 collection · anti-yellowing and scratch-proof product description</p>
 <div class="price">₹399 <small>Premium Anti-Yellow</small></div>
 <div class="choices" data-product="399">
-<button class="choice" type="button" aria-pressed="true" data-choice="Non-MagSafe">Non-MagSafe<span>Without magnetic ring</span></button>
+<button class="choice" type="button" aria-pressed="true" data-choice="Non-Mag">Non-Mag<span>Without magnetic ring</span></button>
 <button class="choice" type="button" aria-pressed="false" data-choice="MagSafe">MagSafe<span>With magnetic ring</span></button>
 </div>
-<div class="status" id="status399" role="status">Preview selection: Vivo V60 · Non-MagSafe · ₹399</div>
+<div class="status" id="status399" role="status">Preview selection: Vivo V60 · Non-Mag · ₹399</div>
 <button class="cta" type="button" disabled>PREVIEW ONLY — STORE CONNECTION NOT ENABLED</button>
 </section>
 <section class="faq">
 <h2>Frequently asked questions</h2>
 <div class="faq"><h3>Will this cover fit my phone?</h3><p id="fitAnswer">This preview is for Vivo V60. The live page must confirm the exact model against the store's approved compatibility data before accepting an order.</p></div>
-<div class="faq"><h3>Can I choose MagSafe or Non-MagSafe?</h3><p>Both options are displayed here as requested. The production page will pass the selected option into the existing store flow only after the matching product is verified.</p></div>
+<div class="faq"><h3>Can I choose MagSafe or Non-Mag?</h3><p>Both options are displayed here as requested. The production page will pass the selected option into the existing store flow only after the matching product is verified.</p></div>
 <div class="faq"><h3>What is the difference between Crystal Clear and Anti-Yellow?</h3><p>Crystal Clear is the ₹199 collection. The ₹399 premium collection is described by the store as Anti-Yellow and Scratch-Proof.</p></div>
 </section>
 </main>
@@ -88,7 +88,7 @@ function updateModel(){
  document.getElementById('intro').textContent='Explore transparent Crystal Clear and Anti-Yellow mobile cover options for '+name+'. Choose the cover type and MagSafe style that matches the product you need.';
  document.getElementById('fitAnswer').textContent='This preview is for '+name+'. The live page must confirm the exact model against the store’s approved compatibility data before accepting an order.';
  document.querySelectorAll('[data-product]').forEach(group=>{
-  const selected=group.querySelector('[aria-pressed=true]')?.dataset.choice||'Non-MagSafe';
+  const selected=group.querySelector('[aria-pressed=true]')?.dataset.choice||'Non-Mag';
   document.getElementById('status'+group.dataset.product).textContent='Preview selection: '+brand+' '+name+' · '+selected+' · ₹'+group.dataset.product;
  });
 }
