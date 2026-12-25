@@ -31,6 +31,33 @@ select{width:100%;padding:13px;border:1px solid #d0d5dd;border-radius:8px;backgr
 .faq{border-top:1px solid var(--line);padding:17px 0}.faq h3{font-size:16px;margin:0 0 5px}.faq p{margin:0;color:#475467;font-size:14px}
 footer{text-align:center;color:#667085;background:#f7f7f7;padding:18px;font-size:12px}
 @media(max-width:480px){main{padding:16px 13px 40px}.choices{gap:7px}.choice{padding:10px 5px}}
+
+.brand-gallery{margin:22px 0;border:1px solid var(--line);border-radius:14px;padding:15px;overflow:hidden}
+.gallery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.gallery-head h2{font-size:19px;margin:0}.gallery-note{font-size:12px;color:var(--muted);margin:3px 0 0}
+.gallery-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 1px 10px}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-slide{flex:0 0 min(72%,230px);height:230px;border:1px solid var(--line);border-radius:10px;overflow:hidden;scroll-snap-align:center;background:#f7f7f7;display:flex;align-items:center;justify-content:center;position:relative}
+.gallery-slide img{width:100%;height:100%;object-fit:cover}
+.gallery-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f5f5f5,#e9edf2);color:#667085;text-align:center;padding:16px}
+.phone-mock{width:82px;height:145px;border:5px solid #30343b;border-radius:18px;background:linear-gradient(135deg,#fff,#dce4ed);box-shadow:0 8px 18px #0002;position:relative;margin-bottom:12px}
+.phone-mock:before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26px;height:5px;border-radius:5px;background:#30343b}
+.phone-mock:after{content:"";position:absolute;top:28px;left:12px;width:34px;height:34px;border-radius:10px;border:2px solid #9aa4b2;background:radial-gradient(circle,#aab6c4 2px,transparent 3px) 0 0/13px 13px}
+.gallery-placeholder strong{font-size:13px}.gallery-placeholder small{font-size:11px;margin-top:3px}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+.gallery-controls button,.admin-actions button{border:1px solid #d0d5dd;background:#fff;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}
+.gallery-dots{display:flex;gap:6px}.gallery-dot{width:7px;height:7px;border-radius:50%;background:#d0d5dd}.gallery-dot.active{background:#30343b;width:18px;border-radius:9px}
+.admin-demo{margin:24px 0;border:1px solid #d0d5dd;border-radius:14px;padding:16px;background:#fbfbfb}
+.admin-demo h2{margin:0 0 4px;font-size:20px}.admin-demo p{font-size:13px;color:#667085;margin:0 0 12px}
+.admin-demo label{margin-top:12px}.admin-demo input[type=file],.admin-demo select{width:100%;padding:10px;border:1px solid #d0d5dd;border-radius:8px;background:#fff}
+.admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px;margin-top:12px}
+.admin-photo{border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px;min-width:0}
+.admin-photo img{width:100%;height:105px;object-fit:cover;border-radius:6px;background:#eee}
+.admin-photo strong{display:block;font-size:11px;overflow-wrap:anywhere;margin:5px 0}
+.admin-actions{display:flex;gap:4px;flex-wrap:wrap}.admin-actions button{font-size:11px;padding:5px 7px}
+.admin-status{font-size:12px;background:#eef6ff;color:#174b7e;border-radius:8px;padding:9px;margin-top:12px}
+@media(max-width:480px){.gallery-slide{height:205px;flex-basis:78%}.brand-gallery,.admin-demo{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -484,6 +511,24 @@ footer{text-align:center;color:#667085;background:#f7f7f7;padding:18px;font-size
 </optgroup>
 </select>
 </div>
+
+<section class="brand-gallery" aria-label="Brand photo slider">
+ <div class="gallery-head"><div><h2 id="galleryTitle">Vivo Photo Gallery</h2><p class="gallery-note">Swipe to view photos · Auto-slide preview</p></div><span class="pill" id="galleryCount">0 photos</span></div>
+ <div class="gallery-track" id="galleryTrack" aria-live="polite">
+  <div class="gallery-slide"><div class="gallery-placeholder"><div class="phone-mock"></div><strong id="galleryEmptyBrand">Vivo photos will appear here</strong><small>Upload photos in the demo panel below</small></div></div>
+ </div>
+ <div class="gallery-controls"><button type="button" id="galleryPrev" aria-label="Previous photo">‹</button><div class="gallery-dots" id="galleryDots"></div><button type="button" id="galleryNext" aria-label="Next photo">›</button></div>
+</section>
+<section class="admin-demo" aria-labelledby="adminDemoTitle">
+ <h2 id="adminDemoTitle">Admin Panel — Brand Photo Manager</h2>
+ <p>Choose a brand, add multiple photos, reorder or remove them, and preview the customer slider above.</p>
+ <label for="adminBrand">Select brand</label><select id="adminBrand"></select>
+ <label for="brandPhotoFiles">Upload brand photos (multiple)</label><input id="brandPhotoFiles" type="file" accept="image/*" multiple>
+ <label><input type="checkbox" id="autoSlideToggle" checked style="width:auto;margin-right:7px">Enable automatic sliding</label>
+ <div class="admin-list" id="adminPhotoList"></div>
+ <div class="admin-status" id="adminStatus">Demo only: selected photos are previewed locally in this browser. They are not saved to the live Admin Panel or website.</div>
+</section>
+
 <div class="pills"><span class="pill">Crystal Clear Cover</span><span class="pill">Transparent Back Cover</span><span class="pill">Anti-Yellow Option</span><span class="pill">MagSafe / Non-Mag</span></div>
 <section class="product" aria-labelledby="basicTitle">
 <h2 id="basicTitle">Crystal Clear Cover</h2><p class="sub">₹199 collection · clear transparent finish</p>
@@ -534,5 +579,73 @@ document.querySelectorAll('[data-product]').forEach(group=>{
   document.getElementById('status'+group.dataset.product).textContent='Preview selection: '+model.selectedOptions[0].dataset.brand+' '+model.value+' · '+selected+' · ₹'+group.dataset.product;
  }));
 });
+
+const brandSelect=document.getElementById('adminBrand');
+const modelGroups=[...model.querySelectorAll('optgroup')];
+modelGroups.forEach(group=>{const option=document.createElement('option');option.value=group.label;option.textContent=group.label;brandSelect.appendChild(option)});
+const brandPhotos={};
+let galleryIndex=0,autoTimer=null;
+const galleryTrack=document.getElementById('galleryTrack');
+function activeBrand(){return model.selectedOptions[0].dataset.brand}
+function setBrand(brand,changeModel=false){
+ brandSelect.value=brand;
+ if(changeModel){const first=[...model.options].find(o=>o.dataset.brand===brand);if(first)model.value=first.value;updateModel()}
+ renderBrandGallery();
+}
+function renderBrandGallery(){
+ const brand=brandSelect.value||activeBrand(),photos=brandPhotos[brand]||[];
+ document.getElementById('galleryTitle').textContent=brand+' Photo Gallery';
+ document.getElementById('galleryEmptyBrand').textContent=brand+' photos will appear here';
+ document.getElementById('galleryCount').textContent=photos.length+' photos';
+ galleryTrack.innerHTML='';
+ if(!photos.length){
+  galleryTrack.innerHTML='<div class="gallery-slide"><div class="gallery-placeholder"><div class="phone-mock"></div><strong>'+brand+' photos will appear here</strong><small>Upload photos in the demo panel below</small></div></div>';
+ }else{
+  photos.forEach((photo,i)=>{const slide=document.createElement('div');slide.className='gallery-slide';const img=document.createElement('img');img.src=photo.url;img.alt=brand+' product photo '+(i+1);slide.appendChild(img);galleryTrack.appendChild(slide)});
+ }
+ galleryIndex=0;renderDots();renderAdminList();restartAutoSlide();
+}
+function renderDots(){
+ const dots=document.getElementById('galleryDots'),photos=brandPhotos[brandSelect.value]||[];
+ dots.innerHTML='';
+ photos.forEach((_,i)=>{const dot=document.createElement('span');dot.className='gallery-dot'+(i===galleryIndex?' active':'');dots.appendChild(dot)});
+}
+function moveGallery(direction){
+ const photos=brandPhotos[brandSelect.value]||[];if(photos.length<2)return;
+ galleryIndex=(galleryIndex+direction+photos.length)%photos.length;
+ galleryTrack.scrollTo({left:galleryTrack.children[galleryIndex].offsetLeft-galleryTrack.offsetLeft,behavior:'smooth'});renderDots();
+}
+function restartAutoSlide(){
+ clearInterval(autoTimer);
+ if(document.getElementById('autoSlideToggle').checked&&(brandPhotos[brandSelect.value]||[]).length>1)autoTimer=setInterval(()=>moveGallery(1),3500);
+}
+function renderAdminList(){
+ const list=document.getElementById('adminPhotoList'),photos=brandPhotos[brandSelect.value]||[];list.innerHTML='';
+ photos.forEach((photo,i)=>{
+  const card=document.createElement('div');card.className='admin-photo';
+  const img=document.createElement('img');img.src=photo.url;img.alt=photo.name;
+  const name=document.createElement('strong');name.textContent=photo.name;
+  const actions=document.createElement('div');actions.className='admin-actions';
+  [['↑',-1],['↓',1],['Remove',0]].forEach(([label,delta])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{if(delta===0){URL.revokeObjectURL(photo.url);photos.splice(i,1)}else{const j=i+delta;if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]]}renderBrandGallery()});actions.appendChild(b)});
+  card.append(img,name,actions);list.appendChild(card);
+ });
+}
+document.getElementById('brandPhotoFiles').addEventListener('change',event=>{
+ const brand=brandSelect.value;brandPhotos[brand]??=[];
+ [...event.target.files].forEach(file=>{if(file.type.startsWith('image/'))brandPhotos[brand].push({name:file.name,url:URL.createObjectURL(file)})});
+ event.target.value='';renderBrandGallery();
+ document.getElementById('adminStatus').textContent='Added '+brandPhotos[brand].length+' photo(s) for '+brand+'. Preview only — not uploaded to the live store.';
+});
+brandSelect.addEventListener('change',()=>{const first=[...model.options].find(o=>o.dataset.brand===brandSelect.value);if(first)model.value=first.value;updateModel();renderBrandGallery()});
+document.getElementById('galleryPrev').addEventListener('click',()=>moveGallery(-1));
+document.getElementById('galleryNext').addEventListener('click',()=>moveGallery(1));
+document.getElementById('autoSlideToggle').addEventListener('change',restartAutoSlide);
+galleryTrack.addEventListener('mouseenter',()=>clearInterval(autoTimer));
+galleryTrack.addEventListener('mouseleave',restartAutoSlide);
+galleryTrack.addEventListener('touchstart',()=>clearInterval(autoTimer),{passive:true});
+galleryTrack.addEventListener('touchend',restartAutoSlide,{passive:true});
+model.addEventListener('change',()=>setBrand(activeBrand()));
+setBrand(activeBrand(),false);
+
 </script>
 </body></html>
