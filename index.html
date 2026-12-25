@@ -4058,7 +4058,7 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
 
 
 <style id="kc-christmas-snow-covered-ground">
-/* A continuous snowy ground beneath the trees and sleigh on every ₹199/₹399 CTA and checkout ribbon. */
+/* Sculpted 3D snowdrifts beneath the Christmas trees and sleigh on all four product ribbons. */
 #crystalClearSection .kc-festive-above-cart,
 #crystalPremiumSection .kc-festive-above-cart{
   position:relative!important;
@@ -4069,20 +4069,29 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
 #crystalPremiumSection .kc-festive-above-cart::after{
   content:""!important;
   position:absolute!important;
-  left:-2%!important;right:-2%!important;bottom:-1px!important;
-  height:11px!important;
+  left:-3%!important;right:-3%!important;bottom:-2px!important;
+  height:17px!important;
   z-index:3!important;
   display:block!important;
   pointer-events:none!important;
+  border-radius:48% 52% 0 0 / 42% 48% 0 0!important;
   background:
-    radial-gradient(ellipse at 7% 100%,#fff 0 55%,transparent 57%),
-    radial-gradient(ellipse at 22% 100%,#f8fbff 0 59%,transparent 61%),
-    radial-gradient(ellipse at 40% 100%,#fff 0 57%,transparent 59%),
-    radial-gradient(ellipse at 59% 100%,#f7fbff 0 60%,transparent 62%),
-    radial-gradient(ellipse at 78% 100%,#fff 0 58%,transparent 60%),
-    radial-gradient(ellipse at 96% 100%,#f8fbff 0 56%,transparent 58%),
-    linear-gradient(to bottom,transparent 0 28%,#f8fbff 32% 100%)!important;
-  filter:drop-shadow(0 -1px 1px rgba(255,255,255,.3))!important;
+    radial-gradient(ellipse at 8% 12%,rgba(255,255,255,.98) 0 8%,transparent 23%),
+    radial-gradient(ellipse at 24% 48%,rgba(255,255,255,.96) 0 11%,transparent 26%),
+    radial-gradient(ellipse at 43% 18%,rgba(255,255,255,.98) 0 9%,transparent 24%),
+    radial-gradient(ellipse at 63% 43%,rgba(255,255,255,.97) 0 12%,transparent 27%),
+    radial-gradient(ellipse at 83% 16%,rgba(255,255,255,.98) 0 10%,transparent 24%),
+    radial-gradient(ellipse at 97% 45%,rgba(255,255,255,.95) 0 11%,transparent 25%),
+    linear-gradient(180deg,#ffffff 0%,#edf7ff 34%,#c9e0f5 73%,#f8fcff 100%)!important;
+  background-size:130% 190%!important;
+  background-position:0% 35%!important;
+  box-shadow:
+    0 -3px 5px rgba(255,255,255,.8),
+    0 -1px 5px rgba(160,202,235,.65),
+    inset 0 3px 4px rgba(255,255,255,.95),
+    inset 0 -3px 5px rgba(105,158,202,.22)!important;
+  filter:drop-shadow(0 -2px 2px rgba(190,220,245,.5))!important;
+  animation:kc-3d-snowdrift 5.5s ease-in-out infinite alternate!important;
 }
 #crystalClearSection .kc-confidence-trees,
 #crystalClearSection .kc-confidence-santa,
@@ -4092,5 +4101,14 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
 #crystalPremiumSection .kc-confidence-message{
   position:relative!important;
   z-index:4!important;
+}
+@keyframes kc-3d-snowdrift{
+  0%{background-position:0% 35%;filter:drop-shadow(0 -2px 2px rgba(190,220,245,.42)) brightness(1)}
+  50%{background-position:45% 25%;filter:drop-shadow(0 -3px 3px rgba(210,235,255,.72)) brightness(1.035)}
+  100%{background-position:100% 38%;filter:drop-shadow(0 -2px 3px rgba(190,220,245,.58)) brightness(1.015)}
+}
+@media(prefers-reduced-motion:reduce){
+  #crystalClearSection .kc-festive-above-cart::after,
+  #crystalPremiumSection .kc-festive-above-cart::after{animation:none!important}
 }
 </style>
