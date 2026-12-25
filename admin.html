@@ -194,7 +194,7 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 <form id="festivalBannerForm">
 <div class="grid">
 <div><label>Upload Festival Banner (Image / GIF / Video)</label><input id="festivalBannerFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm"></div>
-<div><label>Banner display</label><div class="checks"><label><input id="festivalBannerActive" type="checkbox" checked> Published on storefront</label><label><input id="festivalBannerSnow" type="checkbox" checked> Animated falling snow overlay</label></div></div>
+<div><label>Banner display</label><div class="checks"><label><input id="festivalBannerActive" type="checkbox" checked> Published on storefront</label></div></div>
 </div>
 <div id="festivalBannerPreview" class="muted" style="margin-top:12px">No festival banner uploaded yet.</div>
 <div class="actions"><button id="saveFestivalBannerBtn">Save &amp; Publish Festival Banner</button><button type="button" class="secondary" id="removeFestivalBannerBtn">Remove Banner</button></div>
@@ -452,7 +452,7 @@ $('crystalModelsForm').onsubmit=async e=>{
  }catch(error){note(error.message||String(error),'error');}
  finally{btn.disabled=false;}
 };
-let currentFestivalBanner={url:"",path:"",media_type:"image",is_active:false,snow_enabled:true};
+let currentFestivalBanner={url:"",path:"",media_type:"image",is_active:false,snow_enabled:false};
 function renderFestivalBannerPreview(){
  const box=$("festivalBannerPreview"),url=currentFestivalBanner.url||"";
  if(!url){box.textContent="No festival banner uploaded yet.";return;}
@@ -465,10 +465,9 @@ function renderFestivalBannerPreview(){
 async function loadFestivalBanner(){
  try{
   const settings=await readSiteSettings();
-  currentFestivalBanner=settings.festival_banner||{url:"",path:"",media_type:"image",is_active:false,snow_enabled:true};
+  currentFestivalBanner=settings.festival_banner||{url:"",path:"",media_type:"image",is_active:false,snow_enabled:false};
   $("festivalBannerActive").checked=!!currentFestivalBanner.is_active;
-  $("festivalBannerSnow").checked=currentFestivalBanner.snow_enabled!==false;
-  renderFestivalBannerPreview();
+    renderFestivalBannerPreview();
  }catch(error){note("Festival banner load error: "+error.message,"error");}
 }
 async function uploadFestivalBannerFile(file){
@@ -499,8 +498,7 @@ $("festivalBannerForm").onsubmit=async e=>{
   const file=$("festivalBannerFile").files[0];let next={...currentFestivalBanner};
   if(file){const uploaded=await uploadFestivalBannerFile(file);next={...next,...uploaded};}
   if(!next.url)throw new Error("Upload a banner image, GIF or video before publishing.");
-  next.is_active=$("festivalBannerActive").checked;next.snow_enabled=$("festivalBannerSnow").checked;
-  await saveFestivalBannerConfig(next);
+  next.is_active=$("festivalBannerActive").checked;  await saveFestivalBannerConfig(next);
   if(file&&currentFestivalBanner.path&&currentFestivalBanner.path!==next.path)await db.storage.from(BUCKET).remove([currentFestivalBanner.path]);
   currentFestivalBanner=next;$("festivalBannerFile").value="";
   note("Festival banner saved. Refresh the storefront to see it.","success");renderFestivalBannerPreview();
