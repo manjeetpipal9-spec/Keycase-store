@@ -4279,3 +4279,20 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
 .kc-seasonal-banner-frame{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;z-index:1!important;overflow:hidden!important}
 .kc-seasonal-banner-media{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
 </style>
+
+
+<style id="kc-uploaded-festive-banner-no-extra-snow">
+/* Uploaded festive artwork must remain untouched: remove every CSS snow layer over it. */
+#crystalClearSection .kc-festive-above-cart.kc-seasonal-banner-active::before,
+#crystalClearSection .kc-festive-above-cart.kc-seasonal-banner-active::after,
+#crystalPremiumSection .kc-festive-above-cart.kc-seasonal-banner-active::before,
+#crystalPremiumSection .kc-festive-above-cart.kc-seasonal-banner-active::after,
+.kc-crystal-match .kc-festive-above-cart.kc-seasonal-banner-active::before,
+.kc-crystal-match .kc-festive-above-cart.kc-seasonal-banner-active::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  animation:none!important;
+  box-shadow:none!important;
+}
+</style>
