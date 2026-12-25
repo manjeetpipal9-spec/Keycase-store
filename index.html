@@ -2880,7 +2880,7 @@ html body .kc-variant-tabs .kc-variant-tab .kc-variant-image{
 
 
 <style id="kc-reference-christmas-confidence-ribbon">
-/* Match the user's exact Christmas banner prompt; only the existing ribbon's appearance changes. */
+/* Correct, separate sizing for the trees, centered message and Santa artwork. */
 body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
   display:flex!important;align-items:center!important;justify-content:space-between!important;
@@ -2893,8 +2893,7 @@ body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart{
   text-shadow:none!important;white-space:nowrap!important;
 }
 body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart:before{
-  content:"";position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
-  opacity:.82!important;
+  content:"";position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;opacity:.82!important;
   background-image:
     radial-gradient(circle at 8% 25%,rgba(255,255,255,.95) 0 1px,transparent 1.8px),
     radial-gradient(circle at 24% 68%,rgba(255,255,255,.82) 0 1.5px,transparent 2.2px),
@@ -2916,28 +2915,40 @@ body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart:after{
     radial-gradient(ellipse at 83% 100%,#fff 0 58%,transparent 60%),
     linear-gradient(to bottom,transparent 0 30%,#fff 33% 100%)!important;
 }
-body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees,
-body.kc-crystal399-page .kc-crystal-match .kc-confidence-message,
-body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 82px!important;width:82px!important;height:44px!important;white-space:nowrap!important;line-height:1!important}
+body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees{
+  position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 42px!important;width:42px!important;height:44px!important;line-height:1!important;
+}
+body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees svg{display:block!important;width:42px!important;height:42px!important;flex:none!important}
+body.kc-crystal399-page .kc-crystal-match .kc-confidence-message{
+  position:relative!important;z-index:2!important;display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;height:auto!important;
+  color:#fff!important;font-size:clamp(14px,1.25vw,18px)!important;font-weight:800!important;font-style:italic!important;
+  line-height:1.12!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important;
+}
+body.kc-crystal399-page .kc-crystal-match .kc-confidence-message b{color:#ff8c00!important;font-size:1em!important;font-style:normal!important;font-weight:900!important;white-space:nowrap!important}
+body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa{
+  position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:0 0 82px!important;width:82px!important;height:44px!important;white-space:nowrap!important;line-height:1!important;
+}
 body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa svg{display:block!important;width:82px!important;height:42px!important;flex:none!important;filter:drop-shadow(0 0 3px rgba(255,158,40,.45))!important}
-
 @keyframes kcReferenceSnowfall{
   from{background-position:0 -30px,0 -43px,0 -37px,0 -41px,0 -49px,0 0}
   to{background-position:8px 35px,-9px 48px,11px 42px,-7px 46px,5px 54px,0 0}
 }
 @media(max-width:650px){
   body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart{height:56px!important;min-height:56px!important;padding:5px 6px 8px!important;gap:3px!important}
-  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees{flex-basis:38px!important;width:38px!important}\n  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees svg{width:38px!important;height:40px!important}\n  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa{flex-basis:72px!important;width:72px!important}\n  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa svg{width:72px!important;height:40px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees{flex-basis:38px!important;width:38px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees svg{width:38px!important;height:40px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa{flex-basis:72px!important;width:72px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa svg{width:72px!important;height:40px!important}
   body.kc-crystal399-page .kc-crystal-match .kc-confidence-message{font-size:14px!important;letter-spacing:-.2px!important}
-  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa{gap:0!important}
-  body.kc-crystal399-page .kc-crystal-match .kc-four-reindeer{font-size:12px!important;letter-spacing:-3.5px!important}
-  body.kc-crystal399-page .kc-crystal-match .kc-santa-sleigh{font-size:19px!important}
 }
 @media(max-width:380px){
-  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees{flex-basis:34px!important;width:34px!important}\n  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees svg{width:34px!important;height:38px!important}\n  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa{flex-basis:64px!important;width:64px!important}\n  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa svg{width:64px!important;height:38px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees{flex-basis:34px!important;width:34px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-trees svg{width:34px!important;height:38px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa{flex-basis:64px!important;width:64px!important}
+  body.kc-crystal399-page .kc-crystal-match .kc-confidence-santa svg{width:64px!important;height:38px!important}
   body.kc-crystal399-page .kc-crystal-match .kc-confidence-message{font-size:14px!important;letter-spacing:-.45px!important}
-  body.kc-crystal399-page .kc-crystal-match .kc-four-reindeer{font-size:10px!important}
-  body.kc-crystal399-page .kc-crystal-match .kc-santa-sleigh{font-size:17px!important}
 }
 @media(prefers-reduced-motion:reduce){body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart:before{animation:none!important}}
 </style>
