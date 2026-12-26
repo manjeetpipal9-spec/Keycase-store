@@ -4489,4 +4489,34 @@ body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{
   body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:before,
   body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{animation:none}
 }
+
+/* Replace the Christmas trees at both ends of the top offer ticker with animated New Year fireworks. */
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide::before,
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide::after{
+  content:"✦"!important;
+  display:inline-block!important;
+  position:static!important;
+  margin:0 clamp(5px,2vw,10px)!important;
+  vertical-align:middle!important;
+  color:#ffe28a!important;
+  -webkit-text-fill-color:#ffe28a!important;
+  font-size:15px!important;
+  line-height:1!important;
+  text-shadow:0 0 3px #fff,0 0 7px #ffc247,0 0 12px #ff7b36!important;
+  animation:kcTopNewYearFirework 1.35s ease-in-out infinite!important;
+}
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide::after{
+  content:"✺"!important;
+  color:#ffcf70!important;
+  -webkit-text-fill-color:#ffcf70!important;
+  animation-delay:.68s!important;
+}
+@keyframes kcTopNewYearFirework{
+  0%,100%{transform:scale(.78) rotate(0deg);opacity:.72}
+  50%{transform:scale(1.24) rotate(28deg);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide::before,
+  html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide::after{animation:none!important}
+}
 </style>
