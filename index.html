@@ -4456,4 +4456,37 @@ body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{anim
   body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:before,
   body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{animation:none}
 }
+
+/* High-contrast New Year offer heading for the white product page. */
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label{
+  display:flex;align-items:center;justify-content:center;gap:clamp(7px,2.5vw,15px);
+  box-sizing:border-box;width:100%;margin:7px 0 9px;padding:10px 7px;
+  overflow:visible;text-align:center;white-space:normal;
+  color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;
+  background:linear-gradient(110deg,#101d3c 0%,#172c55 50%,#101d3c 100%);
+  border:1px solid #d99b2b;border-radius:6px;
+  font-size:clamp(14px,3.8vw,19px);font-weight:1000;
+  letter-spacing:clamp(.4px,.22vw,1.3px);line-height:1.25;
+  text-shadow:0 1px 0 #704300,0 0 5px rgba(255,207,91,.55);
+  filter:none;
+}
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:before,
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{
+  content:"✺";display:inline-block;flex:0 0 auto;
+  color:#ffca45!important;-webkit-text-fill-color:#ffca45!important;
+  font-size:clamp(21px,5.5vw,29px);line-height:1;
+  text-shadow:0 0 2px #fff,0 0 7px #ff9d00,0 0 13px #ff3d35,0 0 17px #318cff;
+  animation:kcNewYearFirework 1.25s ease-in-out infinite;
+}
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{
+  animation-delay:.62s;
+}
+@keyframes kcNewYearFirework{
+  0%,100%{transform:scale(.82) rotate(0deg);opacity:.88}
+  50%{transform:scale(1.2) rotate(32deg);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:before,
+  body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{animation:none}
+}
 </style>
