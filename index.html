@@ -4345,3 +4345,28 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
   box-shadow:none!important;
 }
 </style>
+
+
+<style id="kc-christmas-sleigh-final-removal">
+/* Final override: hide every Santa/sleigh/reindeer animation regardless of earlier animation rules. */
+html body .kc-header .kc-santa-logo-run,
+html body .kc-header-main .kc-santa-logo-run,
+html body .kc-bundle-ribbon .kc-santa-sleigh-run,
+html body .kc-santa-logo-run .kc-sleigh-art,
+html body .kc-santa-sleigh-run,
+html body .kc-confidence-santa,
+html body .kc-confidence-trees{
+  display:none!important;visibility:hidden!important;opacity:0!important;
+  animation:none!important;transform:none!important;pointer-events:none!important;
+}
+html body .kc-header .kc-santa-logo-run *,
+html body .kc-bundle-ribbon .kc-santa-sleigh-run *{
+  display:none!important;visibility:hidden!important;animation:none!important;
+}
+html body .kc-header .kc-santa-logo-run::before,
+html body .kc-header .kc-santa-logo-run::after,
+html body .kc-bundle-ribbon .kc-santa-sleigh-run::before,
+html body .kc-bundle-ribbon .kc-santa-sleigh-run::after{
+  content:none!important;display:none!important;animation:none!important;
+}
+</style>
