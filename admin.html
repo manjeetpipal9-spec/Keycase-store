@@ -190,7 +190,7 @@ th{color:#687083}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8p
 <section id="tab-festive-offer" class="panel"><div class="card"><h2>₹399 Festive Offer Banner</h2><p class="muted">Upload the Festive Sale bundle offer image. It appears only on the ₹399 Premium Crystal Clear product page, directly below MRP and discount and above Free Delivery. Maximum 8 MB.</p><form id="festiveOfferForm"><label>Festive Offer Image</label><input id="festiveOfferFile" type="file" accept="image/*"><div id="festiveOfferPreview" class="muted" style="margin-top:12px">No Festive Offer image uploaded.</div><div class="actions"><button id="saveFestiveOfferBtn">Save Festive Offer Image</button><button type="button" class="secondary" id="removeFestiveOfferBtn">Remove Image</button></div></form></div></section>
 <section id="tab-festival-banner" class="panel">
 <div class="card"><h2>Festival Banner · Add to Cart / Checkout</h2>
-<p class="muted">Upload a seasonal banner for the existing 56 px Christmas ribbon above the Add to Cart and Checkout buttons. JPG, PNG and WebP images up to 8 MB, animated GIFs up to 50 MB, or MP4 / WebM videos up to 100 MB. The same banner appears on both ₹199 and ₹399 product sections and their product result cards.</p>
+<p class="muted">Upload a seasonal banner above the Add to Cart and Checkout buttons. It automatically fills the available width and keeps the uploaded image/video aspect ratio, so the height adjusts without side gaps or unwanted cropping. JPG, PNG and WebP images up to 8 MB, animated GIFs up to 50 MB, or MP4 / WebM videos up to 100 MB. The same banner appears on both ₹199 and ₹399 product sections and their product result cards.</p>
 <form id="festivalBannerForm">
 <div class="grid">
 <div><label>Upload Festival Banner (Image / GIF / Video)</label><input id="festivalBannerFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm"></div>
@@ -457,9 +457,9 @@ function renderFestivalBannerPreview(){
  const box=$("festivalBannerPreview"),url=currentFestivalBanner.url||"";
  if(!url){box.textContent="No festival banner uploaded yet.";return;}
  if(currentFestivalBanner.media_type==="video"){
-  box.innerHTML='<video src="'+esc(url)+'" controls muted playsinline style="display:block;width:min(100%,560px);height:56px;object-fit:cover;background:#080a0d;border:1px solid #d7dce6"></video>';
+  box.innerHTML='<video src="'+esc(url)+'" controls muted playsinline style="display:block;width:100%;max-width:none;height:auto;object-fit:contain;background:#fff"></video>';
  }else{
-  box.innerHTML='<img src="'+esc(url)+'" alt="Festival banner preview" style="display:block;width:min(100%,560px);height:56px;object-fit:cover;background:#080a0d;border:1px solid #d7dce6">';
+  box.innerHTML='<img src="'+esc(url)+'" alt="Festival banner preview" style="display:block;width:100%;max-width:none;height:auto;object-fit:contain;background:#fff">';
  }
 }
 async function loadFestivalBanner(){
