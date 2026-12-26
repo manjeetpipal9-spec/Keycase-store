@@ -3536,6 +3536,33 @@ html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-track>.kc-p
 }
 </style>
 
+
+<style id="kc399-no-crop-final-last">
+/* Final last-in-document override: show every uploaded ₹399 gallery image in full, at its natural aspect ratio. */
+html body.kc-crystal399-page #crystalPremiumSection,
+html body.kc-crystal399-page #crystal399GalleryTop{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin-top:0!important;padding-top:0!important;overflow:visible!important;
+}
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-track{
+  display:flex!important;flex-flow:row nowrap!important;align-items:flex-start!important;
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  gap:0!important;margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+}
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-track > .kc-photo-gallery-card{
+  display:block!important;position:relative!important;flex:0 0 100%!important;flex-shrink:0!important;
+  box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:visible!important;
+}
+html body.kc-crystal399-page #crystal399GalleryTop .kc-photo-gallery-track > .kc-photo-gallery-card img{
+  display:block!important;position:static!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  margin:0!important;padding:0!important;border:0!important;
+  object-fit:contain!important;object-position:center center!important;background:#fff!important;
+}
+</style>
 </body>
 </html>
 
