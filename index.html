@@ -1809,6 +1809,55 @@ body.kc-crystal399-page #crystalPremiumSection .kc-crystal-match .kc-confidence-
 }
 @media(prefers-reduced-motion:reduce){#crystalClearSection .kc-festive-above-cart:before,#crystalPremiumSection .kc-festive-above-cart:before{animation:none!important}}
 </style>
+
+<style id="kc-remove-christmas-theme">
+/* KEYCASE.STORE: remove Christmas-only decorations while preserving store and checkout functionality. */
+.kc-santa-logo-run,.kc-santa-sleigh-run,.kc-confidence-santa,.kc-confidence-trees,
+.kc-santa-hat,.kc-christmas-tree,.kc-reindeer,.kc-sleigh-art{display:none!important}
+.kc-header::before,.kc-header::after{content:none!important;display:none!important;animation:none!important}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating{
+  background:#171717!important;color:#fff!important;border:0!important;
+  box-shadow:none!important;
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating::before,
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating::after{content:none!important;display:none!important;animation:none!important}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide{color:#fff!important;text-shadow:none!important}
+.kc-bag .kc-santa-sack-icon{display:none!important}
+.kc-bag .kc-cartcase-icon{display:block!important}
+.kc-bag #cartCount{
+  left:50%!important;right:auto!important;top:60%!important;
+  transform:translate(-50%,-50%)!important;min-width:10px!important;height:10px!important;
+  padding:0 1px!important;background:transparent!important;color:#fff!important;
+  font-size:8px!important;border-radius:0!important;
+}
+.kc-festive-above-cart{
+  background:#171717!important;color:#fff!important;border:1px solid #333!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+.kc-festive-above-cart::before,.kc-festive-above-cart::after{
+  content:none!important;display:none!important;animation:none!important;
+  background:none!important;
+}
+.kc-confidence-trees,.kc-confidence-santa{display:none!important}
+.kc-festive-above-cart:before{background:none!important;animation:none!important}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating,
+.kc-festive-above-cart,
+.add,button.add,button[data-crystal-add],#crystal199Find,#crystal399Find,
+button[data-add],button[data-buy],.design-main-cta,button,[role="button"],
+a.banner-cta,.collection-shop,.kc-top-shop,.kc-order-now,
+.kc-crystal399-home-card-copy em{
+  animation:none!important;
+}
+.add,button.add,button[data-crystal-add],#crystal199Find,#crystal399Find,
+button[data-add],button[data-buy],.design-main-cta,button,[role="button"],
+a.banner-cta,.collection-shop,.kc-top-shop,.kc-order-now,
+.kc-crystal399-home-card-copy em{background-image:none!important}
+@media(prefers-reduced-motion:reduce){
+  .kc-header::before,.kc-bundle-ribbon.kc-bundle-ribbon-rotating::before,
+  .kc-festive-above-cart::before{display:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="kc-header">
