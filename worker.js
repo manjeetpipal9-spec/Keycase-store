@@ -40,7 +40,10 @@ function sitemapXml() {
 export default {
  async fetch(request, env) {
   const url=new URL(request.url), path=url.pathname;
-  if(request.method==="GET" && path==="/google-merchant-feed.xml") return new Response(merchantFeedXml(),{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=900"}});\n  const merchantProduct=MERCHANT_PRODUCTS.find(p=>path===p.path || path===p.path.slice(0,-1));\n  if(request.method==="GET" && merchantProduct) return new Response(merchantProductPage(merchantProduct),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=900"}});\n  if(request.method==="GET" && path==="/sitemap.xml") return new Response(sitemapXml(),{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=300"}});
+  if(request.method==="GET" && path==="/google-merchant-feed.xml") return new Response(merchantFeedXml(),{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=900"}});
+  const merchantProduct=MERCHANT_PRODUCTS.find(p=>path===p.path || path===p.path.slice(0,-1));
+  if(request.method==="GET" && merchantProduct) return new Response(merchantProductPage(merchantProduct),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=900"}});
+  if(request.method==="GET" && path==="/sitemap.xml") return new Response(sitemapXml(),{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=300"}});
   if(request.method==="GET" && (path==="/mobile-covers" || path==="/mobile-covers/")) return new Response(directoryHtml(),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300"}});
   if(request.method==="GET" && path.startsWith("/mobile-covers/")) {
    const requested=path.split("/").filter(Boolean)[1];
