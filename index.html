@@ -4370,3 +4370,62 @@ html body .kc-bundle-ribbon .kc-santa-sleigh-run::after{
   content:none!important;display:none!important;animation:none!important;
 }
 </style>
+
+
+<style id="kc-new-year-2027-theme">
+/* New Year 2027 theme: preserve layout, product content, buttons and checkout behavior. */
+.kc-header{
+  border-bottom:1px solid rgba(245,190,80,.65)!important;
+  box-shadow:0 3px 18px rgba(10,12,28,.12),0 1px 0 rgba(255,210,110,.18)!important;
+}
+.kc-header-main{
+  background:radial-gradient(ellipse at 50% -65%,rgba(191,145,55,.22),transparent 65%),#111!important;
+  position:relative!important;
+}
+.kc-header-main:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#d6a84f 22%,#fff0b0 50%,#d6a84f 78%,transparent);
+  opacity:.72;
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating{
+  min-height:38px!important;padding:8px 14px!important;
+  border-top:1px solid #d7b15c!important;border-bottom:1px solid #8b682d!important;
+  background:linear-gradient(100deg,#101528 0%,#202b49 27%,#44315b 52%,#202b49 77%,#101528 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.2)!important;
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide{
+  color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+  letter-spacing:.45px!important;
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating:before{
+  content:"✦  ✧";position:absolute;left:9px;top:50%;transform:translateY(-50%);
+  color:#ffe5a0;font-size:12px;letter-spacing:3px;pointer-events:none;z-index:2;
+}
+.kc-bundle-ribbon.kc-bundle-ribbon-rotating:after{
+  content:"✧  ✦";position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  color:#ffe5a0;font-size:12px;letter-spacing:3px;pointer-events:none;z-index:2;
+}
+body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart{
+  background:linear-gradient(105deg,#111827 0%,#26314c 48%,#111827 100%)!important;
+  border:1px solid #c9a34e!important;color:#fff!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 3px 10px rgba(0,0,0,.16)!important;
+}
+body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart:before{
+  content:"";opacity:.5!important;animation:kcNewYearSparkle 5s linear infinite!important;
+  background-image:radial-gradient(circle,#ffe7a3 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.85) 0 1px,transparent 1.8px)!important;
+  background-size:39px 31px,53px 43px!important;
+}
+.kc-confidence-trees,.kc-confidence-santa{display:none!important}
+.kc-confidence-ribbon,.kc-confidence-bar{
+  background:linear-gradient(100deg,#111827,#26314c 50%,#111827)!important;
+  border-color:#c9a34e!important;color:#fff!important;
+}
+@keyframes kcNewYearSparkle{
+  0%{background-position:0 0,18px 10px;opacity:.25}
+  50%{background-position:20px -12px,0 18px;opacity:.65}
+  100%{background-position:40px -24px,-18px 26px;opacity:.25}
+}
+@media(prefers-reduced-motion:reduce){
+  body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart:before{animation:none!important}
+}
+</style>
