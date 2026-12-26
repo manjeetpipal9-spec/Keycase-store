@@ -1860,6 +1860,57 @@ a.banner-cta,.collection-shop,.kc-top-shop,.kc-order-now,
 }
 </style>
 
+
+<style id="kc-cosmic-new-year-slide">
+/* Cosmic Countdown treatment for the Happy New Year slide only. */
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating{
+  isolation:isolate!important;
+}
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide.kc-new-year-greeting{
+  top:50%!important;left:0!important;right:0!important;
+  z-index:4!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:49px!important;min-height:49px!important;
+  padding:0 34px!important;margin:0!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  background:
+    radial-gradient(circle at 12% 45%,rgba(82,224,255,.42) 0 1px,transparent 2px),
+    radial-gradient(circle at 24% 72%,rgba(255,255,255,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 76% 28%,rgba(173,132,255,.8) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 90% 68%,rgba(91,224,255,.75) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 50% 50%,rgba(38,105,210,.58),transparent 68%),
+    linear-gradient(105deg,#050d28 0%,#0b2861 48%,#100d3b 100%)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(11px,3vw,14px)!important;font-weight:1000!important;
+  letter-spacing:clamp(.5px,.22vw,1.2px)!important;line-height:1!important;
+  text-align:center!important;white-space:nowrap!important;
+  text-shadow:0 0 3px #fff,0 0 8px #42dfff,0 0 15px #8d67ff!important;
+  box-shadow:inset 0 1px 0 rgba(145,220,255,.55),inset 0 -1px 0 rgba(133,104,255,.55)!important;
+}
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide.kc-new-year-greeting::before,
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide.kc-new-year-greeting::after{
+  display:inline-block!important;position:static!important;flex:0 0 auto!important;
+  margin:0 clamp(6px,2vw,13px)!important;vertical-align:middle!important;
+  color:#a9f5ff!important;-webkit-text-fill-color:#a9f5ff!important;
+  font-size:clamp(17px,4.5vw,23px)!important;line-height:1!important;
+  text-shadow:0 0 3px #fff,0 0 8px #21dfff,0 0 15px #8c5dff!important;
+  animation:kcCosmicTwinkle 1.25s ease-in-out infinite!important;
+}
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide.kc-new-year-greeting::before{content:"✦"!important}
+html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide.kc-new-year-greeting::after{
+  content:"✷"!important;color:#f4c5ff!important;-webkit-text-fill-color:#f4c5ff!important;
+  animation-delay:.62s!important;
+}
+@keyframes kcCosmicTwinkle{
+  0%,100%{transform:scale(.78) rotate(0deg);opacity:.72}
+  50%{transform:scale(1.22) rotate(25deg);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide.kc-new-year-greeting::before,
+  html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide.kc-new-year-greeting::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="kc-header">
