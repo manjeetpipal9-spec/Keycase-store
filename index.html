@@ -4428,4 +4428,32 @@ body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart:before{
 @media(prefers-reduced-motion:reduce){
   body.kc-crystal399-page .kc-crystal-match .kc-festive-above-cart:before{animation:none!important}
 }
+
+/* New Year Festive Offer title: premium gold lettering with animated fireworks on both sides. */
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(9px,3vw,20px);
+  margin:5px 0 9px;padding:7px 4px;overflow:visible;text-align:center;
+  color:#9b6410;font-size:clamp(14px,3.8vw,19px);font-weight:1000;
+  letter-spacing:clamp(.7px,.28vw,1.8px);line-height:1.2;
+  background:linear-gradient(100deg,#8b5b0a 0%,#e6b94f 22%,#fff0a8 48%,#d69a27 72%,#8b5b0a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(130,82,5,.22));
+  text-shadow:0 0 12px rgba(255,205,75,.22);
+}
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:before,
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{
+  content:"✺";display:inline-block;flex:0 0 auto;font-size:clamp(20px,5.2vw,27px);
+  line-height:1;color:#e2a72e;-webkit-text-fill-color:#e2a72e;
+  text-shadow:0 0 5px rgba(255,190,54,.75),0 0 13px rgba(255,125,35,.45);
+  animation:kcNewYearFirework 1.6s ease-in-out infinite;
+}
+body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{animation-delay:.8s;transform:rotate(22deg)}
+@keyframes kcNewYearFirework{
+  0%,100%{transform:scale(.78) rotate(0deg);opacity:.72}
+  50%{transform:scale(1.18) rotate(35deg);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:before,
+  body.kc-crystal399-page #crystal399GalleryTop .kc-festive-offer-label:after{animation:none}
+}
 </style>
