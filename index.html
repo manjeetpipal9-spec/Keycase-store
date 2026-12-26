@@ -4370,16 +4370,16 @@ body.kc-crystal399-page #crystal399BottomMarquee #crystal399BottomMarqueeTrack>.
 }
 </style>
 <style id="kc-admin-managed-festival-banner">
-/* Admin-managed seasonal artwork fills the existing 56px ribbon without changing layout. */
+/* Uploaded seasonal artwork spans the full available width and keeps its original aspect ratio. */
 .kc-festive-above-cart.kc-seasonal-banner-active{
- position:relative!important;isolation:isolate!important;overflow:hidden!important;
- height:56px!important;min-height:56px!important;max-height:56px!important;
- padding:0!important;border-radius:4px!important;background:#080a0d!important;
+ position:relative!important;display:block!important;isolation:isolate!important;overflow:hidden!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
 }
 .kc-festive-above-cart.kc-seasonal-banner-active::before,
 .kc-festive-above-cart.kc-seasonal-banner-active::after{display:none!important;content:none!important}
-.kc-seasonal-banner-frame{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;z-index:1!important;overflow:hidden!important}
-.kc-seasonal-banner-media{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
+.kc-seasonal-banner-frame{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;z-index:1!important;overflow:visible!important}
+.kc-seasonal-banner-media{display:block!important;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain!important;object-position:center!important}
 </style>
 
 
