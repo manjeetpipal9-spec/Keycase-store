@@ -1911,6 +1911,36 @@ html body .kc-header .kc-bundle-ribbon.kc-bundle-ribbon-rotating .kc-offer-slide
 }
 </style>
 
+
+<style id="kc-399-celebration-full-bleed-fix">
+/* 399 product page only: let the uploaded celebration artwork use the full viewport width. */
+@media(max-width:650px){
+  body.kc-crystal399-page .kc-confidence-ribbon,
+  body.kc-crystal399-page .kc-confidence-bar{
+    position:relative!important;
+    left:50%!important;
+    width:100vw!important;
+    max-width:100vw!important;
+    margin-left:-50vw!important;
+    margin-right:-50vw!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  body.kc-crystal399-page .kc-confidence-ribbon img,
+  body.kc-crystal399-page .kc-confidence-bar img{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    height:auto!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    margin:0!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="kc-header">
