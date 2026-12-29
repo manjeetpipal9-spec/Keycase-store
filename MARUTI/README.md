@@ -1,6 +1,6 @@
-# MARUTI — Personal AI Assistant
+# KRISHAN — Personal AI Assistant
 
-MARUTI is planned as a private-first Android assistant with a separately secured website-management agent for KEYCASE.STORE.
+KRISHAN is planned as a private-first Android assistant with a separately secured website-management agent for KEYCASE.STORE.
 
 ## Product goals
 - Dedicated Android application, initially installed only on the owner's phone.
@@ -26,7 +26,7 @@ MARUTI is planned as a private-first Android assistant with a separately secured
 7. Optional invitation-based sharing with separate user accounts and permissions.
 
 ## Wake phrase
-"Hey MARUTI" is a target feature, not yet implemented. Continuous wake-word detection while locked is constrained by Android background microphone and foreground-service policies, device vendor battery management, and user-visible microphone permissions. The app must not claim always-on capability until tested on the target device.
+"Hey KRISHAN" is a target feature, not yet implemented. Continuous wake-word detection while locked is constrained by Android background microphone and foreground-service policies, device vendor battery management, and user-visible microphone permissions. The app must not claim always-on capability until tested on the target device.
 
 ## Current status
 This repository contains the initial Android application shell. AI responses, cloud backend, wake-word detection, device control, and website-management actions are not yet connected.
