@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Text("MARUTI", style = MaterialTheme.typography.headlineLarge, color = Color(0xFF75CCFF))
+                        Text("KRISHAN", style = MaterialTheme.typography.headlineLarge, color = Color(0xFF75CCFF))
                         Text("PERSONAL AI ASSISTANT", color = Color(0xFF9CB9D4))
                         Spacer(Modifier.height(28.dp))
                         Surface(shape = CircleShape, color = Color(0xFF123B60), modifier = Modifier.padding(8.dp)) {
@@ -89,7 +89,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                                     startListening()
                                 } else permissionRequest.launch(Manifest.permission.RECORD_AUDIO)
                             }) { Text("🎙 Speak") }
-                            Button(onClick = { speak("जी, बताइए। मैं MARUTI हूँ।") }) { Text("Test voice") }
+                            Button(onClick = { speak("जी, बताइए। मैं KRISHAN हूँ।") }) { Text("Test voice") }
                         }
                         Spacer(Modifier.height(16.dp))
                         Text(
@@ -135,7 +135,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun speak(message: String) {
-        if (speakingReady) tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "maruti-reply")
+        if (speakingReady) tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "krishan-reply")
         else status = "Voice engine is starting."
     }
 
